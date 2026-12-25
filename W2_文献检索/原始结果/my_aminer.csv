@@ -1,0 +1,6 @@
+﻿id,title,title_zh,year,venue_name,first_author,doi,n_citation_bucket,query,source,retrieved_at
+60cdafae91e011329faa2589,LoRA: Low-Rank Adaptation of Large Language Models,,2022,ICLR 2022,Edward J Hu,10.48550/arxiv.2106.09685,5000+,large language model,AMiner,2026-11-18T08:04:40+00:00
+61f753205aee126c0f9c20e3,Chain of Thought Prompting Elicits Reasoning in Large Language Models,,2022,NEURIPS 2022,Jason Wei,10.52202/068431-1800,5000+,large language model,AMiner,2026-11-18T08:04:40+00:00
+60e7be6891e011dcbc23b0a0,Evaluating Large Language Models Trained on Code,,2021,CoRR,Mark Chen,10.48550/arxiv.2107.03374,5000+,large language model,AMiner,2026-11-18T08:04:40+00:00
+628d9e805aee126c0f979789,Large Language Models Are Zero-Shot Reasoners,,2022,NEURIPS 2022,Takeshi Kojima,10.52202/068431-1613,5000+,large language model,AMiner,2026-11-18T08:04:40+00:00
+645d0325d68f896efa90b4be,ChatGPT for Good? on Opportunities and Challenges of Large Language Models for Education,,2023,LEARNING AND INDIVIDUAL DIFFERENCES,Enkelejda Kasneci,10.1016/j.lindif.2023.102274,5000+,large language model,AMiner,2026-11-18T08:04:40+00:00

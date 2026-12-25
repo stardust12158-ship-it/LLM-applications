@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "zotero": {
+      "type": "local",
+      "command": [
+        "zotero-mcp"
+      ],
+      "environment": {
+        "ZOTERO_LOCAL": "true",
+        "ZOTERO_LOCAL_WRITE": "auto",
+        "ZOTERO_EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+        "ZOTERO_MCP_TOOLSETS": "default,duplicates",
+        "HF_HUB_OFFLINE": "1",
+        "HF_HUB_DISABLE_TELEMETRY": "1",
+        "ANONYMIZED_TELEMETRY": "False",
+        "PYTHONUTF8": "1"
+      },
+      "timeout": 120000
+    }
+  }
+}

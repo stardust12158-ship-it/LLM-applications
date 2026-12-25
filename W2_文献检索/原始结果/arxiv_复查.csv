@@ -1,0 +1,6 @@
+﻿title,year,arxiv_id,query,source,retrieved_at,total_hits
+Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents,2024,2402.11651v2,all:large language model,arXiv,2026-11-25T22:44:37+08:00,1583953
+Demystifying Instruction Mixing for Fine-tuning Large Language Models,2023,2312.10793v3,all:large language model,arXiv,2026-11-25T22:44:37+08:00,1583953
+WizardLM: Empowering large pre-trained language models to follow complex instructions,2023,2304.12244v3,all:large language model,arXiv,2026-11-25T22:44:37+08:00,1583953
+"A Holistic Assessment of the Carbon Footprint of Noor, a Very Large Arabic Language Model",2026,2610.00223v1,all:large language model,arXiv,2026-11-25T22:44:37+08:00,1583953
+PB-LLM: Partially Binarized Large Language Models,2023,2310.00034v2,all:large language model,arXiv,2026-11-25T22:44:37+08:00,1583953
