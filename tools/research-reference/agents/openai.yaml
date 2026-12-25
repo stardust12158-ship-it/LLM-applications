@@ -1,0 +1,4 @@
+interface:
+  display_name: "文献溯源与方法借鉴"
+  short_description: "检索个人 Zotero 文献库，定位原文、核验论断并评估研究方法能否迁移"
+  default_prompt: "请用 $research-reference 在我的文献库查找研究依据并核对原文。"

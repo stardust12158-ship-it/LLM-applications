@@ -1,0 +1,11 @@
+{
+  "constraints": [
+    {
+      "id": "C01",
+      "scope": "outline",
+      "status": "active",
+      "requirement": "保留固定总量和产出挂钩配额的明确对照",
+      "decision": "memory/decisions.md#第二轮裁决"
+    }
+  ]
+}

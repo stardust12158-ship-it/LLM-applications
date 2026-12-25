@@ -1,0 +1,6 @@
+{
+  "version": "V3",
+  "checks": [
+    {"id": "C01", "status": "kept", "location": "方案 A，第 1 节，比较基准"}
+  ]
+}
