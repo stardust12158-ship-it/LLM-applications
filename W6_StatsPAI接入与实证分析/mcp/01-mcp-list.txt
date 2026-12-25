@@ -1,0 +1,7 @@
+T  MCP Servers
+|
+•  ✓ statspai connected
+|      USER_HOME\Documents\ChatGPT\大模型应用课程\.venv-statspai\Scripts\python.exe -m statspai.agent.mcp_server
+|
+—  1 server(s)
+

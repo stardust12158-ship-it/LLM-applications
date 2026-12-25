@@ -1,0 +1,6 @@
+OLS  educ coef      = 0.074009
+2SLS educ (projection) = 0.132289
+2SLS educ (two-step)   = 0.132289
+linearmodels educ      = 0.132288840000
+MCP ivreg educ         = 0.132288840000
+max abs deviation      = 1.44e-12

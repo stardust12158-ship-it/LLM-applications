@@ -1,0 +1,1713 @@
+{
+  "meta": {
+    "python": "USER_HOME\\Documents\\ChatGPT\\大模型应用课程\\.venv-statspai\\Scripts\\python.exe",
+    "server": "statspai.agent.mcp_server",
+    "started": "2026-12-16 15:00:19"
+  },
+  "exchanges": [
+    {
+      "label": "load_data('card_1995')",
+      "tool": "load_data",
+      "arguments": {
+        "dataset": "card_1995"
+      },
+      "response": {
+        "data_id": "d_5a55326a",
+        "data_uri": "statspai://data/d_5a55326a",
+        "n_rows": 3010,
+        "n_cols": 9,
+        "columns": [
+          "lwage",
+          "educ",
+          "exper",
+          "expersq",
+          "black",
+          "south",
+          "smsa",
+          "nearc4",
+          "nearc2"
+        ],
+        "dtypes": {
+          "lwage": "float64",
+          "educ": "int64",
+          "exper": "int64",
+          "expersq": "int64",
+          "black": "int64",
+          "south": "int64",
+          "smsa": "int64",
+          "nearc4": "int64",
+          "nearc2": "int64"
+        },
+        "missing": {},
+        "head": [
+          {
+            "lwage": 6.30627536773682,
+            "educ": 7,
+            "exper": 16,
+            "expersq": 256,
+            "black": 1,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.17586708068848,
+            "educ": 12,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.5806393623352,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 5.52146100997925,
+            "educ": 11,
+            "exper": 10,
+            "expersq": 100,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.59167385101318,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          }
+        ],
+        "numeric_summary": {
+          "lwage": {
+            "mean": 6.261831955260217,
+            "sd": 0.44379764068492106,
+            "min": 4.60517024993896,
+            "max": 7.78488922119141,
+            "n_unique": 755
+          },
+          "educ": {
+            "mean": 13.263455149501661,
+            "sd": 2.6769128552950434,
+            "min": 1.0,
+            "max": 18.0,
+            "n_unique": 18
+          },
+          "exper": {
+            "mean": 8.856146179401993,
+            "sd": 4.141671574970938,
+            "min": 0.0,
+            "max": 23.0,
+            "n_unique": 24
+          },
+          "expersq": {
+            "mean": 95.57906976744187,
+            "sd": 84.61831430871867,
+            "min": 0.0,
+            "max": 529.0,
+            "n_unique": 24
+          },
+          "black": {
+            "mean": 0.2335548172757475,
+            "sd": 0.4231624453087617,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "south": {
+            "mean": 0.40365448504983387,
+            "sd": 0.4907112602458,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "smsa": {
+            "mean": 0.7129568106312293,
+            "sd": 0.4524570799911211,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc4": {
+            "mean": 0.6820598006644518,
+            "sd": 0.4657534729010638,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc2": {
+            "mean": 0.44086378737541526,
+            "sd": 0.4965730864907271,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          }
+        },
+        "data_provenance": {
+          "source": "sp.load_dataset('card_1995')",
+          "source_type": "builtin_dataset",
+          "statspai_version": "1.53.0",
+          "simulated": false
+        },
+        "simulated": false,
+        "next_step": "Pass data_id to any estimator."
+      },
+      "elapsed_s": 0.03
+    },
+    {
+      "label": "describe_data(d_5a55326a)",
+      "tool": "describe_data",
+      "arguments": {
+        "data_id": "d_5a55326a"
+      },
+      "response": {
+        "n_rows": 3010,
+        "n_cols": 9,
+        "columns": [
+          "lwage",
+          "educ",
+          "exper",
+          "expersq",
+          "black",
+          "south",
+          "smsa",
+          "nearc4",
+          "nearc2"
+        ],
+        "dtypes": {
+          "lwage": "float64",
+          "educ": "int64",
+          "exper": "int64",
+          "expersq": "int64",
+          "black": "int64",
+          "south": "int64",
+          "smsa": "int64",
+          "nearc4": "int64",
+          "nearc2": "int64"
+        },
+        "missing": {},
+        "head": [
+          {
+            "lwage": 6.30627536773682,
+            "educ": 7,
+            "exper": 16,
+            "expersq": 256,
+            "black": 1,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.17586708068848,
+            "educ": 12,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.5806393623352,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 5.52146100997925,
+            "educ": 11,
+            "exper": 10,
+            "expersq": 100,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.59167385101318,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          }
+        ],
+        "numeric_summary": {
+          "lwage": {
+            "mean": 6.261831955260217,
+            "sd": 0.44379764068492106,
+            "min": 4.60517024993896,
+            "max": 7.78488922119141,
+            "n_unique": 755
+          },
+          "educ": {
+            "mean": 13.263455149501661,
+            "sd": 2.6769128552950434,
+            "min": 1.0,
+            "max": 18.0,
+            "n_unique": 18
+          },
+          "exper": {
+            "mean": 8.856146179401993,
+            "sd": 4.141671574970938,
+            "min": 0.0,
+            "max": 23.0,
+            "n_unique": 24
+          },
+          "expersq": {
+            "mean": 95.57906976744187,
+            "sd": 84.61831430871867,
+            "min": 0.0,
+            "max": 529.0,
+            "n_unique": 24
+          },
+          "black": {
+            "mean": 0.2335548172757475,
+            "sd": 0.4231624453087617,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "south": {
+            "mean": 0.40365448504983387,
+            "sd": 0.4907112602458,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "smsa": {
+            "mean": 0.7129568106312293,
+            "sd": 0.4524570799911211,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc4": {
+            "mean": 0.6820598006644518,
+            "sd": 0.4657534729010638,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc2": {
+            "mean": 0.44086378737541526,
+            "sd": 0.4965730864907271,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          }
+        },
+        "data_id": "d_5a55326a",
+        "lineage": [
+          {
+            "data_id": "d_5a55326a",
+            "tool": "load_data",
+            "n_rows": 3010,
+            "n_cols": 9,
+            "source_provenance": {
+              "source": "sp.load_dataset('card_1995')",
+              "source_type": "builtin_dataset",
+              "statspai_version": "1.53.0",
+              "simulated": false
+            }
+          }
+        ],
+        "data_provenance": {
+          "source": "handle:d_5a55326a",
+          "source_type": "handle",
+          "data_id": "d_5a55326a",
+          "lineage": [
+            {
+              "data_id": "d_5a55326a",
+              "tool": "load_data",
+              "n_rows": 3010,
+              "n_cols": 9
+            }
+          ],
+          "root": {
+            "source": "sp.load_dataset('card_1995')",
+            "source_type": "builtin_dataset",
+            "statspai_version": "1.53.0",
+            "simulated": false
+          }
+        }
+      },
+      "elapsed_s": 0.01
+    },
+    {
+      "label": "transform_data(query nearc4==1)",
+      "tool": "transform_data",
+      "arguments": {
+        "data_id": "d_5a55326a",
+        "name": "nearc4=1",
+        "operations": [
+          {
+            "op": "query",
+            "expr": "nearc4 == 1"
+          }
+        ]
+      },
+      "response": {
+        "data_id": "d_85082f5b",
+        "data_uri": "statspai://data/d_85082f5b",
+        "parent_id": "d_5a55326a",
+        "operations": [
+          {
+            "step": 0,
+            "op": "query",
+            "arguments": {
+              "expr": "nearc4 == 1"
+            },
+            "n_rows_before": 3010,
+            "n_rows_after": 2053
+          }
+        ],
+        "n_rows": 2053,
+        "n_cols": 9,
+        "columns": [
+          "lwage",
+          "educ",
+          "exper",
+          "expersq",
+          "black",
+          "south",
+          "smsa",
+          "nearc4",
+          "nearc2"
+        ],
+        "dtypes": {
+          "lwage": "float64",
+          "educ": "int64",
+          "exper": "int64",
+          "expersq": "int64",
+          "black": "int64",
+          "south": "int64",
+          "smsa": "int64",
+          "nearc4": "int64",
+          "nearc2": "int64"
+        },
+        "missing": {},
+        "head": [
+          {
+            "lwage": 5.52146100997925,
+            "educ": 11,
+            "exper": 10,
+            "expersq": 100,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.59167385101318,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.21460819244385,
+            "educ": 12,
+            "exper": 8,
+            "expersq": 64,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.33682584762573,
+            "educ": 18,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.41017484664917,
+            "educ": 14,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          }
+        ],
+        "numeric_summary": {
+          "lwage": {
+            "mean": 6.311401214358055,
+            "sd": 0.4402214389602798,
+            "min": 4.60517024993896,
+            "max": 7.78488922119141,
+            "n_unique": 643
+          },
+          "educ": {
+            "mean": 13.527033609352168,
+            "sd": 2.5804548795361844,
+            "min": 2.0,
+            "max": 18.0,
+            "n_unique": 17
+          },
+          "exper": {
+            "mean": 8.681928884559182,
+            "sd": 4.063776388877687,
+            "min": 0.0,
+            "max": 23.0,
+            "n_unique": 24
+          },
+          "expersq": {
+            "mean": 91.88212372138334,
+            "sd": 81.2312940648407,
+            "min": 0.0,
+            "max": 529.0,
+            "n_unique": 24
+          },
+          "black": {
+            "mean": 0.21188504627374574,
+            "sd": 0.40874338217420586,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "south": {
+            "mean": 0.3292742328300049,
+            "sd": 0.47006418758688034,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "smsa": {
+            "mean": 0.8222113979542134,
+            "sd": 0.38242783993194535,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc4": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n_unique": 1
+          },
+          "nearc2": {
+            "mean": 0.4812469556746225,
+            "sd": 0.4997699313732384,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          }
+        },
+        "data_provenance": {
+          "source": "handle:d_5a55326a",
+          "source_type": "handle",
+          "data_id": "d_5a55326a",
+          "lineage": [
+            {
+              "data_id": "d_5a55326a",
+              "tool": "load_data",
+              "n_rows": 3010,
+              "n_cols": 9
+            }
+          ],
+          "root": {
+            "source": "sp.load_dataset('card_1995')",
+            "source_type": "builtin_dataset",
+            "statspai_version": "1.53.0",
+            "simulated": false
+          }
+        }
+      },
+      "elapsed_s": 0.02
+    },
+    {
+      "label": "describe_data(nearc4==1)",
+      "tool": "describe_data",
+      "arguments": {
+        "data_id": "d_85082f5b"
+      },
+      "response": {
+        "n_rows": 2053,
+        "n_cols": 9,
+        "columns": [
+          "lwage",
+          "educ",
+          "exper",
+          "expersq",
+          "black",
+          "south",
+          "smsa",
+          "nearc4",
+          "nearc2"
+        ],
+        "dtypes": {
+          "lwage": "float64",
+          "educ": "int64",
+          "exper": "int64",
+          "expersq": "int64",
+          "black": "int64",
+          "south": "int64",
+          "smsa": "int64",
+          "nearc4": "int64",
+          "nearc2": "int64"
+        },
+        "missing": {},
+        "head": [
+          {
+            "lwage": 5.52146100997925,
+            "educ": 11,
+            "exper": 10,
+            "expersq": 100,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.59167385101318,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.21460819244385,
+            "educ": 12,
+            "exper": 8,
+            "expersq": 64,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.33682584762573,
+            "educ": 18,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          },
+          {
+            "lwage": 6.41017484664917,
+            "educ": 14,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 1,
+            "nearc2": 1
+          }
+        ],
+        "numeric_summary": {
+          "lwage": {
+            "mean": 6.311401214358055,
+            "sd": 0.4402214389602798,
+            "min": 4.60517024993896,
+            "max": 7.78488922119141,
+            "n_unique": 643
+          },
+          "educ": {
+            "mean": 13.527033609352168,
+            "sd": 2.5804548795361844,
+            "min": 2.0,
+            "max": 18.0,
+            "n_unique": 17
+          },
+          "exper": {
+            "mean": 8.681928884559182,
+            "sd": 4.063776388877687,
+            "min": 0.0,
+            "max": 23.0,
+            "n_unique": 24
+          },
+          "expersq": {
+            "mean": 91.88212372138334,
+            "sd": 81.2312940648407,
+            "min": 0.0,
+            "max": 529.0,
+            "n_unique": 24
+          },
+          "black": {
+            "mean": 0.21188504627374574,
+            "sd": 0.40874338217420586,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "south": {
+            "mean": 0.3292742328300049,
+            "sd": 0.47006418758688034,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "smsa": {
+            "mean": 0.8222113979542134,
+            "sd": 0.38242783993194535,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc4": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n_unique": 1
+          },
+          "nearc2": {
+            "mean": 0.4812469556746225,
+            "sd": 0.4997699313732384,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          }
+        },
+        "data_id": "d_85082f5b",
+        "lineage": [
+          {
+            "data_id": "d_85082f5b",
+            "tool": "transform_data",
+            "n_rows": 2053,
+            "n_cols": 9,
+            "operations": [
+              {
+                "step": 0,
+                "op": "query",
+                "arguments": {
+                  "expr": "nearc4 == 1"
+                },
+                "n_rows_before": 3010,
+                "n_rows_after": 2053
+              }
+            ]
+          },
+          {
+            "data_id": "d_5a55326a",
+            "tool": "load_data",
+            "n_rows": 3010,
+            "n_cols": 9,
+            "source_provenance": {
+              "source": "sp.load_dataset('card_1995')",
+              "source_type": "builtin_dataset",
+              "statspai_version": "1.53.0",
+              "simulated": false
+            }
+          }
+        ],
+        "data_provenance": {
+          "source": "handle:d_85082f5b",
+          "source_type": "handle",
+          "data_id": "d_85082f5b",
+          "lineage": [
+            {
+              "data_id": "d_85082f5b",
+              "tool": "transform_data",
+              "n_rows": 2053,
+              "n_cols": 9,
+              "operations": [
+                {
+                  "step": 0,
+                  "op": "query",
+                  "arguments": {
+                    "expr": "nearc4 == 1"
+                  },
+                  "n_rows_before": 3010,
+                  "n_rows_after": 2053
+                }
+              ]
+            },
+            {
+              "data_id": "d_5a55326a",
+              "tool": "load_data",
+              "n_rows": 3010,
+              "n_cols": 9
+            }
+          ],
+          "root": {
+            "source": "sp.load_dataset('card_1995')",
+            "source_type": "builtin_dataset",
+            "statspai_version": "1.53.0",
+            "simulated": false
+          }
+        }
+      },
+      "elapsed_s": 0.02
+    },
+    {
+      "label": "transform_data(query nearc4==0)",
+      "tool": "transform_data",
+      "arguments": {
+        "data_id": "d_5a55326a",
+        "name": "nearc4=0",
+        "operations": [
+          {
+            "op": "query",
+            "expr": "nearc4 == 0"
+          }
+        ]
+      },
+      "response": {
+        "data_id": "d_d3aff171",
+        "data_uri": "statspai://data/d_d3aff171",
+        "parent_id": "d_5a55326a",
+        "operations": [
+          {
+            "step": 0,
+            "op": "query",
+            "arguments": {
+              "expr": "nearc4 == 0"
+            },
+            "n_rows_before": 3010,
+            "n_rows_after": 957
+          }
+        ],
+        "n_rows": 957,
+        "n_cols": 9,
+        "columns": [
+          "lwage",
+          "educ",
+          "exper",
+          "expersq",
+          "black",
+          "south",
+          "smsa",
+          "nearc4",
+          "nearc2"
+        ],
+        "dtypes": {
+          "lwage": "float64",
+          "educ": "int64",
+          "exper": "int64",
+          "expersq": "int64",
+          "black": "int64",
+          "south": "int64",
+          "smsa": "int64",
+          "nearc4": "int64",
+          "nearc2": "int64"
+        },
+        "missing": {},
+        "head": [
+          {
+            "lwage": 6.30627536773682,
+            "educ": 7,
+            "exper": 16,
+            "expersq": 256,
+            "black": 1,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.17586708068848,
+            "educ": 12,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.5806393623352,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 5.89989757537842,
+            "educ": 12,
+            "exper": 8,
+            "expersq": 64,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.70073127746582,
+            "educ": 12,
+            "exper": 8,
+            "expersq": 64,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          }
+        ],
+        "numeric_summary": {
+          "lwage": {
+            "mean": 6.155493722315741,
+            "sd": 0.4328416917254431,
+            "min": 4.60517024993896,
+            "max": 7.47477197647095,
+            "n_unique": 426
+          },
+          "educ": {
+            "mean": 12.698014629049112,
+            "sd": 2.7915229994914124,
+            "min": 1.0,
+            "max": 18.0,
+            "n_unique": 18
+          },
+          "exper": {
+            "mean": 9.229885057471265,
+            "sd": 4.282325416177289,
+            "min": 0.0,
+            "max": 22.0,
+            "n_unique": 23
+          },
+          "expersq": {
+            "mean": 103.50992685475444,
+            "sd": 91.00092622002587,
+            "min": 0.0,
+            "max": 484.0,
+            "n_unique": 23
+          },
+          "black": {
+            "mean": 0.2800417972831766,
+            "sd": 0.4492541451718488,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "south": {
+            "mean": 0.5632183908045977,
+            "sd": 0.49624667337219763,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "smsa": {
+            "mean": 0.4785788923719958,
+            "sd": 0.4998021232858374,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc4": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_unique": 1
+          },
+          "nearc2": {
+            "mean": 0.3542319749216301,
+            "sd": 0.4785300020560344,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          }
+        },
+        "data_provenance": {
+          "source": "handle:d_5a55326a",
+          "source_type": "handle",
+          "data_id": "d_5a55326a",
+          "lineage": [
+            {
+              "data_id": "d_5a55326a",
+              "tool": "load_data",
+              "n_rows": 3010,
+              "n_cols": 9
+            }
+          ],
+          "root": {
+            "source": "sp.load_dataset('card_1995')",
+            "source_type": "builtin_dataset",
+            "statspai_version": "1.53.0",
+            "simulated": false
+          }
+        }
+      },
+      "elapsed_s": 0.02
+    },
+    {
+      "label": "describe_data(nearc4==0)",
+      "tool": "describe_data",
+      "arguments": {
+        "data_id": "d_d3aff171"
+      },
+      "response": {
+        "n_rows": 957,
+        "n_cols": 9,
+        "columns": [
+          "lwage",
+          "educ",
+          "exper",
+          "expersq",
+          "black",
+          "south",
+          "smsa",
+          "nearc4",
+          "nearc2"
+        ],
+        "dtypes": {
+          "lwage": "float64",
+          "educ": "int64",
+          "exper": "int64",
+          "expersq": "int64",
+          "black": "int64",
+          "south": "int64",
+          "smsa": "int64",
+          "nearc4": "int64",
+          "nearc2": "int64"
+        },
+        "missing": {},
+        "head": [
+          {
+            "lwage": 6.30627536773682,
+            "educ": 7,
+            "exper": 16,
+            "expersq": 256,
+            "black": 1,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.17586708068848,
+            "educ": 12,
+            "exper": 9,
+            "expersq": 81,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.5806393623352,
+            "educ": 12,
+            "exper": 16,
+            "expersq": 256,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 5.89989757537842,
+            "educ": 12,
+            "exper": 8,
+            "expersq": 64,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          },
+          {
+            "lwage": 6.70073127746582,
+            "educ": 12,
+            "exper": 8,
+            "expersq": 64,
+            "black": 0,
+            "south": 0,
+            "smsa": 1,
+            "nearc4": 0,
+            "nearc2": 0
+          }
+        ],
+        "numeric_summary": {
+          "lwage": {
+            "mean": 6.155493722315741,
+            "sd": 0.4328416917254431,
+            "min": 4.60517024993896,
+            "max": 7.47477197647095,
+            "n_unique": 426
+          },
+          "educ": {
+            "mean": 12.698014629049112,
+            "sd": 2.7915229994914124,
+            "min": 1.0,
+            "max": 18.0,
+            "n_unique": 18
+          },
+          "exper": {
+            "mean": 9.229885057471265,
+            "sd": 4.282325416177289,
+            "min": 0.0,
+            "max": 22.0,
+            "n_unique": 23
+          },
+          "expersq": {
+            "mean": 103.50992685475444,
+            "sd": 91.00092622002587,
+            "min": 0.0,
+            "max": 484.0,
+            "n_unique": 23
+          },
+          "black": {
+            "mean": 0.2800417972831766,
+            "sd": 0.4492541451718488,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "south": {
+            "mean": 0.5632183908045977,
+            "sd": 0.49624667337219763,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "smsa": {
+            "mean": 0.4785788923719958,
+            "sd": 0.4998021232858374,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          },
+          "nearc4": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_unique": 1
+          },
+          "nearc2": {
+            "mean": 0.3542319749216301,
+            "sd": 0.4785300020560344,
+            "min": 0.0,
+            "max": 1.0,
+            "n_unique": 2
+          }
+        },
+        "data_id": "d_d3aff171",
+        "lineage": [
+          {
+            "data_id": "d_d3aff171",
+            "tool": "transform_data",
+            "n_rows": 957,
+            "n_cols": 9,
+            "operations": [
+              {
+                "step": 0,
+                "op": "query",
+                "arguments": {
+                  "expr": "nearc4 == 0"
+                },
+                "n_rows_before": 3010,
+                "n_rows_after": 957
+              }
+            ]
+          },
+          {
+            "data_id": "d_5a55326a",
+            "tool": "load_data",
+            "n_rows": 3010,
+            "n_cols": 9,
+            "source_provenance": {
+              "source": "sp.load_dataset('card_1995')",
+              "source_type": "builtin_dataset",
+              "statspai_version": "1.53.0",
+              "simulated": false
+            }
+          }
+        ],
+        "data_provenance": {
+          "source": "handle:d_d3aff171",
+          "source_type": "handle",
+          "data_id": "d_d3aff171",
+          "lineage": [
+            {
+              "data_id": "d_d3aff171",
+              "tool": "transform_data",
+              "n_rows": 957,
+              "n_cols": 9,
+              "operations": [
+                {
+                  "step": 0,
+                  "op": "query",
+                  "arguments": {
+                    "expr": "nearc4 == 0"
+                  },
+                  "n_rows_before": 3010,
+                  "n_rows_after": 957
+                }
+              ]
+            },
+            {
+              "data_id": "d_5a55326a",
+              "tool": "load_data",
+              "n_rows": 3010,
+              "n_cols": 9
+            }
+          ],
+          "root": {
+            "source": "sp.load_dataset('card_1995')",
+            "source_type": "builtin_dataset",
+            "statspai_version": "1.53.0",
+            "simulated": false
+          }
+        }
+      },
+      "elapsed_s": 0.01
+    },
+    {
+      "label": "ivreg(2SLS, nearc4 for educ)",
+      "tool": "ivreg",
+      "arguments": {
+        "formula": "lwage ~ (educ ~ nearc4) + exper + expersq + black + south + smsa",
+        "data_id": "d_5a55326a",
+        "as_handle": true
+      },
+      "response": {
+        "method": "Two-Stage Least Squares",
+        "model_type": "IV-2SLS",
+        "dependent_var": "lwage",
+        "n_obs": 3010,
+        "estimand": "coefficient on educ",
+        "estimate": 0.1322888400003077,
+        "se": 0.049233236118547144,
+        "pvalue": 0.00724981305984675,
+        "ci": [
+          0.03575456231446725,
+          0.22882311768614813
+        ],
+        "alpha": 0.05,
+        "report": {
+          "status": "adjusted",
+          "estimate": 0.1322888400003077,
+          "ci": [
+            0.03839860076676378,
+            0.2611836536338571
+          ],
+          "level": 0.95,
+          "ci_method": "anderson_rubin",
+          "basis": [
+            "first-stage F = 16.7 is below 104.7: the Wald interval with the 1.96 critical value under-covers (Lee, McCrary, Moreira and Porter 2022)."
+          ],
+          "refuse": null,
+          "conventional": {
+            "estimate": 0.1322888400003077,
+            "se": 0.049233236118547144,
+            "ci": [
+              0.03575456231446725,
+              0.22882311768614813
+            ],
+            "ci_method": "wald",
+            "estimator": "Two-Stage Least Squares"
+          },
+          "alternatives": {
+            "tF": {
+              "critical_value": 2.755642433645018,
+              "ci": [
+                -0.003380354593625373,
+                0.2679580345942407
+              ]
+            },
+            "anderson_rubin": {
+              "ci": [
+                0.03839860076676378,
+                0.2611836536338571
+              ],
+              "bounded": true,
+              "disjoint": false,
+              "vcov": "classic"
+            }
+          },
+          "term": "educ",
+          "first_stage_F": 16.717591436451453,
+          "n_instruments": 1
+        },
+        "citation_key": null,
+        "focal_term": "educ",
+        "focal_term_rule": "endogenous regressor",
+        "coefficients": {
+          "Intercept": {
+            "estimate": 3.752781341376751,
+            "std_error": 0.8293408778701677,
+            "t_statistic": 4.525016722935782,
+            "p_value": 6.273497844313972e-06,
+            "conf_low": 2.126647678178907,
+            "conf_high": 5.378915004574595
+          },
+          "educ": {
+            "estimate": 0.1322888400003077,
+            "std_error": 0.049233236118547144,
+            "t_statistic": 2.686982421423073,
+            "p_value": 0.00724981305984675,
+            "conf_low": 0.03575456231446725,
+            "conf_high": 0.22882311768614813
+          },
+          "exper": {
+            "estimate": 0.10749798568053574,
+            "std_error": 0.02130060794953055,
+            "t_statistic": 5.0467097434608625,
+            "p_value": 4.762572651438949e-07,
+            "conf_low": 0.0657327278021779,
+            "conf_high": 0.1492632435588936
+          },
+          "expersq": {
+            "estimate": -0.0022840719670137455,
+            "std_error": 0.0003341327804199525,
+            "t_statistic": -6.835821268847148,
+            "p_value": 9.835833617477938e-12,
+            "conf_low": -0.002939224241207853,
+            "conf_high": -0.0016289196928196378
+          },
+          "black": {
+            "estimate": -0.13080189415807947,
+            "std_error": 0.05287230533175725,
+            "t_statistic": -2.4739207669750414,
+            "p_value": 0.013418828608610803,
+            "conf_low": -0.23447149232336484,
+            "conf_high": -0.027132295992794098
+          },
+          "south": {
+            "estimate": -0.10490053361916153,
+            "std_error": 0.023073103622701704,
+            "t_statistic": -4.546442270382279,
+            "p_value": 5.67175529487686e-06,
+            "conf_low": -0.15014121994790303,
+            "conf_high": -0.059659847290420044
+          },
+          "smsa": {
+            "estimate": 0.1313236628689064,
+            "std_error": 0.03012983513032172,
+            "t_statistic": 4.358592149637964,
+            "p_value": 1.3529547955814858e-05,
+            "conf_low": 0.072246460141553,
+            "conf_high": 0.1904008655962598
+          }
+        },
+        "diagnostics": {
+          "R-squared": 0.22520041244150835,
+          "N instruments": 1,
+          "N endogenous": 1,
+          "First-stage F (educ)": 16.717591436451954,
+          "First-stage F p-value (educ)": 4.4515079440848244e-05,
+          "Partial R² (educ)": 0.0055361440036184595,
+          "Hausman F-stat": 1.53903779579389,
+          "Hausman p-value": 0.2148580294205246,
+          "KP rk cov type": "nonrobust",
+          "KP rk LM": 16.663793450890935,
+          "KP rk LM p-value": 4.4624631056658174e-05,
+          "KP rk Wald F": 16.717591436451457,
+          "Olea-Pflueger effective F": 16.717591436451453
+        },
+        "glance": {
+          "method": "Two-Stage Least Squares",
+          "nobs": 3010,
+          "r_squared": 0.22520041244150835,
+          "df_resid": 3003,
+          "df_model": 6
+        },
+        "violations": [],
+        "warnings": [],
+        "next_steps": [
+          {
+            "action": "sp.estat(result, 'firststage')",
+            "reason": "Check first-stage F-statistic (Stock-Yogo threshold: F > 10)",
+            "priority": "essential",
+            "category": "diagnostics",
+            "executable": true
+          },
+          {
+            "action": "sp.estat(result, 'endogenous')",
+            "reason": "Durbin-Wu-Hausman test: is IV actually needed vs OLS?",
+            "priority": "essential",
+            "category": "diagnostics",
+            "executable": true
+          },
+          {
+            "action": "sp.iv('lwage ~ (educ ~ nearc4) + exper + expersq + black + south + smsa', data=df, robust='hc1')",
+            "reason": "Re-estimate with heteroskedasticity-robust standard errors",
+            "priority": "recommended",
+            "category": "robustness",
+            "executable": true
+          },
+          {
+            "action": "sp.margins(result, data=df)",
+            "reason": "Compute average marginal effects for substantive interpretation",
+            "priority": "recommended",
+            "category": "diagnostics",
+            "executable": true
+          },
+          {
+            "action": "sp.oster_delta(data=df, y='lwage', x_base=[...], x_controls=[...])",
+            "reason": "Oster (2019) coefficient stability — assess sensitivity to unobservables",
+            "priority": "recommended",
+            "category": "sensitivity",
+            "executable": false
+          },
+          {
+            "action": "sp.stepwise(data=df, y='lwage', x=[...], criterion='bic')",
+            "reason": "Variable selection: 7 regressors — check if BIC prefers a more parsimonious model",
+            "priority": "optional",
+            "category": "robustness",
+            "executable": false
+          },
+          {
+            "action": "sp.esttab(result)",
+            "reason": "Create publication-quality comparison table (text/LaTeX/Word/Excel)",
+            "priority": "recommended",
+            "category": "export",
+            "executable": true
+          },
+          {
+            "action": "sp.outreg2(result, filename='table.xlsx')",
+            "reason": "Export formatted results to Excel",
+            "priority": "optional",
+            "category": "export",
+            "executable": true
+          }
+        ],
+        "suggested_functions": [],
+        "degradations": [],
+        "replay": "sp.ivreg(data=data, formula='lwage ~ (educ ~ nearc4) + exper + expersq + black + south + smsa')  # data = data_id 'd_5a55326a' (lineage in data_provenance)",
+        "result_id": "r_fab3299e",
+        "result_uri": "statspai://result/r_fab3299e",
+        "result_card": {
+          "function": "iv",
+          "estimand": {
+            "label": "coefficients of IV-2SLS"
+          },
+          "sample": {
+            "n_used": 3010,
+            "n_input_rows": 3010,
+            "n_not_used": 0
+          },
+          "specification": {
+            "formula": "lwage ~ (educ ~ nearc4) + exper + expersq + black + south + smsa",
+            "call_arguments": {
+              "formula": "lwage ~ (educ ~ nearc4) + exper + expersq + black + south + smsa",
+              "method": "2sls",
+              "robust": "nonrobust",
+              "fuller_alpha": 1.0
+            }
+          },
+          "inference": {
+            "robust": "nonrobust",
+            "reference_distribution": "t(3003)",
+            "ci_level": 0.95,
+            "full_covariance": true
+          },
+          "provenance": {
+            "function": "sp.iv",
+            "statspai_version": "1.53.0",
+            "python_version": "3.12.16",
+            "data_hash": "bbd2da12364f",
+            "data_shape": [
+              3010,
+              9
+            ],
+            "run_id": "3f2c2501e815",
+            "timestamp": "2026-12-16T15:00:22",
+            "result_class": "statspai.core.results.EconometricResults"
+          },
+          "evidence": {
+            "level": "configuration",
+            "status": "covered",
+            "outputs": {
+              "estimate": "reference",
+              "se": "reference",
+              "coverage": "not_covered",
+              "diagnostic": "not_covered",
+              "joint_test": "not_covered"
+            },
+            "unchecked_dimensions": [],
+            "artifacts": [
+              "tests/r_parity/02_iv.py",
+              "tests/reference_parity/test_iv_card_aer_parity.py",
+              "tests/reference_parity/test_iv_small_Stata_parity.py",
+              "tests/reference_parity/test_vce_menu_parity.py"
+            ],
+            "detail": "sp.validation_scope(result, function='iv')",
+            "support_tier": "core"
+          },
+          "assumptions": {
+            "identifying": [
+              "Relevance: instruments predict the endogenous regressor (first-stage F ≥ 10 rule of thumb)",
+              "Exclusion: instruments affect outcome only through the endogenous regressor",
+              "Monotonicity (for LATE interpretation under heterogeneous effects)"
+            ],
+            "status": "declared by the method; not established by this fit -- a passed diagnostic is a failure to reject, not a proof",
+            "diagnostics_run": {
+              "First-stage F (educ)": 16.717591436451954,
+              "First-stage F p-value (educ)": 4.4515079440848244e-05
+            },
+            "checks_available": true,
+            "checks_family": "iv",
+            "checks": [
+              {
+                "name": "weak_instrument",
+                "status": "passed",
+                "severity": "info",
+                "reason": "Does the first-stage F clear the F > 10 rule-of-thumb screen for weak instruments?",
+                "value": 16.717591436451954,
+                "threshold": 10.0
+              },
+              {
+                "name": "overid_test",
+                "status": "not_applicable",
+                "severity": "info",
+                "reason": "Is the over-identification (Hansen J / Sargan) test passed?",
+                "threshold": 0.05
+              },
+              {
+                "name": "anderson_rubin_ci",
+                "status": "not_run",
+                "severity": "info",
+                "reason": "Has weak-IV-robust inference been computed?",
+                "run_with": "sp.anderson_rubin_ci"
+              }
+            ],
+            "checks_summary": {
+              "passed": 1,
+              "failed": 0,
+              "not_run": 1,
+              "not_applicable": 1
+            }
+          },
+          "limitations": []
+        },
+        "next_calls": [
+          {
+            "tool": "audit_result",
+            "arguments": {
+              "result_id": "r_fab3299e"
+            },
+            "ready": true
+          },
+          {
+            "tool": "effective_f_test",
+            "arguments": {
+              "y": "lwage",
+              "instruments": [
+                "nearc4"
+              ],
+              "endog": "educ",
+              "exog": [
+                "exper",
+                "expersq",
+                "black",
+                "south",
+                "smsa"
+              ],
+              "data_id": "d_5a55326a"
+            },
+            "rationale": "Olea-Pflueger weak-IV diagnostic.",
+            "ready": true
+          },
+          {
+            "tool": "anderson_rubin_test",
+            "arguments": {
+              "y": "lwage",
+              "instruments": [
+                "nearc4"
+              ],
+              "endog": "educ",
+              "exog": [
+                "exper",
+                "expersq",
+                "black",
+                "south",
+                "smsa"
+              ],
+              "data_id": "d_5a55326a"
+            },
+            "rationale": "Weak-instrument-robust CI / test.",
+            "ready": true
+          }
+        ],
+        "citations": {
+          "keys": [
+            "andrews2019weak"
+          ],
+          "bibtex": {
+            "andrews2019weak": "@article{andrews2019weak,\n  title={Weak Instruments in Instrumental Variables Regression: Theory and Practice},\n  author={Andrews, Isaiah and Stock, James H. and Sun, Liyang},\n  journal={Annual Review of Economics},\n  year={2019},\n  doi={10.1146/annurev-economics-080218-025643}\n}"
+          }
+        },
+        "narrative": "**Two-Stage Least Squares** (coefficient on educ)  \nPoint estimate: 0.1323 (SE 0.0492); 95% CI [0.0358, 0.229]; p=0.00725  \nN = 3,010  \nNext steps: `sp.estat(result, 'firststage')`; `sp.estat(result, 'endogenous')`",
+        "data_provenance": {
+          "source": "handle:d_5a55326a",
+          "source_type": "handle",
+          "data_id": "d_5a55326a",
+          "lineage": [
+            {
+              "data_id": "d_5a55326a",
+              "tool": "load_data",
+              "n_rows": 3010,
+              "n_cols": 9
+            }
+          ],
+          "root": {
+            "source": "sp.load_dataset('card_1995')",
+            "source_type": "builtin_dataset",
+            "statspai_version": "1.53.0",
+            "simulated": false
+          }
+        },
+        "replay_completeness": {
+          "level": "session_replayable",
+          "needs": [
+            "dataset handle d_5a55326a; re-apply data_provenance.lineage to rebuild it in a new process"
+          ],
+          "bundle_uri": "statspai://result/r_fab3299e/bundle"
+        }
+      },
+      "elapsed_s": 8.59
+    },
+    {
+      "label": "audit_result(r_fab3299e)",
+      "tool": "audit_result",
+      "arguments": {
+        "result_id": "r_fab3299e"
+      },
+      "response": {
+        "method": "IV-2SLS",
+        "method_family": "iv",
+        "verdict": {
+          "action": "report_adjusted",
+          "estimate": 0.1322888400003077,
+          "ci": [
+            0.03839860076676378,
+            0.2611836536338571
+          ],
+          "ci_method": "anderson_rubin",
+          "reason": "first-stage F = 16.7 is below 104.7: the Wald interval with the 1.96 critical value under-covers (Lee, McCrary, Moreira and Porter 2022)."
+        },
+        "checks": [
+          {
+            "name": "weak_instrument",
+            "question": "Does the first-stage F clear the F > 10 rule-of-thumb screen for weak instruments?",
+            "status": "passed",
+            "severity": "info",
+            "importance": "high",
+            "value": 16.717591436451954,
+            "threshold": 10.0,
+            "suggest_function": null,
+            "rationale": "Staiger-Stock (1997) / Stock-Yogo (2005): below F≈10 the 2SLS sampling distribution is far from normal. F > 10 is an empirical screen, not a test of instrument validity (exclusion cannot be tested in a just-identified model) and not a guarantee against weak-IV distortion; pair it with weak-IV-robust inference."
+          },
+          {
+            "name": "overid_test",
+            "question": "Is the over-identification (Hansen J / Sargan) test passed?",
+            "status": "not_applicable",
+            "severity": "info",
+            "importance": "medium",
+            "value": null,
+            "threshold": 0.05,
+            "suggest_function": null,
+            "rationale": "With more excluded instruments than endogenous regressors, a J test rejection is evidence that at least one instrument is invalid. A just-identified model has no over-identifying restriction, so the test does not exist there.",
+            "reason": "just-identified; no restriction to test"
+          },
+          {
+            "name": "anderson_rubin_ci",
+            "question": "Has weak-IV-robust inference been computed?",
+            "status": "missing",
+            "severity": "info",
+            "importance": "medium",
+            "value": null,
+            "threshold": null,
+            "suggest_function": "sp.anderson_rubin_ci",
+            "rationale": "Anderson-Rubin CIs are valid even under weak instruments — the safe inference to pair with 2SLS."
+          }
+        ],
+        "summary": {
+          "passed": 1,
+          "failed": 0,
+          "missing": 1,
+          "not_applicable": 1,
+          "n_total": 2
+        },
+        "coverage": 0.5,
+        "result_id": "r_fab3299e"
+      },
+      "elapsed_s": 0.05
+    }
+  ],
+  "initialize": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "prompts": {
+          "listChanged": false
+        },
+        "completions": {}
+      },
+      "serverInfo": {
+        "name": "statspai",
+        "version": "1.53.0",
+        "title": "StatsPAI",
+        "description": "Causal inference and econometrics for agents: DiD, IV, RD, synthetic control, DML, matching, panel and time-series estimators with structured results, and parity tests against Stata and R where a reference implementation exists.",
+        "websiteUrl": "https://github.com/brycewang-stanford/StatsPAI"
+      },
+      "instructions": "StatsPAI MCP — agent-native causal inference & econometrics.\n\nRecommended workflow:\n  1. detect_design (or pass design= explicitly) to identify the study shape.\n  2. preflight + recommend on the data to surface design problems and pick an estimator.\n  3. Fit with as_handle=true so you get a result_id you can chain into downstream tools.\n  4. audit_result(result_id=...) to enumerate missing robustness checks; for each, call the suggest_function it emits.\n  5. honest_did_from_result / sensitivity_from_result for design-specific sensitivity (no need to ferry betas / sigma).\n  6. For any next_calls item, dispatch it directly only when ready=true; when ready=false, fill missing_arguments first.\n  7. bibtex(keys=[...]) for verified citations — never invent references; paper.bib is the single source of truth.\n\nWhat to report: an estimator reply that carries a `report` block has already read its own diagnostics. Report `report.estimate` and `report.ci`, not the top-level `ci`, and say which method (`report.ci_method`) and why (`report.basis`). When `report.status` is 'refuse', do not report a number: give `report.refuse` as the reason. When it is 'caution', report the interval with the caveat in `report.basis`. audit_result repeats this as `verdict`; a check marked passed with a `note` records only that an analysis was run.\n\nEconomist migration helpers: use prompts/list for stata_command_workflow, r_command_workflow, and cross_language_command_check. For cross-software evidence, read statspai://parity/track-a-summary; it summarizes committed artifacts only and is not a live Stata/R execution.\n\nData handling: load_data(data_path=... | data_records=[...] | data_csv='...') returns a data_id; pass data_id to any tool instead of re-sending the file. transform_data(data_id=..., operations=[...]) filters / reshapes / winsorises / imputes and returns a new handle whose lineage rides in every result's data_provenance; describe_data profiles a handle; statspai://data/{id} reads it. Lost a data_id or result_id? statspai://handles lists the ones the server still holds.\n\nData provenance: tools/call responses that load data include data_provenance. Local files carry size, mtime, and SHA-256; remote URLs are sanitized and not re-hashed; inline tables are hashed; handles carry their lineage.\n\nToken economy: pass detail='minimal' on cheap sub-step calls; default 'agent' carries violations + next_steps. Inline plots arrive as image content blocks for vision-capable clients.\n\nEvery tool takes the same data / handle / output arguments (data_path, data_id, data_records, data_csv, data_columns, data_sample_n, result_id, as_handle, max_output_bytes, detail); their schemas carry one clause each and statspai://arguments has the full reference. data_columns / data_sample_n are accepted by every tool but listed only on the data tools. detail is 'minimal' (estimate only), 'standard' (+ diagnostics, coefficients) or 'agent' (default; + violations, next steps); as_handle defaults to false.\n\nServer runtime: StatsPAI 1.53.0 on Python 3.12.16 at USER_HOME\\Documents\\ChatGPT\\大模型应用课程\\.venv-statspai\\Scripts\\python.exe (installed package). describe_function and preflight replies repeat this as server_runtime; `statspai doctor` in a shell lists the other interpreters and their StatsPAI versions."
+    }
+  },
+  "result_id": "r_fab3299e"
+}

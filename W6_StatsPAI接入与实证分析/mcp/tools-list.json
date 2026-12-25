@@ -1,0 +1,4091 @@
+{
+  "initialize": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "prompts": {
+          "listChanged": false
+        },
+        "completions": {}
+      },
+      "serverInfo": {
+        "name": "statspai",
+        "version": "1.53.0",
+        "title": "StatsPAI",
+        "description": "Causal inference and econometrics for agents: DiD, IV, RD, synthetic control, DML, matching, panel and time-series estimators with structured results, and parity tests against Stata and R where a reference implementation exists.",
+        "websiteUrl": "https://github.com/brycewang-stanford/StatsPAI"
+      },
+      "instructions": "StatsPAI MCP — agent-native causal inference & econometrics.\n\nRecommended workflow:\n  1. detect_design (or pass design= explicitly) to identify the study shape.\n  2. preflight + recommend on the data to surface design problems and pick an estimator.\n  3. Fit with as_handle=true so you get a result_id you can chain into downstream tools.\n  4. audit_result(result_id=...) to enumerate missing robustness checks; for each, call the suggest_function it emits.\n  5. honest_did_from_result / sensitivity_from_result for design-specific sensitivity (no need to ferry betas / sigma).\n  6. For any next_calls item, dispatch it directly only when ready=true; when ready=false, fill missing_arguments first.\n  7. bibtex(keys=[...]) for verified citations — never invent references; paper.bib is the single source of truth.\n\nWhat to report: an estimator reply that carries a `report` block has already read its own diagnostics. Report `report.estimate` and `report.ci`, not the top-level `ci`, and say which method (`report.ci_method`) and why (`report.basis`). When `report.status` is 'refuse', do not report a number: give `report.refuse` as the reason. When it is 'caution', report the interval with the caveat in `report.basis`. audit_result repeats this as `verdict`; a check marked passed with a `note` records only that an analysis was run.\n\nEconomist migration helpers: use prompts/list for stata_command_workflow, r_command_workflow, and cross_language_command_check. For cross-software evidence, read statspai://parity/track-a-summary; it summarizes committed artifacts only and is not a live Stata/R execution.\n\nData handling: load_data(data_path=... | data_records=[...] | data_csv='...') returns a data_id; pass data_id to any tool instead of re-sending the file. transform_data(data_id=..., operations=[...]) filters / reshapes / winsorises / imputes and returns a new handle whose lineage rides in every result's data_provenance; describe_data profiles a handle; statspai://data/{id} reads it. Lost a data_id or result_id? statspai://handles lists the ones the server still holds.\n\nData provenance: tools/call responses that load data include data_provenance. Local files carry size, mtime, and SHA-256; remote URLs are sanitized and not re-hashed; inline tables are hashed; handles carry their lineage.\n\nToken economy: pass detail='minimal' on cheap sub-step calls; default 'agent' carries violations + next_steps. Inline plots arrive as image content blocks for vision-capable clients.\n\nEvery tool takes the same data / handle / output arguments (data_path, data_id, data_records, data_csv, data_columns, data_sample_n, result_id, as_handle, max_output_bytes, detail); their schemas carry one clause each and statspai://arguments has the full reference. data_columns / data_sample_n are accepted by every tool but listed only on the data tools. detail is 'minimal' (estimate only), 'standard' (+ diagnostics, coefficients) or 'agent' (default; + violations, next steps); as_handle defaults to false.\n\nServer runtime: StatsPAI 1.53.0 on Python 3.12.16 at USER_HOME\\Documents\\ChatGPT\\大模型应用课程\\.venv-statspai\\Scripts\\python.exe (installed package). describe_function and preflight replies repeat this as server_runtime; `statspai doctor` in a shell lists the other interpreters and their StatsPAI versions."
+    }
+  },
+  "exchanges": [
+    {
+      "seq": 1,
+      "label": "tools/list",
+      "request": {
+        "method": "tools/list",
+        "params": {}
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "audit",
+              "description": "Reviewer-grade audit on a result. Returns the literature checklist (parallel-trends test, honest-DID, Bacon decomposition, placebo, balance, ...) with status per item and the concrete suggest_function to call to fill any missing high-importance check.",
+              "inputSchema": {
+                "properties": {
+                  "result_id": {
+                    "description": "Result handle. Required unless you also pass a fitted result via the result kwarg (programmatic use).",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "audit_result",
+              "description": "Reviewer-grade audit of a fitted result (result_id from an as_handle=true call): every robustness check the literature expects for the design, with status 'passed|failed|missing|not_applicable' and a suggest_function for each missing one. not_applicable checks (an overid test on a just-identified IV) carry a 'reason' and are left out of n_total.",
+              "inputSchema": {
+                "properties": {
+                  "result_id": {
+                    "description": "Handle returned by an earlier estimator call. Must be in the server result cache (LRU-evicted; refit if missing).",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "result_id"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "bacon_decomposition",
+              "description": "Goodman-Bacon (2021) decomposition: breaks the two-way fixed-effects DID estimator into its 2x2 comparison weights. Reveals whether treated-vs-treated comparisons (which can have negative weights) dominate the estimate. Run this before trusting a TWFE-DID point estimate. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "treat": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "id",
+                  "time",
+                  "treat",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "bibtex",
+              "description": "Verified BibTeX entries from paper.bib, the only source for citations: NEVER invent one. Pass bib keys, or a result's citation_key (an estimator name), which resolves to that estimator's verified keys. Unknown keys return an empty entry and close matches.",
+              "inputSchema": {
+                "properties": {
+                  "keys": {
+                    "description": "Bib keys to look up. Most estimators advertise their key in agent_card.reference.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "keys"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "brief",
+              "description": "One-line brief of a fitted result (estimand, estimate, SE, CI, N). Same output as brief_result.",
+              "inputSchema": {
+                "properties": {
+                  "result_id": {
+                    "description": "Handle from a fit made with as_handle=true.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "brief_result",
+              "description": "Return the one-line agent-friendly brief for a fitted result. Uses sp.brief(). Useful when an agent wants to summarise a chained workflow without paying for the full JSON payload again.",
+              "inputSchema": {
+                "properties": {
+                  "result_id": {
+                    "description": "Handle to a previously-fitted result.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "result_id"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "call_function",
+              "description": "Run ANY registered StatsPAI function by name with keyword arguments -- the escape hatch for the ~1,200 functions that are not individually listed as tools. `arguments` follows the parameter schema from describe_function; column names refer to the dataset passed as data_id / data_path. An argument the function does not accept refuses the call (error_kind unknown_argument, with did_you_mean). Supports as_handle / result_id chaining like every other tool.",
+              "inputSchema": {
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": true,
+                    "description": "Keyword arguments for the function (JSON object).",
+                    "type": "object"
+                  },
+                  "function": {
+                    "description": "Registered function name (sp.<name>).",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "data_columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Load only these columns."
+                  },
+                  "data_sample_n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Uniform random subsample of this many rows (seed 0)."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "function"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "callaway_santanna",
+              "description": "Staggered DID (Callaway-Sant'Anna 2021): group-time ATT with doubly-robust, IPW, or regression-adjusted estimators. Robust to heterogeneous treatment effects where TWFE fails. Requires a cohort column g (first-treatment period; 0 = never-treated). Validation: certified evidence with scoped limitations. Known limitations: clustervars accepts a cluster that varies within unit only with panel=False (repeated cross-sections, as Stata csdid without ivar()); on a panel the influence functions are per unit.",
+              "inputSchema": {
+                "properties": {
+                  "control_group": {
+                    "default": "nevertreated",
+                    "enum": [
+                      "nevertreated",
+                      "notyettreated"
+                    ],
+                    "type": "string"
+                  },
+                  "estimator": {
+                    "default": "dr",
+                    "enum": [
+                      "dr",
+                      "ipw",
+                      "reg"
+                    ],
+                    "type": "string"
+                  },
+                  "g": {
+                    "description": "First-treatment-period cohort column (0 for never-treated).",
+                    "type": "string"
+                  },
+                  "i": {
+                    "description": "Unit ID column",
+                    "type": "string"
+                  },
+                  "t": {
+                    "description": "Time column",
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "g",
+                  "i",
+                  "t",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "causal",
+              "description": "End-to-end causal workflow: diagnose -> recommend estimator -> fit -> run robustness -> return result. The one-shot entry point that lets an agent analyse a dataset in a single call without orchestrating stages itself.",
+              "inputSchema": {
+                "properties": {
+                  "cohort": {
+                    "type": "string"
+                  },
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "design": {
+                    "enum": [
+                      "did",
+                      "rd",
+                      "iv",
+                      "observational",
+                      "panel",
+                      "rct"
+                    ],
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "instrument": {
+                    "type": "string"
+                  },
+                  "running_var": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "treatment": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "check_identification",
+              "description": "Design-level identification diagnostics: bad controls, overlap, cohort sizes, IV first-stage F, clustering. Run BEFORE fitting any estimator to surface design problems.",
+              "inputSchema": {
+                "properties": {
+                  "cohort": {
+                    "type": "string"
+                  },
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "design": {
+                    "enum": [
+                      "did",
+                      "rd",
+                      "iv",
+                      "observational",
+                      "panel",
+                      "rct",
+                      "cross-section"
+                    ],
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "instrument": {
+                    "type": "string"
+                  },
+                  "running_var": {
+                    "type": "string"
+                  },
+                  "strict": {
+                    "default": false,
+                    "description": "Raise IdentificationError on BLOCKERS.",
+                    "type": "boolean"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "treatment": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "cross_validate",
+              "description": "Cross-validate ONE estimand across INDEPENDENT engines (StatsPAI, pyfixest, linearmodels, DoubleML, R's fixest, Stata) and report whether they agree (AGREE / PARTIAL / DISAGREE / INSUFFICIENT). Use this to honour the cross-package reproducibility rule: trust a number only when >=2 independent implementations reproduce it. Needs a data_path.",
+              "inputSchema": {
+                "properties": {
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "endog": {
+                    "description": "Endogenous regressors (IV).",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "engines": {
+                    "description": "Engines to run, e.g. ['statspai','R::fixest','pyfixest','Stata']. Omit for 'auto' (all installed + applicable).",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "estimand": {
+                    "description": "Model family to fit in every engine.",
+                    "enum": [
+                      "ols",
+                      "feols",
+                      "iv",
+                      "poisson",
+                      "dml",
+                      "did"
+                    ],
+                    "type": "string"
+                  },
+                  "fixed_effects": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "formula": {
+                    "description": "fixest-style 'y ~ x | fe | endog ~ z'.",
+                    "type": "string"
+                  },
+                  "g": {
+                    "description": "DiD only: cohort / first-treatment period (0 = never treated).",
+                    "type": "string"
+                  },
+                  "i": {
+                    "description": "DiD only: unit-id column.",
+                    "type": "string"
+                  },
+                  "instruments": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "t": {
+                    "description": "DiD only: time column.",
+                    "type": "string"
+                  },
+                  "treatment": {
+                    "description": "Focal regressor (reconciled coefficient).",
+                    "type": "string"
+                  },
+                  "vcov": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "estimand"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "describe_data",
+              "description": "Profile a dataset (data_id, data_path or inline data): shape, dtypes, missing counts, head, numeric summary and -- for a handle -- the lineage of transforms that produced it.",
+              "inputSchema": {
+                "properties": {
+                  "head": {
+                    "default": 5,
+                    "description": "Rows to echo.",
+                    "maximum": 50,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "data_columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Load only these columns."
+                  },
+                  "data_sample_n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Uniform random subsample of this many rows (seed 0)."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "describe_function",
+              "description": "Full machine-readable metadata for one registered StatsPAI function: JSON-Schema parameters (types, defaults, enums), assumptions, pre-conditions, failure modes, alternatives, validation tier and evidence notes, plus the accepted keyword aliases. Read this before calling a function that is not in the listed tools.",
+              "inputSchema": {
+                "properties": {
+                  "name": {
+                    "description": "Registered function name (sp.<name>).",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "detect_design",
+              "description": "Auto-detect the study design (panel / cross-section / RD / IV-style) from column shapes and types. Returns the guessed design plus the columns that drove the inference. Call this BEFORE recommend() when the user pastes a CSV with no context.",
+              "inputSchema": {
+                "properties": {
+                  "id_col_hint": {
+                    "description": "Unit id column.",
+                    "type": "string"
+                  },
+                  "time_col_hint": {
+                    "description": "Time column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "did",
+              "description": "Difference-in-differences dispatcher. 2x2 (two periods, 0/1 treat) when id is omitted; with id, a 0/1 indicator on a multi-period panel is converted to first-treatment cohorts and Callaway-Sant'Anna runs. Pass method= to force '2x2', 'cs', 'sa', 'bjs', 'sdid' or 'ddd'. Validation: validated evidence tier (known-truth, reference, external-parity, or Monte Carlo artifact).",
+              "inputSchema": {
+                "properties": {
+                  "aggregation": {
+                    "description": "Callaway-Sant'Anna aggregation of ATT(g,t)",
+                    "enum": [
+                      "simple",
+                      "dynamic",
+                      "group",
+                      "calendar"
+                    ],
+                    "type": "string"
+                  },
+                  "cluster": {
+                    "description": "Cluster column for cluster-robust SEs",
+                    "type": "string"
+                  },
+                  "covariates": {
+                    "description": "Optional control columns",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "crit_dist": {
+                    "enum": [
+                      "t",
+                      "legacy"
+                    ],
+                    "type": "string"
+                  },
+                  "id": {
+                    "description": "Unit identifier; required for staggered designs (method='cs'/'sa'/'bjs') and SDID",
+                    "type": "string"
+                  },
+                  "method": {
+                    "default": "auto",
+                    "description": "Estimator (see sp.describe_function('did')).",
+                    "enum": [
+                      "auto",
+                      "2x2",
+                      "ddd",
+                      "cs",
+                      "callaway_santanna",
+                      "sa",
+                      "sun_abraham",
+                      "bjs",
+                      "sdid",
+                      "staggered_rollout"
+                    ],
+                    "type": "string"
+                  },
+                  "parity": {
+                    "enum": [
+                      "r",
+                      "stata"
+                    ],
+                    "type": "string"
+                  },
+                  "subgroup": {
+                    "description": "Affected-subgroup column (method='ddd' only)",
+                    "type": "string"
+                  },
+                  "time": {
+                    "description": "Time period column",
+                    "type": "string"
+                  },
+                  "treat": {
+                    "description": "Binary treatment indicator (0/1) or first-treatment period column (0 = never treated)",
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "time",
+                  "treat",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "dml",
+              "description": "Double/debiased machine learning (Chernozhukov et al. 2018) with cross-fitting: partially linear (plr), interactive (irm, binary treatment), and the IV versions (pliv, iivm). Treatment effect under selection on observables with flexible nuisance models. Validation: certified evidence with scoped limitations. Known limitations: external_predictions, store_oof, and observation_ids are Python-only and absent from JSON/MCP inputs; external records accept no dict, JSON string, or file path; store_oof=True retains individual-level records for get_oof() and get_residuals() in memory only; ordinary serialization omits them; Retained IRM needs at least 10 rows per treatment arm in each training fold or raises DataInsufficient instead of fallback; internal explicit fold_indices require n_rep=1, while external repeated IRM records are allowed when the explicit partition is equivalent for every repeat.",
+              "inputSchema": {
+                "properties": {
+                  "cluster": {
+                    "description": "Cluster column (folds and variance).",
+                    "type": "string"
+                  },
+                  "covariates": {
+                    "description": "Control columns.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "instrument": {
+                    "description": "Instrument, pliv / iivm only.",
+                    "type": "string"
+                  },
+                  "model": {
+                    "default": "plr",
+                    "enum": [
+                      "plr",
+                      "irm",
+                      "pliv",
+                      "iivm"
+                    ],
+                    "type": "string"
+                  },
+                  "model_d": {
+                    "description": "Treatment learner; irm uses its classifier.",
+                    "enum": [
+                      "rf",
+                      "gbm",
+                      "lasso",
+                      "rlasso",
+                      "ridge",
+                      "linear",
+                      "xgb",
+                      "lgbm"
+                    ],
+                    "type": "string"
+                  },
+                  "model_y": {
+                    "description": "Outcome learner (default gbm).",
+                    "enum": [
+                      "rf",
+                      "gbm",
+                      "lasso",
+                      "rlasso",
+                      "ridge",
+                      "linear",
+                      "xgb",
+                      "lgbm"
+                    ],
+                    "type": "string"
+                  },
+                  "n_folds": {
+                    "default": 5,
+                    "type": "integer"
+                  },
+                  "random_state": {
+                    "default": 42,
+                    "type": "integer"
+                  },
+                  "treat": {
+                    "description": "Treatment column.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "covariates",
+                  "treat",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "ebalance",
+              "description": "Hainmueller (2012) entropy balancing. Targets the ATT by exactly balancing covariate means across treatment groups. No propensity-score model specification needed. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "moments": {
+                    "default": 1,
+                    "description": "Max moment balanced (1=means, 2=vars).",
+                    "type": "integer"
+                  },
+                  "treat": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "covariates",
+                  "treat",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "feols",
+              "description": "OLS with high-dimensional fixed effects (R fixest / Stata reghdfe syntax): 'y ~ x1 + x2 | unit + year'. IV as 'y ~ x | fe | d ~ z'. vcov: 'iid', 'hetero', or {'CRV1': 'cluster_col'} (two-way: 'a + b'). Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "cluster": {
+                    "description": "Cluster column (same as {'CRV1': col}).",
+                    "type": "string"
+                  },
+                  "fml": {
+                    "description": "fixest formula, e.g. 'y ~ x | unit + year'",
+                    "type": "string"
+                  },
+                  "vcov": {
+                    "description": "'iid', 'hetero' or {'CRV1': 'col'}",
+                    "type": [
+                      "string",
+                      "object"
+                    ]
+                  },
+                  "weights": {
+                    "description": "Weight column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "fml"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "from_r",
+              "description": "Translate a single R / fixest / felm / did expression to a verified StatsPAI tool-call payload. Returns the same shape as from_stata. Supported callables: feols / felm / lm / att_gt / did. Pass ONE expression -- no assignment, no piping. Validation: validated evidence tier (known-truth, reference, external-parity, or Monte Carlo artifact).",
+              "inputSchema": {
+                "properties": {
+                  "expression": {
+                    "description": "One R expression, e.g. 'feols(y ~ x | id^year, data=df, cluster=\"id\")'.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "expression"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "from_stata",
+              "description": "Translate a single Stata command to a verified StatsPAI tool-call payload. Returns ``python_code`` (string for chat replies) AND ``arguments`` (ready-to-dispatch JSON-RPC for tools/call). Tier-1 commands: regress / xtreg / reghdfe / ivreg2 / csdid / did_imputation / synth / rdrobust; count-panel commands include nbreg / xtnbreg / ppmlhdfe. Unrecognised commands return close-match suggestions instead of guessing. Validation: validated evidence tier (known-truth, reference, external-parity, or Monte Carlo artifact).",
+              "inputSchema": {
+                "properties": {
+                  "command": {
+                    "description": "One Stata command, e.g. 'reghdfe y x, absorb(id year) cluster(id)'. Multi-command lines must be split by the caller.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "command"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "honest_did",
+              "description": "Rambachan-Roth (2023) 'honest' DID sensitivity analysis. Operates on a fitted event-study / DID result: pass ``result_id`` from a prior ``sp.event_study`` / ``sp.callaway_santanna`` / ``sp.did_imputation`` / ``sp.sun_abraham`` fit run with ``as_handle=true`` (or use the ``honest_did_from_result`` tool, which auto-extracts the event-study coefficients). Returns honest confidence intervals under varying degrees of parallel-trends violation (smoothness or relative-magnitude restrictions). Call this when a pre-trend test rejects at low power instead of abandoning the design. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "alpha": {
+                    "default": 0.05,
+                    "description": "Significance level for the honest CI.",
+                    "type": "number"
+                  },
+                  "e": {
+                    "default": 0,
+                    "description": "Event-time period (post-treatment horizon) to build the honest CI for.",
+                    "type": "integer"
+                  },
+                  "m_grid": {
+                    "description": "Grid of M bounds on the parallel-trends violation to sweep.",
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "method": {
+                    "default": "smoothness",
+                    "description": "Restriction family: 'smoothness' (second differences) or 'relative_magnitude'.",
+                    "enum": [
+                      "smoothness",
+                      "relative_magnitude"
+                    ],
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "honest_did_from_result",
+              "description": "Rambachan-Roth (2023) honest CIs on a fitted DID / event-study result; betas and sigma are read off the result. Validation: validated evidence tier (known-truth, reference, external-parity, or Monte Carlo artifact).",
+              "inputSchema": {
+                "properties": {
+                  "alpha": {
+                    "description": "0.05 = 95% CI.",
+                    "type": "number"
+                  },
+                  "e": {
+                    "default": 0,
+                    "description": "Relative event time to audit.",
+                    "type": "integer"
+                  },
+                  "m_bar": {
+                    "description": "Deviation bound M (optional).",
+                    "type": "number"
+                  },
+                  "method": {
+                    "default": "SD",
+                    "description": "SD smoothness; RM relative magnitude.",
+                    "enum": [
+                      "SD",
+                      "RM"
+                    ],
+                    "type": "string"
+                  },
+                  "result_id": {
+                    "description": "Handle to a DID / event-study result.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "result_id"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "interpret_result",
+              "description": "Natural-language interpretation of a fitted result (result_id): the estimate, its uncertainty and what the design does / does not identify, grounded in the result's own numbers. Uses the client's model via MCP sampling when advertised (no API key); otherwise returns a deterministic structured brief, never an invented narrative.",
+              "inputSchema": {
+                "properties": {
+                  "audience": {
+                    "default": "researcher",
+                    "description": "Tone / depth: 'researcher' (precise, names identification assumptions), 'policymaker' (plain, decision-focused), 'general' (no jargon).",
+                    "enum": [
+                      "researcher",
+                      "policymaker",
+                      "general"
+                    ],
+                    "type": "string"
+                  },
+                  "question": {
+                    "description": "Optional specific question to focus the interpretation (e.g. 'is the effect economically meaningful?').",
+                    "type": "string"
+                  },
+                  "result_id": {
+                    "description": "Handle to a previously-fitted result.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "result_id"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "iv",
+              "description": "Instrumental-variables dispatcher: 2SLS, LIML, Fuller or GMM via method=, with first-stage, weak-IV (effective F) and endogeneity diagnostics. Formula 'y ~ x + (d ~ z1 + z2)'. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "formula": {
+                    "description": "'y ~ x + (d ~ z1 + z2)' style.",
+                    "type": "string"
+                  },
+                  "method": {
+                    "default": "2sls",
+                    "enum": [
+                      "2sls",
+                      "liml",
+                      "fuller",
+                      "gmm"
+                    ],
+                    "type": "string"
+                  },
+                  "vce": {
+                    "description": "'robust', 'hc1' or 'cluster <col>'.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "formula"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "ivreg",
+              "description": "2SLS instrumental-variables regression with first-stage F diagnostics; classical SEs unless robust=. Formula syntax: 'y ~ x_exog + (d_endog ~ z_instrument)'. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "formula": {
+                    "description": "'y ~ x + (d ~ z)' style.",
+                    "type": "string"
+                  },
+                  "robust": {
+                    "default": "nonrobust",
+                    "enum": [
+                      "hc1",
+                      "hc2",
+                      "hc3",
+                      "nonrobust"
+                    ],
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "formula"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "load_data",
+              "description": "Load data and get a data_id handle with shape, dtypes, missing counts, head and a numeric summary. Source: data_path (file or URL), data_records (JSON rows), data_csv (CSV text) or dataset. Pass data_id to later tools instead of re-sending data; transform_data filters / reshapes / winsorises / imputes into a new handle whose lineage rides in every result's data_provenance.",
+              "inputSchema": {
+                "properties": {
+                  "dataset": {
+                    "description": "Bundled example (sp.list_datasets) or provider:name, e.g. 'wooldridge:wage1', 'rdatasets:AER/CPS1985'.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Optional label recorded with the handle.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "data_columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Load only these columns."
+                  },
+                  "data_sample_n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Uniform random subsample of this many rows (seed 0)."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "match",
+              "description": "Matching estimator dispatcher (ATT by default): nearest-neighbour on the propensity score or Mahalanobis distance, Abadie-Imbens nnmatch, CEM, optimal / full matching, kernel, radius, ... via method=. Returns balance diagnostics. Validation: certified evidence with scoped limitations. Known limitations: greedy nearest-neighbour matching without replacement is order-dependent: the m_order convention can differ across packages and materially moves the estimate (>5x spread on MatchIt::lalonde with Mahalanobis distance). m_order='data' and 'closest' reproduce MatchIt exactly; m_order='farthest' is StatsPAI's own dynamic rule and is not MatchIt-equivalent; bias_correction=True follows a different convention from Matching::Match's BiasAdjust: StatsPAI regresses on the full covariate vector with unweighted OLS over all controls, the reference regresses on the matching variables weighted by match counts, so bias-corrected estimates can differ from it by about 0.1%. The uncorrected estimate and its Abadie-Imbens standard error are exact.",
+              "inputSchema": {
+                "properties": {
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "estimand": {
+                    "default": "ATT",
+                    "enum": [
+                      "ATT",
+                      "ATE",
+                      "ATC"
+                    ],
+                    "type": "string"
+                  },
+                  "method": {
+                    "default": "nearest",
+                    "enum": [
+                      "nearest",
+                      "psm",
+                      "mahalanobis",
+                      "nnmatch",
+                      "cem",
+                      "optimal",
+                      "full",
+                      "kernel",
+                      "radius"
+                    ],
+                    "type": "string"
+                  },
+                  "treat": {
+                    "description": "0/1 treatment.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "covariates",
+                  "treat",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "pipeline_did",
+              "description": "End-to-end DID workflow: preflight -> did/CS estimator -> audit -> honest-DID sensitivity -> bacon decomposition -> brief. Returns one markdown report + the primary result_id. Use this when the user pastes a DID dataset and asks 'is the effect real?' -- the pipeline runs every diagnostic the literature expects.",
+              "inputSchema": {
+                "properties": {
+                  "cohort": {
+                    "description": "First-treatment cohort column. When supplied, dispatches callaway_santanna instead of classic 2x2 did.",
+                    "type": "string"
+                  },
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "id": {
+                    "description": "Unit id (panel) -- required for staggered-DID.",
+                    "type": "string"
+                  },
+                  "time": {
+                    "description": "Time column.",
+                    "type": "string"
+                  },
+                  "treat": {
+                    "description": "Binary treatment indicator.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "time",
+                  "treat",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "pipeline_iv",
+              "description": "End-to-end IV workflow: ivreg -> first-stage F (effective + Olea-Pflueger) -> Anderson-Rubin CI -> e-value. Returns one markdown report + result_id.",
+              "inputSchema": {
+                "properties": {
+                  "formula": {
+                    "description": "'y ~ x_exog + (d_endog ~ z_instrument)' style.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "formula"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "pipeline_rd",
+              "description": "End-to-end RD workflow: rdrobust -> rdplot (PNG image) -> rddensity (McCrary) -> rdsensitivity (bandwidth). Returns one markdown report + result_id + an image content block.",
+              "inputSchema": {
+                "properties": {
+                  "c": {
+                    "default": 0.0,
+                    "description": "Cutoff value.",
+                    "type": "number"
+                  },
+                  "fuzzy": {
+                    "description": "Treatment column for fuzzy RD (optional).",
+                    "type": "string"
+                  },
+                  "x": {
+                    "description": "Running variable column.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "plot_from_result",
+              "description": "Render a fitted result's diagnostic plot (event study, rdplot, synth gap, balance, ROC) as a PNG image block. Optional edits restyle it with the data locked.",
+              "inputSchema": {
+                "properties": {
+                  "edits": {
+                    "description": "sp.interactive actions; reply adds code.",
+                    "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "figsize": {
+                    "description": "Width, height in inches (default [8,5]).",
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "kind": {
+                    "description": "Plot kind, e.g. 'event_study', 'rdplot', 'synth_gap', 'love_plot', 'coef_plot'; the reply lists valid_kinds for the result.",
+                    "type": "string"
+                  },
+                  "result_id": {
+                    "description": "Handle to a fitted result.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "result_id"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "preflight",
+              "description": "Pre-fit identification checks for a method; verdict PASS, WARN or FAIL. Call before fitting unfamiliar data: overlap, cohort sizes, IV first-stage F, RD density at the cutoff.",
+              "inputSchema": {
+                "properties": {
+                  "cohort": {
+                    "type": "string"
+                  },
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "formula": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "description": "Unit id column.",
+                    "type": "string"
+                  },
+                  "instrument": {
+                    "type": "string"
+                  },
+                  "instruments": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "method": {
+                    "description": "Estimator name: 'did', 'rd', 'iv', 'synth', 'matching', 'dml', ...",
+                    "type": "string"
+                  },
+                  "running_var": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "treatment": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "method"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "rdrobust",
+              "description": "Sharp or fuzzy regression-discontinuity with robust bias-corrected CIs (Calonico-Cattaneo-Titiunik 2014). Use fuzzy= for IV-style fuzzy RD. Validation: certified evidence with scoped limitations. Known limitations: the weighted rbc bootstrap is not supported -- passing weights= with bootstrap='rbc' raises MethodIncompatibility; R-parity certification applies only to the configurations enumerated by sp.validation_scope(function='rdrobust') -- the default native mserd / triangular / p=1 / nn path (Track A 06), a manual bandwidth, and the weighted rows -- other selectors, kernels and vce choices are pinned for sp.rdbwselect or not at all for this entry point.",
+              "inputSchema": {
+                "properties": {
+                  "c": {
+                    "default": 0.0,
+                    "description": "Cutoff value.",
+                    "type": "number"
+                  },
+                  "fuzzy": {
+                    "description": "Treatment column for fuzzy RD (optional).",
+                    "type": "string"
+                  },
+                  "kernel": {
+                    "default": "triangular",
+                    "enum": [
+                      "triangular",
+                      "uniform",
+                      "epanechnikov"
+                    ],
+                    "type": "string"
+                  },
+                  "x": {
+                    "description": "Running variable column.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "recommend",
+              "description": "Method advisor: given a dataset + research question, recommends a ranked list of estimators with reasoning, precondition checks, and a full suggested workflow. This is the first call an agent should make if it doesn't know which estimator to run. Supports DAG input, mediator / proxy / principal-strata variables, and optional resampling-stability verification.",
+              "inputSchema": {
+                "properties": {
+                  "covariates": {
+                    "description": "Covariate columns.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "cutoff": {
+                    "description": "RD cutoff value.",
+                    "type": "number"
+                  },
+                  "design": {
+                    "description": "Override auto-detected design.",
+                    "enum": [
+                      "rct",
+                      "did",
+                      "rd",
+                      "iv",
+                      "observational",
+                      "panel",
+                      "cross-section"
+                    ],
+                    "type": "string"
+                  },
+                  "id": {
+                    "description": "Unit identifier (panel).",
+                    "type": "string"
+                  },
+                  "instrument": {
+                    "description": "Instrumental variable.",
+                    "type": "string"
+                  },
+                  "running_var": {
+                    "description": "Running variable (RD).",
+                    "type": "string"
+                  },
+                  "time": {
+                    "description": "Time column (panel / DID).",
+                    "type": "string"
+                  },
+                  "treatment": {
+                    "description": "Treatment / exposure column.",
+                    "type": "string"
+                  },
+                  "verify": {
+                    "default": false,
+                    "description": "If True, run resampling-stability checks on top recommendations.",
+                    "type": "boolean"
+                  },
+                  "y": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "regress",
+              "description": "Fit an OLS regression; classical SEs unless robust= or cluster=. Input is a Wilkinson-style formula like 'y ~ x1 + x2'. Use this for baseline specifications or covariate-adjusted RCT analyses. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "cluster": {
+                    "description": "Column name for cluster-robust SEs.",
+                    "type": "string"
+                  },
+                  "formula": {
+                    "description": "R-style formula, e.g. 'y ~ x1 + x2'",
+                    "type": "string"
+                  },
+                  "robust": {
+                    "default": "nonrobust",
+                    "enum": [
+                      "hc1",
+                      "hc2",
+                      "hc3",
+                      "nonrobust"
+                    ],
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "formula"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "route_estimator",
+              "description": "Route a research question to estimator calls without data. Give the family (did / iv / rd / matching / ml_causal / qte / dynamic_panel) and answers to its decision questions; get the matching registered functions with example calls, why each is right, the assumptions it adds and the guide section to read, plus the unanswered questions and the one that narrows the choice most. Call with no answers to see the questions. The full guide is readable at statspai://guide/{family}.",
+              "inputSchema": {
+                "properties": {
+                  "answers": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "question_key -> answer (see the questions returned when omitted).",
+                    "type": "object"
+                  },
+                  "family": {
+                    "description": "Estimator family.",
+                    "enum": [
+                      "did",
+                      "iv",
+                      "rd",
+                      "matching",
+                      "ml_causal",
+                      "qte",
+                      "dynamic_panel"
+                    ],
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "family"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "sdid",
+              "description": "Synthetic difference-in-differences (Arkhangelsky et al. 2021): unit and time weights, one treated unit or block. Long panel; placebo / bootstrap / jackknife SEs. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "se_method": {
+                    "default": "placebo",
+                    "description": "'noinference' needs treat=.",
+                    "enum": [
+                      "placebo",
+                      "bootstrap",
+                      "jackknife",
+                      "noinference"
+                    ],
+                    "type": "string"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "treat": {
+                    "description": "0/1 treatment column (block designs).",
+                    "type": "string"
+                  },
+                  "treat_time": {
+                    "description": "First treated period.",
+                    "type": [
+                      "integer",
+                      "number",
+                      "string"
+                    ]
+                  },
+                  "treat_unit": {
+                    "description": "Treated unit value (or use treat=).",
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "time",
+                  "unit",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "search_functions",
+              "description": "Search the StatsPAI function registry by task keywords or a short phrase (e.g. 'staggered adoption event study', 'weak instrument robust CI'). Returns ranked matches with one-line descriptions, category and validation tier. Use it when no listed tool fits, then describe_function for the parameters and call_function to run it.",
+              "inputSchema": {
+                "properties": {
+                  "category": {
+                    "description": "Optional registry category filter (e.g. 'causal', 'panel', 'regression', 'diagnostics').",
+                    "type": "string"
+                  },
+                  "limit": {
+                    "default": 10,
+                    "description": "Maximum number of matches to return.",
+                    "maximum": 50,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "query": {
+                    "description": "Keywords or a short task description.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "sensitivity",
+              "description": "Unified sensitivity analysis for observational causal estimates -- supports Oster (2019) delta/R-max, Cinelli-Hazlett (2020) omitted-variable bias bounds, and E-values (VanderWeele-Ding 2017). Tells the agent how strong an unobserved confounder would have to be to overturn the result. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "controls": {
+                    "description": "Observed control columns.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "include_oster": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "include_rosenbaum": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "include_sensemakr": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "result": {
+                    "description": "Fitted regression / causal result handle (result_id from a prior fit run with as_handle=true). Required -- the bounds are computed relative to this estimate.",
+                    "type": "string"
+                  },
+                  "rho_max": {
+                    "description": "Oster R_max for the Oster bound. Default: min(1, 1.3 x R^2 of the controlled regression).",
+                    "type": "number"
+                  },
+                  "treat": {
+                    "description": "Treatment column.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column (lets the bound recompute covariate R^2 from data alongside the result).",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "sensitivity_from_result",
+              "description": "Sensitivity of a cached fit (result_id). 'evalue' (default): E-value from the estimate. 'oster' (delta / R-max) and 'cinelli_hazlett' (OVB bounds) refit OLS of y on treat + controls on the fit's data: from a regress formula (name the term with treat) or passed as y / treat / controls. 'auto': sensitivity dashboard.",
+              "inputSchema": {
+                "properties": {
+                  "benchmark_covariate": {
+                    "description": "Cinelli-Hazlett benchmark column (optional).",
+                    "type": "string"
+                  },
+                  "controls": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "measure": {
+                    "default": "SMD",
+                    "description": "evalue: scale of the estimate. SMD / MD (a mean difference) need sd; RR / OR / HR are ratios.",
+                    "enum": [
+                      "SMD",
+                      "MD",
+                      "RR",
+                      "OR",
+                      "HR"
+                    ],
+                    "type": "string"
+                  },
+                  "method": {
+                    "default": "evalue",
+                    "enum": [
+                      "evalue",
+                      "oster",
+                      "cinelli_hazlett",
+                      "auto"
+                    ],
+                    "type": "string"
+                  },
+                  "result_id": {
+                    "description": "Handle to a fitted causal result.",
+                    "type": "string"
+                  },
+                  "sd": {
+                    "description": "evalue with SMD / MD: the outcome's standard deviation (1 if already standardised).",
+                    "type": "number"
+                  },
+                  "treat": {
+                    "description": "Term to bound.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "oster / cinelli_hazlett.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "result_id"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "spec_curve",
+              "description": "Specification-curve analysis (Simonsohn et al. 2020): enumerates every combination of model choices the user declares defensible, runs them all, and returns the sign/magnitude distribution. Use when an agent needs to report robustness across a researcher-degree-of-freedom multiverse. Validation: validated evidence tier (known-truth, reference, external-parity, or Monte Carlo artifact).",
+              "inputSchema": {
+                "properties": {
+                  "alpha": {
+                    "default": 0.05,
+                    "type": "number"
+                  },
+                  "cluster_var": {
+                    "description": "Cluster column for clustered SEs.",
+                    "type": "string"
+                  },
+                  "controls": {
+                    "description": "The multiverse of control sets: a list of control-column lists, one per specification.",
+                    "items": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "se_types": {
+                    "description": "Standard-error flavours to sweep (e.g. 'classical', 'hc1', 'cluster').",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "x": {
+                    "description": "Focal regressor (treatment) column.",
+                    "type": "string"
+                  },
+                  "y": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "sun_abraham",
+              "description": "Sun-Abraham (2021) interaction-weighted event study for staggered adoption (Stata eventstudyinteract, fixest sunab). Cohort column g = first-treatment period, 0 / NaN never treated. Validation: certified parity evidence.",
+              "inputSchema": {
+                "properties": {
+                  "aggregation": {
+                    "description": "Headline ATT; omitted = fixest_att (fixest agg='att'); event_time = equal weight per relative time (pre-1.41 default).",
+                    "enum": [
+                      "event_time",
+                      "fixest_att"
+                    ],
+                    "type": "string"
+                  },
+                  "cluster": {
+                    "type": "string"
+                  },
+                  "control_group": {
+                    "default": "nevertreated",
+                    "enum": [
+                      "nevertreated",
+                      "lastcohort"
+                    ],
+                    "type": "string"
+                  },
+                  "covariates": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "crit_dist": {
+                    "description": "Critical values: 't' = t(G-1) as Stata and fixest (omitted = 't'); 'normal' = the pre-1.41 default.",
+                    "enum": [
+                      "t",
+                      "normal"
+                    ],
+                    "type": "string"
+                  },
+                  "g": {
+                    "description": "First-treatment cohort.",
+                    "type": "string"
+                  },
+                  "i": {
+                    "description": "Unit ID column",
+                    "type": "string"
+                  },
+                  "t": {
+                    "description": "Time column",
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "g",
+                  "i",
+                  "t",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "synth",
+              "description": "Synthetic control (Abadie et al.) and its variants through one entry: classic SCM with placebo inference, synthetic DiD, augmented / penalized SCM, generalized SC (gsynth), staggered adoption and more via method=. Panel in long format, one treated unit (staggered: a treatment column instead). Validation: certified evidence with scoped limitations. Known limitations: Classical SCM certification is specification-specific: ADH/Synth parity requires passing the same special_predictors recipe; the default outcome-only V=I path is a documented Kaul-style convention; Default native classical SCM can differ from Synth on Basque-style panels by a documented local-optimum convention (the outer V optimisation has multiple near-equivalent minima); use backend='synth' or canonical special_predictors when exact R parity is required.",
+              "inputSchema": {
+                "properties": {
+                  "covariates": {
+                    "description": "Predictor columns matched on.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "method": {
+                    "default": "classic",
+                    "enum": [
+                      "classic",
+                      "penalized",
+                      "demeaned",
+                      "detrended",
+                      "unconstrained",
+                      "elastic_net",
+                      "augmented",
+                      "sdid",
+                      "gsynth",
+                      "staggered",
+                      "mc",
+                      "discos",
+                      "multi_outcome",
+                      "scpi",
+                      "bayesian",
+                      "bsts",
+                      "penscm",
+                      "fdid",
+                      "rcm",
+                      "cluster",
+                      "sparse",
+                      "kernel"
+                    ],
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "description": "Outcome column.",
+                    "type": "string"
+                  },
+                  "placebo": {
+                    "default": true,
+                    "description": "In-space placebo inference.",
+                    "type": "boolean"
+                  },
+                  "time": {
+                    "description": "Period column.",
+                    "type": "string"
+                  },
+                  "treated_unit": {
+                    "description": "Value of unit that is treated.",
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
+                  "treatment": {
+                    "description": "0/1 column, method='staggered' only.",
+                    "type": "string"
+                  },
+                  "treatment_time": {
+                    "description": "First treated period.",
+                    "type": [
+                      "integer",
+                      "number",
+                      "string"
+                    ]
+                  },
+                  "unit": {
+                    "description": "Unit column.",
+                    "type": "string"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "time",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "transform_data",
+              "description": "Derive a new dataset from a data_id (or data_path / inline data) by applying `operations` in order, and return a new data_id with the lineage recorded. Operations (each an object with `op`): query {expr} (pandas DataFrame.query), select {columns}, drop {columns}, rename {mapping}, dropna {columns?}, fillna {value | mapping}, assign {column, expr} (DataFrame.eval), sort {by, ascending?}, sample {n, seed?}, winsor {columns?, cuts?=[1,99], by?, trim?, method?, include_infinite?} (in place), wide_to_long {stubnames, i, j, sep?, suffix?}, long_to_wide {index, columns, values}, mice {columns?, m?} (single completed dataset), function {name, arguments?} (any sp.<name> taking data= and returning a DataFrame). query / assign expressions are limited to columns (backticks for odd names), constants, operators, in / not in, math functions (log, exp, sqrt, abs, ...) and col.isnull()/isin()/between()/str.contains(); other attribute access, subscripts and @locals fail with error_kind='unsafe_expression'.",
+              "inputSchema": {
+                "properties": {
+                  "name": {
+                    "description": "Optional label for the new handle.",
+                    "type": "string"
+                  },
+                  "operations": {
+                    "description": "Ordered list of {op, ...} objects.",
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "data_columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Load only these columns."
+                  },
+                  "data_sample_n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Uniform random subsample of this many rows (seed 0)."
+                  },
+                  "result_id": {
+                    "type": "string",
+                    "description": "Handle of an earlier fit made with as_handle=true."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "operations"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            },
+            {
+              "name": "vcov_from_result",
+              "description": "Standard errors of a cached fit (result_id) under another vce: re-runs the fit's own call with only vce= changed, so the SEs equal a direct refit. One vce returns the new result; a list returns a side-by-side table with the ratio to the fitted SE.",
+              "inputSchema": {
+                "properties": {
+                  "result_id": {
+                    "description": "Handle to a fit from an estimator with vce=.",
+                    "type": "string"
+                  },
+                  "terms": {
+                    "description": "Table: keep only these coefficients.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "vce": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    ],
+                    "description": "Stata-style request ('robust', 'hc3', 'cluster state', 'cluster state year') or a list of them."
+                  },
+                  "data_path": {
+                    "type": "string",
+                    "description": "Absolute path of a data file on the server."
+                  },
+                  "data_id": {
+                    "type": "string",
+                    "description": "Data handle (d_...) from load_data; replaces data_path."
+                  },
+                  "data_records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Small inline table as row objects."
+                  },
+                  "data_csv": {
+                    "type": "string",
+                    "description": "Small inline table as CSV text."
+                  },
+                  "max_output_bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Result byte budget (default 262144; 0 = none)."
+                  },
+                  "as_handle": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Cache the fit and return its result_id."
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "minimal",
+                      "standard",
+                      "agent"
+                    ],
+                    "default": "agent",
+                    "description": "Payload depth; agent is the fullest."
+                  }
+                },
+                "required": [
+                  "result_id",
+                  "vce"
+                ],
+                "type": "object"
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Fields: statspai://schema/result"
+              }
+            }
+          ]
+        }
+      },
+      "elapsed_s": 0.06
+    }
+  ],
+  "stderr_tail": []
+}
