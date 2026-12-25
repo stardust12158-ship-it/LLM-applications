@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "experiment": "E5 交叉互证 · 可视化工作台 · 全体一轮",
+    "tool": "dsh-schelling-ui 可视化工作台（教师预制插件，隔离运行实例）",
+    "recordedAt": "2026-12-23T18:19:06.495Z",
+    "parameters": {
+      "gridRows": 10,
+      "gridCols": 9,
+      "tolerance": 0.4,
+      "seed": 42,
+      "moveMode": "全体一轮",
+      "stepsPerFrame": 1,
+      "delayMs": 500,
+      "occupancy": "57 个个体 / 33 个空格（固定导入网格）"
+    },
+    "method": "工作台参数经真实页面控件设置，原样导入讲义金标准网格；每 20 ms 读取页面统计 DOM，逐步读取 canvas 像素还原网格。"
+  },
+  "goldGridRows": [
+    "AAB..BBA.",
+    "AB.BA.AB.",
+    ".BAAB.BA.",
+    "A.B..BAB.",
+    ".BAB.A.BA",
+    "AB.AAB.B.",
+    "B.A.BA.AB",
+    ".AB.B.AB.",
+    "A.BB.A.B.",
+    "BB.A..BAB"
+  ],
+  "importedGridEqualsLecture": true,
+  "initialSnapshot": {
+    "status": "就绪",
+    "stats": {
+      "步数": "0",
+      "总迁移次数": "0",
+      "隔离指数": "24.5%",
+      "满意比例": "29.8%",
+      "不满意数量": "40",
+      "总个体数": "57"
+    },
+    "hint": "当前为导入网格（9 × 10）；点击「重置分布」会按当前参数重新生成并替换它。",
+    "convergedMsg": "",
+    "stalledMsg": "",
+    "controls": {
+      "sizePressed": "50×50",
+      "gridValue": [
+        "9 × 10（已导入）",
+        "全体一轮",
+        "0.40",
+        "80%",
+        "整数",
+        "1 步/帧",
+        "500 ms"
+      ],
+      "moveMode": "全体一轮",
+      "tolerance": "0.4",
+      "density": "0.8",
+      "seed": "42",
+      "stepsPerFrame": "1",
+      "delay": "500"
+    },
+    "buttons": [
+      {
+        "text": "重置分布",
+        "disabled": false
+      },
+      {
+        "text": "开始仿真",
+        "disabled": false
+      }
+    ],
+    "canvas": {
+      "rows": 10,
+      "cols": 9,
+      "width": 1080,
+      "height": 1200
+    }
+  },
+  "initial": {
+    "step": 0,
+    "totalMoves": 0,
+    "isolationText": "24.5%",
+    "isolation": 24.5,
+    "satisfactionText": "29.8%",
+    "satisfaction": 29.8,
+    "unhappy": 40,
+    "occupied": 57
+  },
+  "observedStates": [
+    {
+      "observedAtMs": 0,
+      "step": 0,
+      "totalMoves": 0,
+      "unhappy": 40,
+      "isolationText": "24.5%",
+      "satisfactionText": "29.8%",
+      "status": "就绪"
+    },
+    {
+      "observedAtMs": 3,
+      "step": 1,
+      "totalMoves": 40,
+      "unhappy": 10,
+      "isolationText": "69.3%",
+      "satisfactionText": "82.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 505,
+      "step": 2,
+      "totalMoves": 50,
+      "unhappy": 1,
+      "isolationText": "82.2%",
+      "satisfactionText": "98.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1029,
+      "step": 3,
+      "totalMoves": 51,
+      "unhappy": 0,
+      "isolationText": "85.1%",
+      "satisfactionText": "100.0%",
+      "status": "已收敛"
+    }
+  ],
+  "gridByStep": {
+    "0": [
+      "AAB..BBA.",
+      "AB.BA.AB.",
+      ".BAAB.BA.",
+      "A.B..BAB.",
+      ".BAB.A.BA",
+      "AB.AAB.B.",
+      "B.A.BA.AB",
+      ".AB.B.AB.",
+      "A.BB.A.B.",
+      "BB.A..BAB"
+    ],
+    "1": [
+      "A.AAABBB.",
+      "AAA..A.B.",
+      "AB..AB.B.",
+      "A..AAAB..",
+      "AB...ABB.",
+      ".BAA..BB.",
+      ".BBAA...B",
+      "AB.BBA..B",
+      "ABBB.AAB.",
+      "BB.BBBAB."
+    ],
+    "2": [
+      "A.AAAABB.",
+      "AAA....B.",
+      "A.AAA..B.",
+      "A..AAAB..",
+      "ABB..ABB.",
+      "AB.A..BB.",
+      ".B.AA...B",
+      "AB.BBA..B",
+      "BBBBBAAB.",
+      "BB.BBB.BB"
+    ],
+    "3": [
+      "A.AAAABB.",
+      "AAAA...B.",
+      "A.AAA..B.",
+      "A..AAAB..",
+      "ABB..ABB.",
+      "AB.A..BB.",
+      ".B.AA...B",
+      ".B.BBA..B",
+      "BBBBBAAB.",
+      "BB.BBB.BB"
+    ]
+  },
+  "screenshots": {
+    "0": "E5_工作台_全体一轮_步0_初始.png",
+    "1": "E5_工作台_全体一轮_步1.png",
+    "2": "E5_工作台_全体一轮_步2.png",
+    "3": "E5_工作台_全体一轮_步3_终局.png"
+  },
+  "finalSnapshot": {
+    "status": "已收敛",
+    "stats": {
+      "步数": "3",
+      "总迁移次数": "51",
+      "隔离指数": "85.1%",
+      "满意比例": "100.0%",
+      "不满意数量": "0",
+      "总个体数": "57"
+    },
+    "hint": "当前为导入网格（9 × 10）；点击「重置分布」会按当前参数重新生成并替换它。",
+    "convergedMsg": "已收敛：没有个体还想搬家。",
+    "stalledMsg": "",
+    "controls": {
+      "sizePressed": "50×50",
+      "gridValue": [
+        "9 × 10（已导入）",
+        "全体一轮",
+        "0.40",
+        "80%",
+        "整数",
+        "1 步/帧",
+        "500 ms"
+      ],
+      "moveMode": "全体一轮",
+      "tolerance": "0.4",
+      "density": "0.8",
+      "seed": "42",
+      "stepsPerFrame": "1",
+      "delay": "500"
+    },
+    "buttons": [
+      {
+        "text": "重置分布",
+        "disabled": false
+      },
+      {
+        "text": "已收敛",
+        "disabled": true
+      }
+    ],
+    "canvas": {
+      "rows": 10,
+      "cols": 9,
+      "width": 1080,
+      "height": 1200
+    }
+  },
+  "final": {
+    "step": 3,
+    "totalMoves": 51,
+    "isolationText": "85.1%",
+    "isolation": 85.1,
+    "satisfactionText": "100.0%",
+    "satisfaction": 100,
+    "unhappy": 0,
+    "occupied": 57
+  },
+  "comparison": {
+    "toolSteps": 3,
+    "workbenchSteps": 3,
+    "stepsEqual": true,
+    "toolTrace": [
+      {
+        "step": 0,
+        "unhappy": 40
+      },
+      {
+        "step": 1,
+        "unhappy": 10
+      },
+      {
+        "step": 2,
+        "unhappy": 1
+      },
+      {
+        "step": 3,
+        "unhappy": 0
+      }
+    ],
+    "workbenchStepUnhappy": [
+      {
+        "step": 0,
+        "unhappy": 40
+      },
+      {
+        "step": 1,
+        "unhappy": 10
+      },
+      {
+        "step": 2,
+        "unhappy": 1
+      },
+      {
+        "step": 3,
+        "unhappy": 0
+      }
+    ],
+    "traceEqual": true,
+    "finalGridEqual": true,
+    "toolFinalStats": {
+      "avgRatio": "85.1%",
+      "happy": 57,
+      "unhappy": 0,
+      "isolated": 0
+    },
+    "workbenchFinalStats": {
+      "isolation": "85.1%",
+      "satisfaction": "100.0%",
+      "unhappy": 0,
+      "occupied": 57
+    }
+  }
+}

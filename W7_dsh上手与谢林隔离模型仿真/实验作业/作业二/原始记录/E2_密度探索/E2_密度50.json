@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "experiment": "E2 密度探索",
+    "densityPercent": 50,
+    "tool": "dsh-schelling-ui 可视化工作台（教师预制插件，隔离运行实例）",
+    "recordedAt": "2026-12-23T18:15:06.542Z",
+    "parameters": {
+      "size": [
+        50,
+        50
+      ],
+      "tolerance": 0.3,
+      "density": 50,
+      "seed": 42,
+      "moveMode": "全体一轮",
+      "stepsPerFrame": 1,
+      "delayMs": 60
+    }
+  },
+  "initial": {
+    "snapshot": {
+      "status": "就绪",
+      "stats": {
+        "步数": "0",
+        "总迁移次数": "0",
+        "隔离指数": "47.5%",
+        "满意比例": "70.4%",
+        "不满意数量": "358",
+        "总个体数": "1211"
+      },
+      "hint": "",
+      "convergedMsg": "",
+      "stalledMsg": "",
+      "controls": {
+        "sizePressed": "50×50",
+        "gridValue": [
+          "50 × 50",
+          "全体一轮",
+          "0.30",
+          "50%",
+          "整数",
+          "1 步/帧",
+          "60 ms"
+        ],
+        "moveMode": "全体一轮",
+        "tolerance": "0.3",
+        "density": "0.5",
+        "seed": "42",
+        "stepsPerFrame": "1",
+        "delay": "60"
+      },
+      "buttons": [
+        {
+          "text": "重置分布",
+          "disabled": false
+        },
+        {
+          "text": "开始仿真",
+          "disabled": false
+        }
+      ],
+      "canvas": {
+        "rows": 50,
+        "cols": 50,
+        "width": 1200,
+        "height": 1200
+      }
+    },
+    "numeric": {
+      "step": 0,
+      "totalMoves": 0,
+      "isolationText": "47.5%",
+      "isolation": 47.5,
+      "satisfactionText": "70.4%",
+      "satisfaction": 70.4,
+      "unhappy": 358,
+      "occupied": 1211
+    }
+  },
+  "observedTrajectory": [
+    {
+      "observedAtMs": 15,
+      "step": 0,
+      "totalMoves": 0,
+      "unhappy": 358,
+      "isolationText": "47.5%",
+      "satisfactionText": "70.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 132,
+      "step": 2,
+      "totalMoves": 396,
+      "unhappy": 6,
+      "isolationText": "80.3%",
+      "satisfactionText": "99.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 248,
+      "step": 4,
+      "totalMoves": 404,
+      "unhappy": 0,
+      "isolationText": "80.9%",
+      "satisfactionText": "100.0%",
+      "status": "已收敛"
+    }
+  ],
+  "startAttempted": true,
+  "final": {
+    "snapshot": {
+      "status": "已收敛",
+      "stats": {
+        "步数": "4",
+        "总迁移次数": "404",
+        "隔离指数": "80.9%",
+        "满意比例": "100.0%",
+        "不满意数量": "0",
+        "总个体数": "1211"
+      },
+      "hint": "",
+      "convergedMsg": "已收敛：没有个体还想搬家。",
+      "stalledMsg": "",
+      "controls": {
+        "sizePressed": "50×50",
+        "gridValue": [
+          "50 × 50",
+          "全体一轮",
+          "0.30",
+          "50%",
+          "整数",
+          "1 步/帧",
+          "60 ms"
+        ],
+        "moveMode": "全体一轮",
+        "tolerance": "0.3",
+        "density": "0.5",
+        "seed": "42",
+        "stepsPerFrame": "1",
+        "delay": "60"
+      },
+      "buttons": [
+        {
+          "text": "重置分布",
+          "disabled": false
+        },
+        {
+          "text": "已收敛",
+          "disabled": true
+        }
+      ],
+      "canvas": {
+        "rows": 50,
+        "cols": 50,
+        "width": 1200,
+        "height": 1200
+      }
+    },
+    "numeric": {
+      "step": 4,
+      "totalMoves": 404,
+      "isolationText": "80.9%",
+      "isolation": 80.9,
+      "satisfactionText": "100.0%",
+      "satisfaction": 100,
+      "unhappy": 0,
+      "occupied": 1211
+    }
+  },
+  "initialGridRows": [
+    ".B.BB.A..A...A.BAA..A.BAA..BA...AA....BBAAB.B.BB.B",
+    "..BBBA....BA.B.A.BB.ABA..BA.A....BAB.AAB..A.AA.A.A",
+    "...AA.A.AA.AB..A....A..A..B..AB........A..B.BAA...",
+    ".BAAA....B.AAABB..AA.BBBAB.B......AAB...AA..B.B...",
+    "..A........B..BBA.....A.A....B..AB.A...AAB..ABB...",
+    "A.AA..BB..AAA...BB.A..A.B.BA..BA...B..B.AB.BA..BA.",
+    "A..BB.A..AABABBB...B.BA.BBA..B.A.ABB...A.BB.......",
+    "...A.A...BB.ABABB.B.B.B.A..A..BB.B.BBB......ABA.B.",
+    "A.A..B...BBA..B.BB...B..AB..B..BBBAB.BAB......BB..",
+    "ABAA.ABBA.A.BAB..A....AB.A.B........A.B.AA...BB..B",
+    "AAAB.A..A.BA.A.B.B.BBAAAAB.AB....B..A...AB..B..BBA",
+    "B..A.BB..AA.....B..BABA...AA.B....BA.A..B.A.A.BBB.",
+    "AAABABB.A..B...A..AA.A........BA.A.AA.B..BAB..A..B",
+    ".....B.B..A.B.A.A....A.A..AA...BBBAA.B..ABB.AA.A..",
+    "...A...ABAB...B...AB.B...BA...........BABBBAA..A..",
+    "AB......AA.B.B..A..BA.A..AAB.ABA.A..B..A..AAA.ABAA",
+    "B..BBB...B.AAAAAA.A..A.A.BB.B.A......AB.BB.A...B.A",
+    "AB..BBA...AAB.....AA.AAAB.AA..AAB.ABABAB..AA..B..A",
+    ".A..BBAA...AA..B..B..BB...AB...A..A.B..AAABAA.B..B",
+    ".AA....A..B.A..A...AABAAA.A.B..B.B.AB.BABA.AB...AB",
+    "B.....A.B..B.A.A.AB.BA....B..B...A..B...BBAAA.BA.B",
+    "AB....BA..A..A..BBA.....ABB..B...B.A..BBA.ABA.AB..",
+    "B.BABAA.B.....B.A.BA.BA..BB..AA..BA.......ABA.B.AA",
+    "B.BB..BAA..AB...B..BB.BAB.......AAABB.B.B..AA..BAA",
+    "ABA.BAB..AA.AAB.AA.AA.BA...BB.....BAA.A.A..B.BAAB.",
+    "BA.AA.B...BBAB.BA.BBA....B.B.AB.B.AA...A.ABA.AB...",
+    "BBBA..B......AA..A.B.A.BABB..B....AA........A...BA",
+    "A.B...AA.A..AA.AAA.BBA.BB.AA.A....BBB....B.AAA.AA.",
+    "B..BBA.B...B...B.BB...AB.BBB.....B..A..B.A.AB..BB.",
+    "....B.A.ABA..A....AA..BAAAA.B..AB..B...BB....A..BB",
+    ".A..BAB...B...ABAB..A..AB.AA.BAAA.AA.BAA.B..A...B.",
+    "BA..A..B.A.....A....A.BAABBBBBB.BA.A.B.A.AA.BBB...",
+    ".A..AB..B.AA..BAB.A.BAB.BB..B....A.ABAAB.B....B.B.",
+    ".A.B.A.A.BA..B.A.AA.....AA..A.ABA.A.B..A...A.AABBA",
+    "...B.A.B.A.B.B.AAA.A....B...BBA.A.BBABA.....AB...A",
+    "......A..A.AA.A....B.B.B.BB.B..A..B.B....AA.BA...A",
+    ".BB.B.A..A.BA.AA.BAB..BABBA...A...AB.B.BAA....A...",
+    "....B.B....AB..BAAAA..BBB.....BAA..AB.B..BBBAABA.A",
+    ".AAA...B......BB.B.A...A.B.A.B..AA...AB..A..ABBAA.",
+    ".BB..A....A...AA..ABAABB...AA.BAA...BBAA..BB.B.B..",
+    "..A.BBABBABAAAB..B.BABBBA..BA.A..B.A...B.AB.A.A..A",
+    ".A..BAAB..A.A.A.......A.BBA.B.A....A...A......AA.B",
+    ".B..A.AAB...A.B.AA.....BAB..A.A.AB.BBB.AAA...ABB.B",
+    "..B.BBA.ABAB..B...A.A.B..BA..BB.B.BAB.ABB.AA.A...A",
+    ".B........B.ABA.A..BB.....A..A.AA.B...AB..B.ABA.BA",
+    "ABAB...BB..B.B...A.....A..AA..B...AAABB...B.A...A.",
+    "BAA.A.B.B.B.ABBABAB.AA.BBABA....AB..B...AA..ABBABB",
+    "...AA...B.....B.A......B.BBABBB.B.AB.A.B.AA.B.BA..",
+    "..B.BBBA.....AAA..B.BB.B....BB..A.A...AAB.BB....A.",
+    ".A.A.BBBBA.ABA...B.BA.AA.B.BAAB....B...B.B..A.A..A"
+  ],
+  "finalGridRows": [
+    "BB.BBAA.AA......AAB.AA.AA...A...AA...ABBAAA...BB..",
+    "..BBBB.....A...ABBBBA...AB..A...A....AAB..AAAA....",
+    ".BBAA.A.AA.A.AAAB.A.A...ABB.............A.AA.AAA..",
+    "..AAA......AAABBB.AABBBBAA.BB.....AA....AA....B...",
+    "AAAA..........BB......A.A..B.B.....A...AAB..ABB...",
+    "A.AAABBB..AAA...BBB...A.B......A...BB.B.AB.AA.....",
+    "A..BB....AA.ABBBBB....A.BB..BB.AA.BB..B.BBB.....B.",
+    "A...B...BBB.AB.BB.BBB...AA.A..BB.B.BBB....B..B..B.",
+    "A.A....BBBB.ABB.BB..BB..A...B.BBBBABBB.......BBB..",
+    "A.AA.ABBAA.B.AB.......A...........AB.B..AA...BB...",
+    "AAA..A.BA...AABB..ABBAAAA..A......AAA...A.....BBB.",
+    "....BBB..AAB.AA.B.AB..A..AAA.BB....A..B...AABBBBBB",
+    "AAABBBB.A..B..AA..AA.A.......B.....AA.B..B..A.B.BB",
+    "...A.B..A...B...AA...A.A..AA..BBBBAABBB..BBBAA.A..",
+    "...A.....A.B....A..B......A............ABBBAA..AA.",
+    "........AA......A.BB..A..AA......A..B..AB.AAAA.AAA",
+    "...BBB.....AAAAAA.AB.AAA.BB.B.A...A.....BB.A.....A",
+    "....BBA.BBAA.BBA..AA.AAA..AA..AA..A.B....BAAABB..A",
+    ".A.BBBAA..AAA.......ABBB..A....A..A.B..AAA.AABB..B",
+    ".AAA...A.BB.A..A...AABAAA.A.B.....AAB..A.A.A.B...B",
+    ".A......BBBBAA.A.......A..B..B..BB..BB..BBAAA....B",
+    ".....A.BBB...AAABB......BBB..B..BBAAA.BB..A.A....A",
+    "B.B..AA.......BA.B..B..A.BBB.AA..BA......AA.A...AA",
+    "B.BB.BBAA.A...B....BBBBA....BA.AAAABBB.BBBAAA...AA",
+    "...A..BB.AA.AABBAAAAA.BA...BB......AAA..A.....AA.A",
+    "B..AABB.BABBA...AA.BAA...BBBAA..B.AA...AA..B......",
+    "BBBAABBBB....AA..AABAA.B.BB.......AA....A...A.....",
+    ".BB.B.AAB...AA.AAA.BBA.BB.AAA.AA.BBBB.....AAAA.AA.",
+    "...BB.A.B..B.....BBA...B.BBBA....B.....B..AA.A.BB.",
+    "BA..B......BBAAAB.AA...AAAABB..A......ABB....A..BB",
+    "BA..B.BBB..B..A.B...A.AA.BAA.BAAAAAA.BAA..A..AA.B.",
+    "AA..AABBB......AA...AA.A.BBBBBB..A.ABB.AAAA.BBB...",
+    "AABBA.B.B.AA.B.A..A...B.BBB.B..A.AAABAAA.....BB.B.",
+    ".ABB.AA...A.BB.A.AAA..B.AA...BAAA...BA....AA...BBA",
+    ".A.BAAA..AA..BBAAA..BB...B..BBA.A.BBBA....A......A",
+    "......A..A.AA.A...AB.B.B.BB.B.AA.BBB....AAAB.....A",
+    ".BB.BBA..A..A.AA..AB..BBBB.....AAA..BB..AA.BB.....",
+    "....BB........BBAAAA..BBB......AAA..B.B..BBBAA.A.A",
+    ".AAAB..BB.....BB...A....BBBA.B..AA..B.B.....ABBAAA",
+    ".BB....B......AA....AABB...AAB.AA.BBBBAA..BB.BB...",
+    "....BAABB..AAA.A...BABBBB...A.AA.B.A..A...BB..A...",
+    "..A.BAAB....A.B..A.B....BB.A..A....A...A......AA.B",
+    ".....BAA....A.B.AA.......B....A...BBBB.AAAA.AABB.B",
+    "..B.BBA......BB..AAABBB..BA..BBABBBBBBABB.AA.AB..A",
+    "BB.BB..B.....B.AAA.BB....BA....A.BB..AABB.B.A....A",
+    "B.AAA..BBB.B.B...A.B..B.BAAA.BB.BBAAA.....B.A.B...",
+    ".AA.A.BBB.B..BBA.A..AABBB..ABB....AA.A..AAB.ABBABB",
+    "..AAA...B.B...BA....B..B.BBABBBB..A..A.A.A.B..BAB.",
+    ".BB.BBB.B....AAA..B.BB.B.BB.BB....AAAAAAABBBB.B...",
+    ".AAA.BBBB..B.A...B...AAAAB..AA....A......B.AA....A"
+  ]
+}

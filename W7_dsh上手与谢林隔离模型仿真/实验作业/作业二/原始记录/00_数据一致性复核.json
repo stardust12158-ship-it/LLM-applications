@@ -1,0 +1,329 @@
+{
+  "generatedAt": "2026-12-23T18:20:36.898Z",
+  "purpose": "从工作台 canvas 像素还原的网格独立重算指标，与页面统计值核对。未更改任何实验记录。",
+  "allPass": true,
+  "audits": [
+    {
+      "label": "E1 initial",
+      "file": "E1_运行记录.json",
+      "tolerance": 0.3,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1971,
+        "isolated": 7,
+        "happy": 1494,
+        "unhappy": 477,
+        "avgRatio": 0.4887135098438559,
+        "isolationText": "48.9%",
+        "satisfactionText": "75.8%"
+      },
+      "reported": {
+        "unhappy": 477,
+        "isolationText": "48.9%",
+        "satisfactionText": "75.8%",
+        "occupied": 1971
+      },
+      "pass": true
+    },
+    {
+      "label": "E1 final",
+      "file": "E1_运行记录.json",
+      "tolerance": 0.3,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1971,
+        "isolated": 0,
+        "happy": 1971,
+        "unhappy": 0,
+        "avgRatio": 0.7360054118045002,
+        "isolationText": "73.6%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "73.6%",
+        "satisfactionText": "100.0%",
+        "occupied": 1971
+      },
+      "pass": true
+    },
+    {
+      "label": "E2 50% final",
+      "file": "E2_密度50.json",
+      "tolerance": 0.3,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1211,
+        "isolated": 24,
+        "happy": 1211,
+        "unhappy": 0,
+        "avgRatio": 0.8092530188149383,
+        "isolationText": "80.9%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "80.9%",
+        "satisfactionText": "100.0%",
+        "occupied": 1211
+      },
+      "pass": true
+    },
+    {
+      "label": "E2 80% final",
+      "file": "E2_密度80.json",
+      "tolerance": 0.3,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1971,
+        "isolated": 0,
+        "happy": 1971,
+        "unhappy": 0,
+        "avgRatio": 0.7579908675799107,
+        "isolationText": "75.8%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "75.8%",
+        "satisfactionText": "100.0%",
+        "occupied": 1971
+      },
+      "pass": true
+    },
+    {
+      "label": "E2 95% final",
+      "file": "E2_密度95.json",
+      "tolerance": 0.3,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 2350,
+        "isolated": 0,
+        "happy": 2350,
+        "unhappy": 0,
+        "avgRatio": 0.7623758865248242,
+        "isolationText": "76.2%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "76.2%",
+        "satisfactionText": "100.0%",
+        "occupied": 2350
+      },
+      "pass": true
+    },
+    {
+      "label": "E2 100% final",
+      "file": "E2_密度100.json",
+      "tolerance": 0.3,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 2500,
+        "isolated": 0,
+        "happy": 1718,
+        "unhappy": 782,
+        "avgRatio": 0.4891000000000001,
+        "isolationText": "48.9%",
+        "satisfactionText": "68.7%"
+      },
+      "reported": {
+        "unhappy": 782,
+        "isolationText": "48.9%",
+        "satisfactionText": "68.7%",
+        "occupied": 2500
+      },
+      "pass": true
+    },
+    {
+      "label": "E3 tol 0.10 final",
+      "file": "E3_阈值0.10.json",
+      "tolerance": 0.1,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1971,
+        "isolated": 2,
+        "happy": 1971,
+        "unhappy": 0,
+        "avgRatio": 0.6504994074826477,
+        "isolationText": "65.0%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "65.0%",
+        "satisfactionText": "100.0%",
+        "occupied": 1971
+      },
+      "pass": true
+    },
+    {
+      "label": "E3 tol 0.30 final",
+      "file": "E3_阈值0.30.json",
+      "tolerance": 0.3,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1971,
+        "isolated": 0,
+        "happy": 1971,
+        "unhappy": 0,
+        "avgRatio": 0.7579908675799107,
+        "isolationText": "75.8%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "75.8%",
+        "satisfactionText": "100.0%",
+        "occupied": 1971
+      },
+      "pass": true
+    },
+    {
+      "label": "E3 tol 0.50 final",
+      "file": "E3_阈值0.50.json",
+      "tolerance": 0.5,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1971,
+        "isolated": 1,
+        "happy": 1971,
+        "unhappy": 0,
+        "avgRatio": 0.8541455160744543,
+        "isolationText": "85.4%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "85.4%",
+        "satisfactionText": "100.0%",
+        "occupied": 1971
+      },
+      "pass": true
+    },
+    {
+      "label": "E3 tol 0.70 final",
+      "file": "E3_阈值0.70.json",
+      "tolerance": 0.7,
+      "recomputed": {
+        "rows": 50,
+        "cols": 50,
+        "occupied": 1971,
+        "isolated": 4,
+        "happy": 1971,
+        "unhappy": 0,
+        "avgRatio": 1,
+        "isolationText": "100.0%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "100.0%",
+        "satisfactionText": "100.0%",
+        "occupied": 1971
+      },
+      "pass": true
+    },
+    {
+      "label": "E5 round initial",
+      "file": "E5_工作台_全体一轮.json",
+      "tolerance": 0.4,
+      "recomputed": {
+        "rows": 10,
+        "cols": 9,
+        "occupied": 57,
+        "isolated": 2,
+        "happy": 17,
+        "unhappy": 40,
+        "avgRatio": 0.24545454545454545,
+        "isolationText": "24.5%",
+        "satisfactionText": "29.8%"
+      },
+      "reported": {
+        "unhappy": 40,
+        "isolationText": "24.5%",
+        "satisfactionText": "29.8%",
+        "occupied": 57
+      },
+      "pass": true
+    },
+    {
+      "label": "E5 round final",
+      "file": "E5_工作台_全体一轮.json",
+      "tolerance": 0.4,
+      "recomputed": {
+        "rows": 10,
+        "cols": 9,
+        "occupied": 57,
+        "isolated": 0,
+        "happy": 57,
+        "unhappy": 0,
+        "avgRatio": 0.8508771929824562,
+        "isolationText": "85.1%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "85.1%",
+        "satisfactionText": "100.0%",
+        "occupied": 57
+      },
+      "pass": true
+    },
+    {
+      "label": "E5 single initial",
+      "file": "E5_工作台_细步.json",
+      "tolerance": 0.4,
+      "recomputed": {
+        "rows": 10,
+        "cols": 9,
+        "occupied": 57,
+        "isolated": 2,
+        "happy": 17,
+        "unhappy": 40,
+        "avgRatio": 0.24545454545454545,
+        "isolationText": "24.5%",
+        "satisfactionText": "29.8%"
+      },
+      "reported": {
+        "unhappy": 40,
+        "isolationText": "24.5%",
+        "satisfactionText": "29.8%",
+        "occupied": 57
+      },
+      "pass": true
+    },
+    {
+      "label": "E5 single final",
+      "file": "E5_工作台_细步.json",
+      "tolerance": 0.4,
+      "recomputed": {
+        "rows": 10,
+        "cols": 9,
+        "occupied": 57,
+        "isolated": 0,
+        "happy": 57,
+        "unhappy": 0,
+        "avgRatio": 0.8640350877192982,
+        "isolationText": "86.4%",
+        "satisfactionText": "100.0%"
+      },
+      "reported": {
+        "unhappy": 0,
+        "isolationText": "86.4%",
+        "satisfactionText": "100.0%",
+        "occupied": 57
+      },
+      "pass": true
+    }
+  ]
+}

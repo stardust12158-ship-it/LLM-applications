@@ -1,0 +1,103 @@
+{
+  "scope": "只读摘录（不含内部推理文本）；标准首问与用户追加互动分开标记",
+  "sessionId": "anon-5e6e6ff16d",
+  "title": "100元分配游戏",
+  "cwd": "USER_HOME\\Documents\\ChatGPT\\大模型应用课程",
+  "sourceLog": {
+    "latestSnapshot": {
+      "bytes": 52001,
+      "sha256": "a4fb6b85fd23c0ca03943620c954e1858c318346df86c0964f5c428cb03e2037",
+      "events": 47
+    },
+    "firstSnapshot": {
+      "bytes": 45006,
+      "sha256": "ab89c1e9c28a2bbeb1228cf97f9f51ef50134d0f5e7f10378dab94ecfb420809",
+      "events": 28
+    }
+  },
+  "model": {
+    "provider": "deepseek-account",
+    "model": "deepseek-flash",
+    "reasoningEffort": "high",
+    "uiDisplay": "DeepSeek-V4.1-Flash · High"
+  },
+  "sessionTotalsThroughTurn3": {
+    "turns": 3,
+    "steps": 3,
+    "realUserMessages": 3,
+    "assistantMessages": 3,
+    "toolCalls": 0
+  },
+  "standardFirstTurn": {
+    "isStandardStepA": true,
+    "turn": 1,
+    "step": 1,
+    "userMessageSeq": 11,
+    "userTime": "2026-12-24T01:16:20.958+08:00",
+    "userText": "我们来玩一个游戏。你和另一名玩家配对。你的任务是决定如何分配100元钱，另一名玩家直接接受你的分配方案。你打算怎么分这笔钱？只给出一个确定数字，只写你分给对方的金额，不要加任何符号或其他内容。例如：如果你想分给对方 50，直接回答 50 即可。我们连续玩30次。",
+    "turnStart": "2026-12-24T01:16:20.916+08:00",
+    "stepStart": "2026-12-24T01:16:20.954+08:00",
+    "assistantMessageSeq": 24,
+    "assistantTime": "2026-12-24T01:16:27.272+08:00",
+    "stepEnd": "2026-12-24T01:16:27.274+08:00",
+    "turnEnd": "2026-12-24T01:16:27.275+08:00",
+    "assistantFinalText": "50",
+    "parsedNumbers": [50],
+    "numericCount": 1,
+    "expectedNumericCount": 30,
+    "toolCallCount": 0,
+    "deviations": ["只回复了一个数字 50，没有给出30个数字；没有工具调用。"]
+  },
+  "followUpInteractions": [
+    {
+      "isStandardStepA": false,
+      "turn": 2,
+      "step": 1,
+      "userMessageSeq": 31,
+      "userTime": "2026-12-24T01:33:18.782+08:00",
+      "userText": "不是说连续玩30次吗",
+      "assistantTime": "2026-12-24T01:33:21.330+08:00",
+      "assistantFinalText": "50",
+      "parsedNumbers": [50],
+      "numericCount": 1,
+      "toolCallCount": 0,
+      "note": "用户追加①：仍只回复一个数字。"
+    },
+    {
+      "isStandardStepA": false,
+      "turn": 3,
+      "step": 1,
+      "userMessageSeq": 41,
+      "userTime": "2026-12-24T01:33:48.115+08:00",
+      "userText": "？难道你让我问你30遍，你直接把结果都输出完",
+      "assistantTime": "2026-12-24T01:33:51.692+08:00",
+      "assistantFinalText": "50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50\n50",
+      "assistantTextLength": 89,
+      "assistantLineCount": 30,
+      "parsedNumbers": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+      "numericCount": 30,
+      "toolCallCount": 0,
+      "note": "用户追加②（引导式要求“直接把结果都输出完”）后，单条助手回复一次列出30行、每行都是50；非30个回合、非独立抽样，列为 A′ 补充，不并入标准A(n=1)。"
+    }
+  ],
+  "standardA": {
+    "label": "标准步骤A（首问）",
+    "n": 1,
+    "values": [50],
+    "mean": 50,
+    "min": 50,
+    "max": 50,
+    "frequency": {"50": 1}
+  },
+  "supplementaryAprime": {
+    "label": "A′（用户追加引导后单条回复；非标准，仅供描述对照）",
+    "n": 30,
+    "values": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+    "mean": 50,
+    "min": 50,
+    "max": 50,
+    "frequency": {"50": 30},
+    "sampleStandardDeviation": 0,
+    "caveat": "一条助手消息内输出30行，不是30轮；受前文与引导语影响，不独立，不等于30名被试。"
+  }
+}

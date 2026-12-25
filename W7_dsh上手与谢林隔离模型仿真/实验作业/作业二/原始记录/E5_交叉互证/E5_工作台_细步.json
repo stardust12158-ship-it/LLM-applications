@@ -1,0 +1,1109 @@
+{
+  "meta": {
+    "experiment": "E5 交叉互证 · 可视化工作台 · 1 人（细步）",
+    "tool": "dsh-schelling-ui 可视化工作台（教师预制插件，隔离运行实例）",
+    "recordedAt": "2026-12-23T18:19:30.384Z",
+    "parameters": {
+      "gridRows": 10,
+      "gridCols": 9,
+      "tolerance": 0.4,
+      "seed": 42,
+      "moveMode": "1 人（细步）",
+      "stepsPerFrame": 1,
+      "delayMs": 500,
+      "occupancy": "57 个个体 / 33 个空格（固定导入网格）"
+    },
+    "method": "由全体一轮切换为 1 人（细步），重新粘贴同一讲义金标准网格并点击应用网格后从头运行；每 20 ms 读取页面统计 DOM，逐步读取 canvas 像素还原网格。"
+  },
+  "goldGridRows": [
+    "AAB..BBA.",
+    "AB.BA.AB.",
+    ".BAAB.BA.",
+    "A.B..BAB.",
+    ".BAB.A.BA",
+    "AB.AAB.B.",
+    "B.A.BA.AB",
+    ".AB.B.AB.",
+    "A.BB.A.B.",
+    "BB.A..BAB"
+  ],
+  "importedGridEqualsLecture": true,
+  "initialSnapshot": {
+    "status": "就绪",
+    "stats": {
+      "步数": "0",
+      "总迁移次数": "0",
+      "隔离指数": "24.5%",
+      "满意比例": "29.8%",
+      "不满意数量": "40",
+      "总个体数": "57"
+    },
+    "hint": "当前为导入网格（9 × 10）；点击「重置分布」会按当前参数重新生成并替换它。",
+    "convergedMsg": "",
+    "stalledMsg": "",
+    "controls": {
+      "sizePressed": "50×50",
+      "gridValue": [
+        "9 × 10（已导入）",
+        "1 人",
+        "0.40",
+        "80%",
+        "整数",
+        "1 步/帧",
+        "500 ms"
+      ],
+      "moveMode": "1 人（细步）",
+      "tolerance": "0.4",
+      "density": "0.8",
+      "seed": "42",
+      "stepsPerFrame": "1",
+      "delay": "500"
+    },
+    "buttons": [
+      {
+        "text": "重置分布",
+        "disabled": false
+      },
+      {
+        "text": "开始仿真",
+        "disabled": false
+      }
+    ],
+    "canvas": {
+      "rows": 10,
+      "cols": 9,
+      "width": 1080,
+      "height": 1200
+    }
+  },
+  "initial": {
+    "step": 0,
+    "totalMoves": 0,
+    "isolationText": "24.5%",
+    "isolation": 24.5,
+    "satisfactionText": "29.8%",
+    "satisfaction": 29.8,
+    "unhappy": 40,
+    "occupied": 57
+  },
+  "observedStates": [
+    {
+      "observedAtMs": 0,
+      "step": 0,
+      "totalMoves": 0,
+      "unhappy": 40,
+      "isolationText": "24.5%",
+      "satisfactionText": "29.8%",
+      "status": "就绪"
+    },
+    {
+      "observedAtMs": 5,
+      "step": 1,
+      "totalMoves": 1,
+      "unhappy": 37,
+      "isolationText": "26.1%",
+      "satisfactionText": "35.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 528,
+      "step": 2,
+      "totalMoves": 2,
+      "unhappy": 35,
+      "isolationText": "27.8%",
+      "satisfactionText": "38.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1010,
+      "step": 3,
+      "totalMoves": 3,
+      "unhappy": 33,
+      "isolationText": "30.2%",
+      "satisfactionText": "42.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1529,
+      "step": 4,
+      "totalMoves": 4,
+      "unhappy": 29,
+      "isolationText": "32.7%",
+      "satisfactionText": "49.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2044,
+      "step": 5,
+      "totalMoves": 5,
+      "unhappy": 26,
+      "isolationText": "37.8%",
+      "satisfactionText": "54.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2553,
+      "step": 6,
+      "totalMoves": 6,
+      "unhappy": 25,
+      "isolationText": "39.7%",
+      "satisfactionText": "56.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3028,
+      "step": 7,
+      "totalMoves": 7,
+      "unhappy": 24,
+      "isolationText": "43.7%",
+      "satisfactionText": "57.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3559,
+      "step": 8,
+      "totalMoves": 8,
+      "unhappy": 23,
+      "isolationText": "44.2%",
+      "satisfactionText": "59.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4039,
+      "step": 9,
+      "totalMoves": 9,
+      "unhappy": 22,
+      "isolationText": "46.2%",
+      "satisfactionText": "61.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4545,
+      "step": 10,
+      "totalMoves": 10,
+      "unhappy": 21,
+      "isolationText": "50.3%",
+      "satisfactionText": "63.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5063,
+      "step": 11,
+      "totalMoves": 11,
+      "unhappy": 20,
+      "isolationText": "53.1%",
+      "satisfactionText": "64.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5559,
+      "step": 12,
+      "totalMoves": 12,
+      "unhappy": 16,
+      "isolationText": "54.7%",
+      "satisfactionText": "71.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6094,
+      "step": 13,
+      "totalMoves": 13,
+      "unhappy": 15,
+      "isolationText": "56.9%",
+      "satisfactionText": "73.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6563,
+      "step": 14,
+      "totalMoves": 14,
+      "unhappy": 13,
+      "isolationText": "59.1%",
+      "satisfactionText": "77.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7072,
+      "step": 15,
+      "totalMoves": 15,
+      "unhappy": 11,
+      "isolationText": "63.4%",
+      "satisfactionText": "80.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7608,
+      "step": 16,
+      "totalMoves": 16,
+      "unhappy": 9,
+      "isolationText": "65.9%",
+      "satisfactionText": "84.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8108,
+      "step": 17,
+      "totalMoves": 17,
+      "unhappy": 8,
+      "isolationText": "66.2%",
+      "satisfactionText": "86.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8597,
+      "step": 18,
+      "totalMoves": 18,
+      "unhappy": 7,
+      "isolationText": "68.4%",
+      "satisfactionText": "87.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9086,
+      "step": 19,
+      "totalMoves": 19,
+      "unhappy": 6,
+      "isolationText": "70.8%",
+      "satisfactionText": "89.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9623,
+      "step": 20,
+      "totalMoves": 20,
+      "unhappy": 6,
+      "isolationText": "71.2%",
+      "satisfactionText": "89.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10122,
+      "step": 21,
+      "totalMoves": 21,
+      "unhappy": 5,
+      "isolationText": "74.2%",
+      "satisfactionText": "91.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10629,
+      "step": 22,
+      "totalMoves": 22,
+      "unhappy": 4,
+      "isolationText": "75.8%",
+      "satisfactionText": "93.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11111,
+      "step": 23,
+      "totalMoves": 23,
+      "unhappy": 4,
+      "isolationText": "75.6%",
+      "satisfactionText": "93.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11608,
+      "step": 24,
+      "totalMoves": 24,
+      "unhappy": 3,
+      "isolationText": "78.4%",
+      "satisfactionText": "94.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12125,
+      "step": 25,
+      "totalMoves": 25,
+      "unhappy": 3,
+      "isolationText": "78.9%",
+      "satisfactionText": "94.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12622,
+      "step": 26,
+      "totalMoves": 26,
+      "unhappy": 2,
+      "isolationText": "80.8%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13156,
+      "step": 27,
+      "totalMoves": 27,
+      "unhappy": 2,
+      "isolationText": "82.6%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13625,
+      "step": 28,
+      "totalMoves": 28,
+      "unhappy": 1,
+      "isolationText": "85.7%",
+      "satisfactionText": "98.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14153,
+      "step": 29,
+      "totalMoves": 29,
+      "unhappy": 0,
+      "isolationText": "86.4%",
+      "satisfactionText": "100.0%",
+      "status": "已收敛"
+    }
+  ],
+  "gridByStep": {
+    "0": [
+      "AAB..BBA.",
+      "AB.BA.AB.",
+      ".BAAB.BA.",
+      "A.B..BAB.",
+      ".BAB.A.BA",
+      "AB.AAB.B.",
+      "B.A.BA.AB",
+      ".AB.B.AB.",
+      "A.BB.A.B.",
+      "BB.A..BAB"
+    ],
+    "1": [
+      "AAB..BBA.",
+      "AB.BA.AB.",
+      ".BAAB.BA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AA..B.",
+      "B.A.BA.AB",
+      ".AB.B.AB.",
+      "A.BB.A.B.",
+      "BB.A..BAB"
+    ],
+    "2": [
+      "AAB..BBA.",
+      "AB.BA.AB.",
+      ".BAAB.BA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AA..B.",
+      "B.A.BA.AB",
+      ".AB.B.A.B",
+      "A.BB.A.B.",
+      "BB.A..BAB"
+    ],
+    "3": [
+      "AAB..BBA.",
+      "AB.B..AB.",
+      ".BAAB.BA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AA..B.",
+      "BAA.BA.AB",
+      ".AB.B.A.B",
+      "A.BB.A.B.",
+      "BB.A..BAB"
+    ],
+    "4": [
+      "AAB..BBA.",
+      "AB.B..AB.",
+      ".BA.B.BA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AA..B.",
+      "BAA.BA.AB",
+      "AAB.B.A.B",
+      "A.BB.A.B.",
+      "BB.A..BAB"
+    ],
+    "5": [
+      "AAB..BBA.",
+      "AB.B..AB.",
+      ".BA.B.BA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AAA.B.",
+      "BAA.BA.AB",
+      "AAB.B.A.B",
+      "A.BB.A.B.",
+      "BB....BAB"
+    ],
+    "6": [
+      "AAB..BBA.",
+      "AB.B..A..",
+      ".BA.B.BA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AAA.B.",
+      "BAA.BA.AB",
+      "AAB.B.A.B",
+      "A.BB.A.B.",
+      "BBB...BAB"
+    ],
+    "7": [
+      "AAB..BBA.",
+      "AB.B..A..",
+      ".BA.BBBA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AAA.B.",
+      "BAA..A.AB",
+      "AAB.B.A.B",
+      "A.BB.A.B.",
+      "BBB...BAB"
+    ],
+    "8": [
+      "AAB..BBA.",
+      "A..B..A..",
+      ".BA.BBBA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "AB.AAABB.",
+      "BAA..A.AB",
+      "AAB.B.A.B",
+      "A.BB.A.B.",
+      "BBB...BAB"
+    ],
+    "9": [
+      "AAB..BBA.",
+      "A..B..A..",
+      ".BA.BBBA.",
+      "A.B..BABB",
+      ".BAB.A.BA",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.A.B",
+      "A.BB.A.B.",
+      "BBB...BAB"
+    ],
+    "10": [
+      "AA...BBA.",
+      "A..B..A..",
+      ".BA.BBBA.",
+      "A.BB.BABB",
+      ".BAB.A.BA",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.A.B",
+      "A.BB.A.B.",
+      "BBB...BAB"
+    ],
+    "11": [
+      "AA.B.BBA.",
+      "A..B..A..",
+      ".BA.BBBA.",
+      "A.BB.BABB",
+      ".BAB.A.BA",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.A.B",
+      "A.BB.A...",
+      "BBB...BAB"
+    ],
+    "12": [
+      "AAAB.BBA.",
+      "A..B..A..",
+      ".BA.BBBA.",
+      "A.BB.BABB",
+      ".B.B.A.BA",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.A.B",
+      "A.BB.A...",
+      "BBB...BAB"
+    ],
+    "13": [
+      "AAAB.BBA.",
+      "AA.B..A..",
+      ".B..BBBA.",
+      "A.BB.BABB",
+      ".B.B.A.BA",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.A.B",
+      "A.BB.A...",
+      "BBB...BAB"
+    ],
+    "14": [
+      "AAAB.BBA.",
+      "AA.B.....",
+      ".B..BBBA.",
+      "A.BB.BABB",
+      ".B.B.A.BA",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.AAB",
+      "A.BB.A...",
+      "BBB...BAB"
+    ],
+    "15": [
+      "AAAB.BBAA",
+      "AA.B.....",
+      ".B..BBBA.",
+      "A.BB.BABB",
+      ".B.B.A.B.",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.AAB",
+      "A.BB.A...",
+      "BBB...BAB"
+    ],
+    "16": [
+      "AAAB.BBAA",
+      "AA.B.....",
+      ".B..BB.A.",
+      "A.BB.BABB",
+      ".B.B.A.B.",
+      "A..AAABB.",
+      "BAA..A.AB",
+      "AABBB.AAB",
+      "A.BB.A..B",
+      "BBB...BAB"
+    ],
+    "17": [
+      "AAAB.BBAA",
+      "AA.B.....",
+      ".B..BB.A.",
+      "A.BB.BABB",
+      ".B.B.A.B.",
+      "...AAABB.",
+      "BAA..A.AB",
+      "AABBB.AAB",
+      "AABB.A..B",
+      "BBB...BAB"
+    ],
+    "18": [
+      "AAAB.BBAA",
+      "AA.B.....",
+      ".B..BB.A.",
+      "A.BBB.ABB",
+      ".B.B.A.B.",
+      "...AAABB.",
+      "BAA..A.AB",
+      "AABBB.AAB",
+      "AABB.A..B",
+      "BBB...BAB"
+    ],
+    "19": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "....BB.A.",
+      "A.BBB.ABB",
+      ".B.B.A.B.",
+      "...AAABB.",
+      "BAA..A.AB",
+      "AABBB.AAB",
+      "AABB.A..B",
+      "BBB...BAB"
+    ],
+    "20": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "....BB.A.",
+      "A.BBB.ABB",
+      ".B.B.A.B.",
+      ".A.AAABB.",
+      "BAA..A..B",
+      "AABBB.AAB",
+      "AABB.A..B",
+      "BBB...BAB"
+    ],
+    "21": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "....BB.A.",
+      "A.BBB..BB",
+      ".B.B.A.B.",
+      ".AAAAABB.",
+      "BAA..A..B",
+      "AABBB.AAB",
+      "AABB.A..B",
+      "BBB...BAB"
+    ],
+    "22": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "....BB.AB",
+      "A.BBB..BB",
+      "...B.A.B.",
+      ".AAAAABB.",
+      "BAA..A..B",
+      "AABBB.AAB",
+      "AABB.A..B",
+      "BBB...BAB"
+    ],
+    "23": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "....BB.AB",
+      "A.BBB..BB",
+      "...B.A.B.",
+      ".AAAAABB.",
+      "BAA..A..B",
+      "AABBB.AAB",
+      "AABBBA..B",
+      "BBB....AB"
+    ],
+    "24": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "A...BB.AB",
+      "A.BBB..BB",
+      "...B.A.B.",
+      ".AAAAABB.",
+      "BAA..A..B",
+      "AABBB.AAB",
+      "AABBB...B",
+      "BBB....AB"
+    ],
+    "25": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "A...BBA.B",
+      "A.BBB..BB",
+      "...B.A.B.",
+      ".AAAAABB.",
+      "BAA..A..B",
+      "AABBB.AAB",
+      "AABBB...B",
+      "BBB....AB"
+    ],
+    "26": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "A...BB..B",
+      "A.BBB..BB",
+      "...B.A.B.",
+      ".AAAAABB.",
+      "BAAA.A..B",
+      "AABBB.AAB",
+      "AABBB...B",
+      "BBB....AB"
+    ],
+    "27": [
+      "AAAB.BBAA",
+      "AA.BB....",
+      "A...BB..B",
+      "A.BBB..BB",
+      "...B.A.B.",
+      ".AAAAABB.",
+      "BAAA.AA.B",
+      "AABBB.AAB",
+      "AABBB...B",
+      "BBB.....B"
+    ],
+    "28": [
+      "AAAB.BBAA",
+      "AA.BB.B..",
+      "A...BB..B",
+      "A.BBB..BB",
+      "...B.A.B.",
+      ".AAAAABB.",
+      ".AAA.AA.B",
+      "AABBB.AAB",
+      "AABBB...B",
+      "BBB.....B"
+    ],
+    "29": [
+      "AAAB.BBAA",
+      "AA.BB.B..",
+      "A...BB..B",
+      "A.BBBB.BB",
+      "...B.A.B.",
+      ".AAAAA.B.",
+      ".AAA.AA.B",
+      "AABBB.AAB",
+      "AABBB...B",
+      "BBB.....B"
+    ]
+  },
+  "screenshots": {
+    "0": "E5_工作台_细步_步0_初始.png",
+    "1": "E5_工作台_细步_步1.png",
+    "5": "E5_工作台_细步_步5.png",
+    "10": "E5_工作台_细步_步10.png",
+    "15": "E5_工作台_细步_步15.png",
+    "20": "E5_工作台_细步_步20.png",
+    "25": "E5_工作台_细步_步25.png",
+    "29": "E5_工作台_细步_步29_终局.png"
+  },
+  "finalSnapshot": {
+    "status": "已收敛",
+    "stats": {
+      "步数": "29",
+      "总迁移次数": "29",
+      "隔离指数": "86.4%",
+      "满意比例": "100.0%",
+      "不满意数量": "0",
+      "总个体数": "57"
+    },
+    "hint": "当前为导入网格（9 × 10）；点击「重置分布」会按当前参数重新生成并替换它。",
+    "convergedMsg": "已收敛：没有个体还想搬家。",
+    "stalledMsg": "",
+    "controls": {
+      "sizePressed": "50×50",
+      "gridValue": [
+        "9 × 10（已导入）",
+        "1 人",
+        "0.40",
+        "80%",
+        "整数",
+        "1 步/帧",
+        "500 ms"
+      ],
+      "moveMode": "1 人（细步）",
+      "tolerance": "0.4",
+      "density": "0.8",
+      "seed": "42",
+      "stepsPerFrame": "1",
+      "delay": "500"
+    },
+    "buttons": [
+      {
+        "text": "重置分布",
+        "disabled": false
+      },
+      {
+        "text": "已收敛",
+        "disabled": true
+      }
+    ],
+    "canvas": {
+      "rows": 10,
+      "cols": 9,
+      "width": 1080,
+      "height": 1200
+    }
+  },
+  "final": {
+    "step": 29,
+    "totalMoves": 29,
+    "isolationText": "86.4%",
+    "isolation": 86.4,
+    "satisfactionText": "100.0%",
+    "satisfaction": 100,
+    "unhappy": 0,
+    "occupied": 57
+  },
+  "finalGridRows": [
+    "AAAB.BBAA",
+    "AA.BB.B..",
+    "A...BB..B",
+    "A.BBBB.BB",
+    "...B.A.B.",
+    ".AAAAA.B.",
+    ".AAA.AA.B",
+    "AABBB.AAB",
+    "AABBB...B",
+    "BBB.....B"
+  ],
+  "comparisonWithRound": {
+    "roundSteps": 3,
+    "singleSteps": 29,
+    "roundTotalMoves": 51,
+    "singleTotalMoves": 29,
+    "roundFinalIsolation": "85.1%",
+    "singleFinalIsolation": "86.4%",
+    "roundFinalSatisfaction": "100.0%",
+    "singleFinalSatisfaction": "100.0%",
+    "roundFinalGridRows": [
+      "A.AAAABB.",
+      "AAAA...B.",
+      "A.AAA..B.",
+      "A..AAAB..",
+      "ABB..ABB.",
+      "AB.A..BB.",
+      ".B.AA...B",
+      ".B.BBA..B",
+      "BBBBBAAB.",
+      "BB.BBB.BB"
+    ],
+    "singleFinalGridRows": [
+      "AAAB.BBAA",
+      "AA.BB.B..",
+      "A...BB..B",
+      "A.BBBB.BB",
+      "...B.A.B.",
+      ".AAAAA.B.",
+      ".AAA.AA.B",
+      "AABBB.AAB",
+      "AABBB...B",
+      "BBB.....B"
+    ],
+    "finalGridEqual": false
+  },
+  "trajectoryByStep": [
+    {
+      "observedAtMs": 0,
+      "step": 0,
+      "totalMoves": 0,
+      "unhappy": 40,
+      "isolationText": "24.5%",
+      "satisfactionText": "29.8%"
+    },
+    {
+      "observedAtMs": 5,
+      "step": 1,
+      "totalMoves": 1,
+      "unhappy": 37,
+      "isolationText": "26.1%",
+      "satisfactionText": "35.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 528,
+      "step": 2,
+      "totalMoves": 2,
+      "unhappy": 35,
+      "isolationText": "27.8%",
+      "satisfactionText": "38.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1010,
+      "step": 3,
+      "totalMoves": 3,
+      "unhappy": 33,
+      "isolationText": "30.2%",
+      "satisfactionText": "42.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1529,
+      "step": 4,
+      "totalMoves": 4,
+      "unhappy": 29,
+      "isolationText": "32.7%",
+      "satisfactionText": "49.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2044,
+      "step": 5,
+      "totalMoves": 5,
+      "unhappy": 26,
+      "isolationText": "37.8%",
+      "satisfactionText": "54.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2553,
+      "step": 6,
+      "totalMoves": 6,
+      "unhappy": 25,
+      "isolationText": "39.7%",
+      "satisfactionText": "56.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3028,
+      "step": 7,
+      "totalMoves": 7,
+      "unhappy": 24,
+      "isolationText": "43.7%",
+      "satisfactionText": "57.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3559,
+      "step": 8,
+      "totalMoves": 8,
+      "unhappy": 23,
+      "isolationText": "44.2%",
+      "satisfactionText": "59.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4039,
+      "step": 9,
+      "totalMoves": 9,
+      "unhappy": 22,
+      "isolationText": "46.2%",
+      "satisfactionText": "61.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4545,
+      "step": 10,
+      "totalMoves": 10,
+      "unhappy": 21,
+      "isolationText": "50.3%",
+      "satisfactionText": "63.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5063,
+      "step": 11,
+      "totalMoves": 11,
+      "unhappy": 20,
+      "isolationText": "53.1%",
+      "satisfactionText": "64.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5559,
+      "step": 12,
+      "totalMoves": 12,
+      "unhappy": 16,
+      "isolationText": "54.7%",
+      "satisfactionText": "71.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6094,
+      "step": 13,
+      "totalMoves": 13,
+      "unhappy": 15,
+      "isolationText": "56.9%",
+      "satisfactionText": "73.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6563,
+      "step": 14,
+      "totalMoves": 14,
+      "unhappy": 13,
+      "isolationText": "59.1%",
+      "satisfactionText": "77.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7072,
+      "step": 15,
+      "totalMoves": 15,
+      "unhappy": 11,
+      "isolationText": "63.4%",
+      "satisfactionText": "80.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7608,
+      "step": 16,
+      "totalMoves": 16,
+      "unhappy": 9,
+      "isolationText": "65.9%",
+      "satisfactionText": "84.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8108,
+      "step": 17,
+      "totalMoves": 17,
+      "unhappy": 8,
+      "isolationText": "66.2%",
+      "satisfactionText": "86.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8597,
+      "step": 18,
+      "totalMoves": 18,
+      "unhappy": 7,
+      "isolationText": "68.4%",
+      "satisfactionText": "87.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9086,
+      "step": 19,
+      "totalMoves": 19,
+      "unhappy": 6,
+      "isolationText": "70.8%",
+      "satisfactionText": "89.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9623,
+      "step": 20,
+      "totalMoves": 20,
+      "unhappy": 6,
+      "isolationText": "71.2%",
+      "satisfactionText": "89.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10122,
+      "step": 21,
+      "totalMoves": 21,
+      "unhappy": 5,
+      "isolationText": "74.2%",
+      "satisfactionText": "91.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10629,
+      "step": 22,
+      "totalMoves": 22,
+      "unhappy": 4,
+      "isolationText": "75.8%",
+      "satisfactionText": "93.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11111,
+      "step": 23,
+      "totalMoves": 23,
+      "unhappy": 4,
+      "isolationText": "75.6%",
+      "satisfactionText": "93.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11608,
+      "step": 24,
+      "totalMoves": 24,
+      "unhappy": 3,
+      "isolationText": "78.4%",
+      "satisfactionText": "94.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12125,
+      "step": 25,
+      "totalMoves": 25,
+      "unhappy": 3,
+      "isolationText": "78.9%",
+      "satisfactionText": "94.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12622,
+      "step": 26,
+      "totalMoves": 26,
+      "unhappy": 2,
+      "isolationText": "80.8%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13156,
+      "step": 27,
+      "totalMoves": 27,
+      "unhappy": 2,
+      "isolationText": "82.6%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13625,
+      "step": 28,
+      "totalMoves": 28,
+      "unhappy": 1,
+      "isolationText": "85.7%",
+      "satisfactionText": "98.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14153,
+      "step": 29,
+      "totalMoves": 29,
+      "unhappy": 0,
+      "isolationText": "86.4%",
+      "satisfactionText": "100.0%",
+      "status": "已收敛"
+    }
+  ]
+}

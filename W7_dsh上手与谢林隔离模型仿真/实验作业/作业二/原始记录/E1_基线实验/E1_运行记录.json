@@ -1,0 +1,4145 @@
+{
+  "meta": {
+    "experiment": "E1 基线运行",
+    "tool": "dsh-schelling-ui 可视化工作台（教师预制插件，隔离运行实例）",
+    "recordedAt": "2026-12-23T18:14:19.303Z",
+    "parameters": {
+      "size": [
+        50,
+        50
+      ],
+      "tolerance": 0.3,
+      "density": 80,
+      "seed": 42,
+      "moveMode": "1 人（细步）",
+      "stepsPerFrame": 1,
+      "delayMs": 60
+    },
+    "method": "通过本机 Chrome DevTools Protocol 打开真实工作台页面，读取页面统计 DOM，并读取工作台 canvas 像素还原网格；未改写插件源码或仿真算法。"
+  },
+  "initial": {
+    "snapshot": {
+      "status": "就绪",
+      "stats": {
+        "步数": "0",
+        "总迁移次数": "0",
+        "隔离指数": "48.9%",
+        "满意比例": "75.8%",
+        "不满意数量": "477",
+        "总个体数": "1971"
+      },
+      "hint": "",
+      "convergedMsg": "",
+      "stalledMsg": "",
+      "controls": {
+        "sizePressed": "50×50",
+        "gridValue": [
+          "50 × 50",
+          "1 人",
+          "0.30",
+          "80%",
+          "整数",
+          "1 步/帧",
+          "60 ms"
+        ],
+        "moveMode": "1 人（细步）",
+        "tolerance": "0.3",
+        "density": "0.8",
+        "seed": "42",
+        "stepsPerFrame": "1",
+        "delay": "60"
+      },
+      "buttons": [
+        {
+          "text": "重置分布",
+          "disabled": false
+        },
+        {
+          "text": "开始仿真",
+          "disabled": false
+        }
+      ],
+      "canvas": {
+        "rows": 50,
+        "cols": 50,
+        "width": 1200,
+        "height": 1200
+      }
+    },
+    "numeric": {
+      "step": 0,
+      "totalMoves": 0,
+      "isolationText": "48.9%",
+      "isolation": 48.9,
+      "satisfactionText": "75.8%",
+      "satisfaction": 75.8,
+      "unhappy": 477,
+      "occupied": 1971
+    }
+  },
+  "observedTrajectory": [
+    {
+      "observedAtMs": 7,
+      "step": 1,
+      "totalMoves": 1,
+      "unhappy": 477,
+      "isolationText": "48.9%",
+      "satisfactionText": "75.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 69,
+      "step": 2,
+      "totalMoves": 2,
+      "unhappy": 476,
+      "isolationText": "49.0%",
+      "satisfactionText": "75.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 134,
+      "step": 3,
+      "totalMoves": 3,
+      "unhappy": 475,
+      "isolationText": "49.1%",
+      "satisfactionText": "75.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 239,
+      "step": 4,
+      "totalMoves": 4,
+      "unhappy": 474,
+      "isolationText": "49.2%",
+      "satisfactionText": "76.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 296,
+      "step": 5,
+      "totalMoves": 5,
+      "unhappy": 473,
+      "isolationText": "49.2%",
+      "satisfactionText": "76.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 348,
+      "step": 6,
+      "totalMoves": 6,
+      "unhappy": 471,
+      "isolationText": "49.2%",
+      "satisfactionText": "76.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 398,
+      "step": 7,
+      "totalMoves": 7,
+      "unhappy": 469,
+      "isolationText": "49.3%",
+      "satisfactionText": "76.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 445,
+      "step": 8,
+      "totalMoves": 8,
+      "unhappy": 468,
+      "isolationText": "49.4%",
+      "satisfactionText": "76.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 553,
+      "step": 9,
+      "totalMoves": 9,
+      "unhappy": 466,
+      "isolationText": "49.4%",
+      "satisfactionText": "76.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 604,
+      "step": 10,
+      "totalMoves": 10,
+      "unhappy": 464,
+      "isolationText": "49.5%",
+      "satisfactionText": "76.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 650,
+      "step": 11,
+      "totalMoves": 11,
+      "unhappy": 463,
+      "isolationText": "49.6%",
+      "satisfactionText": "76.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 698,
+      "step": 12,
+      "totalMoves": 12,
+      "unhappy": 463,
+      "isolationText": "49.6%",
+      "satisfactionText": "76.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 802,
+      "step": 13,
+      "totalMoves": 13,
+      "unhappy": 461,
+      "isolationText": "49.7%",
+      "satisfactionText": "76.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 863,
+      "step": 14,
+      "totalMoves": 14,
+      "unhappy": 460,
+      "isolationText": "49.7%",
+      "satisfactionText": "76.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 919,
+      "step": 15,
+      "totalMoves": 15,
+      "unhappy": 457,
+      "isolationText": "49.8%",
+      "satisfactionText": "76.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 980,
+      "step": 16,
+      "totalMoves": 16,
+      "unhappy": 456,
+      "isolationText": "49.8%",
+      "satisfactionText": "76.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1041,
+      "step": 17,
+      "totalMoves": 17,
+      "unhappy": 455,
+      "isolationText": "49.9%",
+      "satisfactionText": "76.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1100,
+      "step": 18,
+      "totalMoves": 18,
+      "unhappy": 454,
+      "isolationText": "50.0%",
+      "satisfactionText": "77.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1161,
+      "step": 19,
+      "totalMoves": 19,
+      "unhappy": 453,
+      "isolationText": "50.0%",
+      "satisfactionText": "77.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1216,
+      "step": 20,
+      "totalMoves": 20,
+      "unhappy": 450,
+      "isolationText": "50.1%",
+      "satisfactionText": "77.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1263,
+      "step": 21,
+      "totalMoves": 21,
+      "unhappy": 449,
+      "isolationText": "50.2%",
+      "satisfactionText": "77.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1369,
+      "step": 22,
+      "totalMoves": 22,
+      "unhappy": 449,
+      "isolationText": "50.2%",
+      "satisfactionText": "77.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1418,
+      "step": 23,
+      "totalMoves": 23,
+      "unhappy": 447,
+      "isolationText": "50.3%",
+      "satisfactionText": "77.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1473,
+      "step": 24,
+      "totalMoves": 24,
+      "unhappy": 449,
+      "isolationText": "50.3%",
+      "satisfactionText": "77.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1536,
+      "step": 25,
+      "totalMoves": 25,
+      "unhappy": 447,
+      "isolationText": "50.3%",
+      "satisfactionText": "77.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1598,
+      "step": 26,
+      "totalMoves": 26,
+      "unhappy": 445,
+      "isolationText": "50.4%",
+      "satisfactionText": "77.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1649,
+      "step": 27,
+      "totalMoves": 27,
+      "unhappy": 445,
+      "isolationText": "50.4%",
+      "satisfactionText": "77.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1708,
+      "step": 28,
+      "totalMoves": 28,
+      "unhappy": 445,
+      "isolationText": "50.4%",
+      "satisfactionText": "77.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1766,
+      "step": 29,
+      "totalMoves": 29,
+      "unhappy": 443,
+      "isolationText": "50.5%",
+      "satisfactionText": "77.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1873,
+      "step": 30,
+      "totalMoves": 30,
+      "unhappy": 441,
+      "isolationText": "50.6%",
+      "satisfactionText": "77.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1930,
+      "step": 31,
+      "totalMoves": 31,
+      "unhappy": 440,
+      "isolationText": "50.7%",
+      "satisfactionText": "77.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 1980,
+      "step": 32,
+      "totalMoves": 32,
+      "unhappy": 439,
+      "isolationText": "50.7%",
+      "satisfactionText": "77.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2042,
+      "step": 33,
+      "totalMoves": 33,
+      "unhappy": 438,
+      "isolationText": "50.7%",
+      "satisfactionText": "77.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2094,
+      "step": 34,
+      "totalMoves": 34,
+      "unhappy": 435,
+      "isolationText": "50.7%",
+      "satisfactionText": "77.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2141,
+      "step": 35,
+      "totalMoves": 35,
+      "unhappy": 435,
+      "isolationText": "50.8%",
+      "satisfactionText": "77.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2241,
+      "step": 36,
+      "totalMoves": 36,
+      "unhappy": 434,
+      "isolationText": "50.9%",
+      "satisfactionText": "78.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2292,
+      "step": 37,
+      "totalMoves": 37,
+      "unhappy": 433,
+      "isolationText": "50.9%",
+      "satisfactionText": "78.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2346,
+      "step": 38,
+      "totalMoves": 38,
+      "unhappy": 431,
+      "isolationText": "51.0%",
+      "satisfactionText": "78.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2452,
+      "step": 39,
+      "totalMoves": 39,
+      "unhappy": 430,
+      "isolationText": "51.0%",
+      "satisfactionText": "78.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2516,
+      "step": 40,
+      "totalMoves": 40,
+      "unhappy": 427,
+      "isolationText": "51.1%",
+      "satisfactionText": "78.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2577,
+      "step": 41,
+      "totalMoves": 41,
+      "unhappy": 425,
+      "isolationText": "51.1%",
+      "satisfactionText": "78.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2633,
+      "step": 42,
+      "totalMoves": 42,
+      "unhappy": 423,
+      "isolationText": "51.1%",
+      "satisfactionText": "78.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2695,
+      "step": 43,
+      "totalMoves": 43,
+      "unhappy": 422,
+      "isolationText": "51.2%",
+      "satisfactionText": "78.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2748,
+      "step": 44,
+      "totalMoves": 44,
+      "unhappy": 422,
+      "isolationText": "51.2%",
+      "satisfactionText": "78.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2797,
+      "step": 45,
+      "totalMoves": 45,
+      "unhappy": 420,
+      "isolationText": "51.3%",
+      "satisfactionText": "78.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2907,
+      "step": 46,
+      "totalMoves": 46,
+      "unhappy": 421,
+      "isolationText": "51.3%",
+      "satisfactionText": "78.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 2966,
+      "step": 47,
+      "totalMoves": 47,
+      "unhappy": 419,
+      "isolationText": "51.4%",
+      "satisfactionText": "78.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3022,
+      "step": 48,
+      "totalMoves": 48,
+      "unhappy": 418,
+      "isolationText": "51.5%",
+      "satisfactionText": "78.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3077,
+      "step": 49,
+      "totalMoves": 49,
+      "unhappy": 418,
+      "isolationText": "51.5%",
+      "satisfactionText": "78.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3142,
+      "step": 50,
+      "totalMoves": 50,
+      "unhappy": 416,
+      "isolationText": "51.6%",
+      "satisfactionText": "78.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3203,
+      "step": 51,
+      "totalMoves": 51,
+      "unhappy": 414,
+      "isolationText": "51.6%",
+      "satisfactionText": "79.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3264,
+      "step": 52,
+      "totalMoves": 52,
+      "unhappy": 414,
+      "isolationText": "51.6%",
+      "satisfactionText": "79.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3318,
+      "step": 53,
+      "totalMoves": 53,
+      "unhappy": 412,
+      "isolationText": "51.7%",
+      "satisfactionText": "79.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3375,
+      "step": 54,
+      "totalMoves": 54,
+      "unhappy": 410,
+      "isolationText": "51.8%",
+      "satisfactionText": "79.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3486,
+      "step": 55,
+      "totalMoves": 55,
+      "unhappy": 406,
+      "isolationText": "51.9%",
+      "satisfactionText": "79.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3546,
+      "step": 56,
+      "totalMoves": 56,
+      "unhappy": 404,
+      "isolationText": "51.9%",
+      "satisfactionText": "79.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3607,
+      "step": 57,
+      "totalMoves": 57,
+      "unhappy": 403,
+      "isolationText": "52.0%",
+      "satisfactionText": "79.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3662,
+      "step": 58,
+      "totalMoves": 58,
+      "unhappy": 402,
+      "isolationText": "52.0%",
+      "satisfactionText": "79.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3722,
+      "step": 59,
+      "totalMoves": 59,
+      "unhappy": 403,
+      "isolationText": "52.1%",
+      "satisfactionText": "79.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3779,
+      "step": 60,
+      "totalMoves": 60,
+      "unhappy": 403,
+      "isolationText": "52.1%",
+      "satisfactionText": "79.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3830,
+      "step": 61,
+      "totalMoves": 61,
+      "unhappy": 402,
+      "isolationText": "52.2%",
+      "satisfactionText": "79.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3880,
+      "step": 62,
+      "totalMoves": 62,
+      "unhappy": 400,
+      "isolationText": "52.2%",
+      "satisfactionText": "79.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 3986,
+      "step": 63,
+      "totalMoves": 63,
+      "unhappy": 398,
+      "isolationText": "52.3%",
+      "satisfactionText": "79.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4044,
+      "step": 64,
+      "totalMoves": 64,
+      "unhappy": 398,
+      "isolationText": "52.3%",
+      "satisfactionText": "79.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4108,
+      "step": 65,
+      "totalMoves": 65,
+      "unhappy": 397,
+      "isolationText": "52.4%",
+      "satisfactionText": "79.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4156,
+      "step": 66,
+      "totalMoves": 66,
+      "unhappy": 394,
+      "isolationText": "52.5%",
+      "satisfactionText": "80.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4207,
+      "step": 67,
+      "totalMoves": 67,
+      "unhappy": 392,
+      "isolationText": "52.6%",
+      "satisfactionText": "80.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4263,
+      "step": 68,
+      "totalMoves": 68,
+      "unhappy": 392,
+      "isolationText": "52.7%",
+      "satisfactionText": "80.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4367,
+      "step": 69,
+      "totalMoves": 69,
+      "unhappy": 390,
+      "isolationText": "52.7%",
+      "satisfactionText": "80.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4425,
+      "step": 70,
+      "totalMoves": 70,
+      "unhappy": 388,
+      "isolationText": "52.8%",
+      "satisfactionText": "80.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4480,
+      "step": 71,
+      "totalMoves": 71,
+      "unhappy": 386,
+      "isolationText": "52.9%",
+      "satisfactionText": "80.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4542,
+      "step": 72,
+      "totalMoves": 72,
+      "unhappy": 386,
+      "isolationText": "52.9%",
+      "satisfactionText": "80.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4590,
+      "step": 73,
+      "totalMoves": 73,
+      "unhappy": 384,
+      "isolationText": "53.0%",
+      "satisfactionText": "80.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4638,
+      "step": 74,
+      "totalMoves": 74,
+      "unhappy": 383,
+      "isolationText": "53.1%",
+      "satisfactionText": "80.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4745,
+      "step": 75,
+      "totalMoves": 75,
+      "unhappy": 381,
+      "isolationText": "53.1%",
+      "satisfactionText": "80.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4805,
+      "step": 76,
+      "totalMoves": 76,
+      "unhappy": 380,
+      "isolationText": "53.1%",
+      "satisfactionText": "80.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4856,
+      "step": 77,
+      "totalMoves": 77,
+      "unhappy": 376,
+      "isolationText": "53.2%",
+      "satisfactionText": "80.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4903,
+      "step": 78,
+      "totalMoves": 78,
+      "unhappy": 375,
+      "isolationText": "53.3%",
+      "satisfactionText": "81.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 4952,
+      "step": 79,
+      "totalMoves": 79,
+      "unhappy": 374,
+      "isolationText": "53.3%",
+      "satisfactionText": "81.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5068,
+      "step": 81,
+      "totalMoves": 81,
+      "unhappy": 371,
+      "isolationText": "53.4%",
+      "satisfactionText": "81.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5175,
+      "step": 82,
+      "totalMoves": 82,
+      "unhappy": 369,
+      "isolationText": "53.4%",
+      "satisfactionText": "81.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5236,
+      "step": 83,
+      "totalMoves": 83,
+      "unhappy": 368,
+      "isolationText": "53.5%",
+      "satisfactionText": "81.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5299,
+      "step": 84,
+      "totalMoves": 84,
+      "unhappy": 366,
+      "isolationText": "53.6%",
+      "satisfactionText": "81.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5362,
+      "step": 85,
+      "totalMoves": 85,
+      "unhappy": 366,
+      "isolationText": "53.6%",
+      "satisfactionText": "81.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5426,
+      "step": 86,
+      "totalMoves": 86,
+      "unhappy": 364,
+      "isolationText": "53.6%",
+      "satisfactionText": "81.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5480,
+      "step": 87,
+      "totalMoves": 87,
+      "unhappy": 361,
+      "isolationText": "53.7%",
+      "satisfactionText": "81.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5533,
+      "step": 88,
+      "totalMoves": 88,
+      "unhappy": 361,
+      "isolationText": "53.7%",
+      "satisfactionText": "81.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5590,
+      "step": 89,
+      "totalMoves": 89,
+      "unhappy": 361,
+      "isolationText": "53.8%",
+      "satisfactionText": "81.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5649,
+      "step": 90,
+      "totalMoves": 90,
+      "unhappy": 359,
+      "isolationText": "53.9%",
+      "satisfactionText": "81.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5754,
+      "step": 91,
+      "totalMoves": 91,
+      "unhappy": 357,
+      "isolationText": "54.0%",
+      "satisfactionText": "81.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5807,
+      "step": 92,
+      "totalMoves": 92,
+      "unhappy": 354,
+      "isolationText": "54.0%",
+      "satisfactionText": "82.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5869,
+      "step": 93,
+      "totalMoves": 93,
+      "unhappy": 354,
+      "isolationText": "54.0%",
+      "satisfactionText": "82.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5916,
+      "step": 94,
+      "totalMoves": 94,
+      "unhappy": 353,
+      "isolationText": "54.1%",
+      "satisfactionText": "82.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 5970,
+      "step": 95,
+      "totalMoves": 95,
+      "unhappy": 351,
+      "isolationText": "54.1%",
+      "satisfactionText": "82.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6074,
+      "step": 96,
+      "totalMoves": 96,
+      "unhappy": 350,
+      "isolationText": "54.1%",
+      "satisfactionText": "82.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6129,
+      "step": 97,
+      "totalMoves": 97,
+      "unhappy": 348,
+      "isolationText": "54.2%",
+      "satisfactionText": "82.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6182,
+      "step": 98,
+      "totalMoves": 98,
+      "unhappy": 348,
+      "isolationText": "54.3%",
+      "satisfactionText": "82.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6237,
+      "step": 99,
+      "totalMoves": 99,
+      "unhappy": 346,
+      "isolationText": "54.4%",
+      "satisfactionText": "82.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6290,
+      "step": 100,
+      "totalMoves": 100,
+      "unhappy": 343,
+      "isolationText": "54.4%",
+      "satisfactionText": "82.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6350,
+      "step": 101,
+      "totalMoves": 101,
+      "unhappy": 342,
+      "isolationText": "54.4%",
+      "satisfactionText": "82.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6457,
+      "step": 102,
+      "totalMoves": 102,
+      "unhappy": 340,
+      "isolationText": "54.4%",
+      "satisfactionText": "82.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6513,
+      "step": 103,
+      "totalMoves": 103,
+      "unhappy": 339,
+      "isolationText": "54.5%",
+      "satisfactionText": "82.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6564,
+      "step": 104,
+      "totalMoves": 104,
+      "unhappy": 337,
+      "isolationText": "54.5%",
+      "satisfactionText": "82.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6614,
+      "step": 105,
+      "totalMoves": 105,
+      "unhappy": 333,
+      "isolationText": "54.6%",
+      "satisfactionText": "83.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6664,
+      "step": 106,
+      "totalMoves": 106,
+      "unhappy": 331,
+      "isolationText": "54.7%",
+      "satisfactionText": "83.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6763,
+      "step": 107,
+      "totalMoves": 107,
+      "unhappy": 330,
+      "isolationText": "54.7%",
+      "satisfactionText": "83.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6825,
+      "step": 108,
+      "totalMoves": 108,
+      "unhappy": 329,
+      "isolationText": "54.8%",
+      "satisfactionText": "83.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6885,
+      "step": 109,
+      "totalMoves": 109,
+      "unhappy": 327,
+      "isolationText": "54.9%",
+      "satisfactionText": "83.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6933,
+      "step": 110,
+      "totalMoves": 110,
+      "unhappy": 326,
+      "isolationText": "55.0%",
+      "satisfactionText": "83.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 6983,
+      "step": 111,
+      "totalMoves": 111,
+      "unhappy": 325,
+      "isolationText": "55.1%",
+      "satisfactionText": "83.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7090,
+      "step": 112,
+      "totalMoves": 112,
+      "unhappy": 325,
+      "isolationText": "55.1%",
+      "satisfactionText": "83.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7141,
+      "step": 113,
+      "totalMoves": 113,
+      "unhappy": 324,
+      "isolationText": "55.2%",
+      "satisfactionText": "83.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7201,
+      "step": 114,
+      "totalMoves": 114,
+      "unhappy": 323,
+      "isolationText": "55.2%",
+      "satisfactionText": "83.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7257,
+      "step": 115,
+      "totalMoves": 115,
+      "unhappy": 323,
+      "isolationText": "55.3%",
+      "satisfactionText": "83.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7305,
+      "step": 116,
+      "totalMoves": 116,
+      "unhappy": 322,
+      "isolationText": "55.3%",
+      "satisfactionText": "83.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7359,
+      "step": 117,
+      "totalMoves": 117,
+      "unhappy": 321,
+      "isolationText": "55.3%",
+      "satisfactionText": "83.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7461,
+      "step": 118,
+      "totalMoves": 118,
+      "unhappy": 317,
+      "isolationText": "55.4%",
+      "satisfactionText": "83.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7515,
+      "step": 119,
+      "totalMoves": 119,
+      "unhappy": 316,
+      "isolationText": "55.4%",
+      "satisfactionText": "84.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7574,
+      "step": 120,
+      "totalMoves": 120,
+      "unhappy": 315,
+      "isolationText": "55.5%",
+      "satisfactionText": "84.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7635,
+      "step": 121,
+      "totalMoves": 121,
+      "unhappy": 312,
+      "isolationText": "55.5%",
+      "satisfactionText": "84.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7684,
+      "step": 122,
+      "totalMoves": 122,
+      "unhappy": 311,
+      "isolationText": "55.6%",
+      "satisfactionText": "84.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7735,
+      "step": 123,
+      "totalMoves": 123,
+      "unhappy": 310,
+      "isolationText": "55.6%",
+      "satisfactionText": "84.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7843,
+      "step": 124,
+      "totalMoves": 124,
+      "unhappy": 309,
+      "isolationText": "55.7%",
+      "satisfactionText": "84.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7896,
+      "step": 125,
+      "totalMoves": 125,
+      "unhappy": 308,
+      "isolationText": "55.8%",
+      "satisfactionText": "84.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 7945,
+      "step": 126,
+      "totalMoves": 126,
+      "unhappy": 306,
+      "isolationText": "55.9%",
+      "satisfactionText": "84.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8008,
+      "step": 127,
+      "totalMoves": 127,
+      "unhappy": 304,
+      "isolationText": "56.0%",
+      "satisfactionText": "84.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8056,
+      "step": 128,
+      "totalMoves": 128,
+      "unhappy": 303,
+      "isolationText": "56.1%",
+      "satisfactionText": "84.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8110,
+      "step": 129,
+      "totalMoves": 129,
+      "unhappy": 302,
+      "isolationText": "56.1%",
+      "satisfactionText": "84.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8214,
+      "step": 130,
+      "totalMoves": 130,
+      "unhappy": 302,
+      "isolationText": "56.1%",
+      "satisfactionText": "84.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8272,
+      "step": 131,
+      "totalMoves": 131,
+      "unhappy": 300,
+      "isolationText": "56.2%",
+      "satisfactionText": "84.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8333,
+      "step": 132,
+      "totalMoves": 132,
+      "unhappy": 298,
+      "isolationText": "56.3%",
+      "satisfactionText": "84.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8393,
+      "step": 133,
+      "totalMoves": 133,
+      "unhappy": 297,
+      "isolationText": "56.4%",
+      "satisfactionText": "84.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8453,
+      "step": 134,
+      "totalMoves": 134,
+      "unhappy": 296,
+      "isolationText": "56.4%",
+      "satisfactionText": "85.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8515,
+      "step": 135,
+      "totalMoves": 135,
+      "unhappy": 294,
+      "isolationText": "56.5%",
+      "satisfactionText": "85.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8578,
+      "step": 136,
+      "totalMoves": 136,
+      "unhappy": 294,
+      "isolationText": "56.6%",
+      "satisfactionText": "85.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8637,
+      "step": 137,
+      "totalMoves": 137,
+      "unhappy": 294,
+      "isolationText": "56.6%",
+      "satisfactionText": "85.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8687,
+      "step": 138,
+      "totalMoves": 138,
+      "unhappy": 293,
+      "isolationText": "56.7%",
+      "satisfactionText": "85.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8736,
+      "step": 139,
+      "totalMoves": 139,
+      "unhappy": 292,
+      "isolationText": "56.8%",
+      "satisfactionText": "85.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8847,
+      "step": 140,
+      "totalMoves": 140,
+      "unhappy": 291,
+      "isolationText": "56.8%",
+      "satisfactionText": "85.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8904,
+      "step": 141,
+      "totalMoves": 141,
+      "unhappy": 290,
+      "isolationText": "56.9%",
+      "satisfactionText": "85.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 8958,
+      "step": 142,
+      "totalMoves": 142,
+      "unhappy": 289,
+      "isolationText": "56.9%",
+      "satisfactionText": "85.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9006,
+      "step": 143,
+      "totalMoves": 143,
+      "unhappy": 287,
+      "isolationText": "57.0%",
+      "satisfactionText": "85.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9059,
+      "step": 144,
+      "totalMoves": 144,
+      "unhappy": 285,
+      "isolationText": "57.0%",
+      "satisfactionText": "85.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9163,
+      "step": 145,
+      "totalMoves": 145,
+      "unhappy": 282,
+      "isolationText": "57.1%",
+      "satisfactionText": "85.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9216,
+      "step": 146,
+      "totalMoves": 146,
+      "unhappy": 280,
+      "isolationText": "57.1%",
+      "satisfactionText": "85.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9264,
+      "step": 147,
+      "totalMoves": 147,
+      "unhappy": 278,
+      "isolationText": "57.2%",
+      "satisfactionText": "85.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9325,
+      "step": 148,
+      "totalMoves": 148,
+      "unhappy": 276,
+      "isolationText": "57.3%",
+      "satisfactionText": "86.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9373,
+      "step": 149,
+      "totalMoves": 149,
+      "unhappy": 276,
+      "isolationText": "57.3%",
+      "satisfactionText": "86.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9470,
+      "step": 150,
+      "totalMoves": 150,
+      "unhappy": 274,
+      "isolationText": "57.3%",
+      "satisfactionText": "86.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9519,
+      "step": 151,
+      "totalMoves": 151,
+      "unhappy": 272,
+      "isolationText": "57.4%",
+      "satisfactionText": "86.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9627,
+      "step": 152,
+      "totalMoves": 152,
+      "unhappy": 271,
+      "isolationText": "57.5%",
+      "satisfactionText": "86.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9686,
+      "step": 153,
+      "totalMoves": 153,
+      "unhappy": 268,
+      "isolationText": "57.4%",
+      "satisfactionText": "86.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9738,
+      "step": 154,
+      "totalMoves": 154,
+      "unhappy": 268,
+      "isolationText": "57.5%",
+      "satisfactionText": "86.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9800,
+      "step": 155,
+      "totalMoves": 155,
+      "unhappy": 268,
+      "isolationText": "57.6%",
+      "satisfactionText": "86.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9847,
+      "step": 156,
+      "totalMoves": 156,
+      "unhappy": 266,
+      "isolationText": "57.7%",
+      "satisfactionText": "86.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9898,
+      "step": 157,
+      "totalMoves": 157,
+      "unhappy": 266,
+      "isolationText": "57.8%",
+      "satisfactionText": "86.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 9995,
+      "step": 158,
+      "totalMoves": 158,
+      "unhappy": 265,
+      "isolationText": "57.8%",
+      "satisfactionText": "86.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10050,
+      "step": 159,
+      "totalMoves": 159,
+      "unhappy": 265,
+      "isolationText": "57.9%",
+      "satisfactionText": "86.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10102,
+      "step": 160,
+      "totalMoves": 160,
+      "unhappy": 263,
+      "isolationText": "57.9%",
+      "satisfactionText": "86.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10153,
+      "step": 161,
+      "totalMoves": 161,
+      "unhappy": 261,
+      "isolationText": "58.0%",
+      "satisfactionText": "86.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10259,
+      "step": 162,
+      "totalMoves": 162,
+      "unhappy": 258,
+      "isolationText": "58.0%",
+      "satisfactionText": "86.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10319,
+      "step": 163,
+      "totalMoves": 163,
+      "unhappy": 257,
+      "isolationText": "58.1%",
+      "satisfactionText": "87.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10369,
+      "step": 164,
+      "totalMoves": 164,
+      "unhappy": 256,
+      "isolationText": "58.1%",
+      "satisfactionText": "87.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10432,
+      "step": 165,
+      "totalMoves": 165,
+      "unhappy": 255,
+      "isolationText": "58.2%",
+      "satisfactionText": "87.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10482,
+      "step": 166,
+      "totalMoves": 166,
+      "unhappy": 255,
+      "isolationText": "58.2%",
+      "satisfactionText": "87.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10580,
+      "step": 167,
+      "totalMoves": 167,
+      "unhappy": 253,
+      "isolationText": "58.3%",
+      "satisfactionText": "87.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10633,
+      "step": 168,
+      "totalMoves": 168,
+      "unhappy": 249,
+      "isolationText": "58.3%",
+      "satisfactionText": "87.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10691,
+      "step": 169,
+      "totalMoves": 169,
+      "unhappy": 248,
+      "isolationText": "58.4%",
+      "satisfactionText": "87.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10745,
+      "step": 170,
+      "totalMoves": 170,
+      "unhappy": 246,
+      "isolationText": "58.5%",
+      "satisfactionText": "87.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10800,
+      "step": 171,
+      "totalMoves": 171,
+      "unhappy": 244,
+      "isolationText": "58.5%",
+      "satisfactionText": "87.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10861,
+      "step": 172,
+      "totalMoves": 172,
+      "unhappy": 243,
+      "isolationText": "58.6%",
+      "satisfactionText": "87.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 10960,
+      "step": 173,
+      "totalMoves": 173,
+      "unhappy": 242,
+      "isolationText": "58.6%",
+      "satisfactionText": "87.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11011,
+      "step": 174,
+      "totalMoves": 174,
+      "unhappy": 241,
+      "isolationText": "58.7%",
+      "satisfactionText": "87.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11064,
+      "step": 175,
+      "totalMoves": 175,
+      "unhappy": 238,
+      "isolationText": "58.8%",
+      "satisfactionText": "87.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11111,
+      "step": 176,
+      "totalMoves": 176,
+      "unhappy": 235,
+      "isolationText": "58.8%",
+      "satisfactionText": "88.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11215,
+      "step": 177,
+      "totalMoves": 177,
+      "unhappy": 232,
+      "isolationText": "58.9%",
+      "satisfactionText": "88.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11265,
+      "step": 178,
+      "totalMoves": 178,
+      "unhappy": 230,
+      "isolationText": "58.9%",
+      "satisfactionText": "88.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11317,
+      "step": 179,
+      "totalMoves": 179,
+      "unhappy": 228,
+      "isolationText": "59.1%",
+      "satisfactionText": "88.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11366,
+      "step": 180,
+      "totalMoves": 180,
+      "unhappy": 227,
+      "isolationText": "59.1%",
+      "satisfactionText": "88.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11470,
+      "step": 181,
+      "totalMoves": 181,
+      "unhappy": 226,
+      "isolationText": "59.2%",
+      "satisfactionText": "88.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11522,
+      "step": 182,
+      "totalMoves": 182,
+      "unhappy": 225,
+      "isolationText": "59.2%",
+      "satisfactionText": "88.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11586,
+      "step": 183,
+      "totalMoves": 183,
+      "unhappy": 223,
+      "isolationText": "59.3%",
+      "satisfactionText": "88.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11638,
+      "step": 184,
+      "totalMoves": 184,
+      "unhappy": 222,
+      "isolationText": "59.3%",
+      "satisfactionText": "88.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11692,
+      "step": 185,
+      "totalMoves": 185,
+      "unhappy": 220,
+      "isolationText": "59.3%",
+      "satisfactionText": "88.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11751,
+      "step": 186,
+      "totalMoves": 186,
+      "unhappy": 218,
+      "isolationText": "59.3%",
+      "satisfactionText": "88.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11857,
+      "step": 187,
+      "totalMoves": 187,
+      "unhappy": 217,
+      "isolationText": "59.4%",
+      "satisfactionText": "89.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11911,
+      "step": 188,
+      "totalMoves": 188,
+      "unhappy": 216,
+      "isolationText": "59.5%",
+      "satisfactionText": "89.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 11974,
+      "step": 189,
+      "totalMoves": 189,
+      "unhappy": 215,
+      "isolationText": "59.5%",
+      "satisfactionText": "89.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12035,
+      "step": 190,
+      "totalMoves": 190,
+      "unhappy": 215,
+      "isolationText": "59.5%",
+      "satisfactionText": "89.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12093,
+      "step": 191,
+      "totalMoves": 191,
+      "unhappy": 214,
+      "isolationText": "59.6%",
+      "satisfactionText": "89.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12156,
+      "step": 192,
+      "totalMoves": 192,
+      "unhappy": 213,
+      "isolationText": "59.7%",
+      "satisfactionText": "89.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12217,
+      "step": 193,
+      "totalMoves": 193,
+      "unhappy": 211,
+      "isolationText": "59.7%",
+      "satisfactionText": "89.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12268,
+      "step": 194,
+      "totalMoves": 194,
+      "unhappy": 210,
+      "isolationText": "59.7%",
+      "satisfactionText": "89.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12316,
+      "step": 195,
+      "totalMoves": 195,
+      "unhappy": 209,
+      "isolationText": "59.7%",
+      "satisfactionText": "89.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12412,
+      "step": 196,
+      "totalMoves": 196,
+      "unhappy": 208,
+      "isolationText": "59.7%",
+      "satisfactionText": "89.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12473,
+      "step": 197,
+      "totalMoves": 197,
+      "unhappy": 208,
+      "isolationText": "59.8%",
+      "satisfactionText": "89.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12534,
+      "step": 198,
+      "totalMoves": 198,
+      "unhappy": 207,
+      "isolationText": "59.8%",
+      "satisfactionText": "89.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12582,
+      "step": 199,
+      "totalMoves": 199,
+      "unhappy": 207,
+      "isolationText": "59.9%",
+      "satisfactionText": "89.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12628,
+      "step": 200,
+      "totalMoves": 200,
+      "unhappy": 206,
+      "isolationText": "60.0%",
+      "satisfactionText": "89.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12884,
+      "step": 204,
+      "totalMoves": 204,
+      "unhappy": 201,
+      "isolationText": "60.2%",
+      "satisfactionText": "89.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 12998,
+      "step": 205,
+      "totalMoves": 205,
+      "unhappy": 198,
+      "isolationText": "60.2%",
+      "satisfactionText": "90.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13058,
+      "step": 206,
+      "totalMoves": 206,
+      "unhappy": 197,
+      "isolationText": "60.3%",
+      "satisfactionText": "90.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13112,
+      "step": 207,
+      "totalMoves": 207,
+      "unhappy": 195,
+      "isolationText": "60.4%",
+      "satisfactionText": "90.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13170,
+      "step": 208,
+      "totalMoves": 208,
+      "unhappy": 194,
+      "isolationText": "60.4%",
+      "satisfactionText": "90.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13230,
+      "step": 209,
+      "totalMoves": 209,
+      "unhappy": 193,
+      "isolationText": "60.4%",
+      "satisfactionText": "90.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13287,
+      "step": 210,
+      "totalMoves": 210,
+      "unhappy": 192,
+      "isolationText": "60.4%",
+      "satisfactionText": "90.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13342,
+      "step": 211,
+      "totalMoves": 211,
+      "unhappy": 192,
+      "isolationText": "60.4%",
+      "satisfactionText": "90.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13391,
+      "step": 212,
+      "totalMoves": 212,
+      "unhappy": 192,
+      "isolationText": "60.5%",
+      "satisfactionText": "90.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13439,
+      "step": 213,
+      "totalMoves": 213,
+      "unhappy": 191,
+      "isolationText": "60.6%",
+      "satisfactionText": "90.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13547,
+      "step": 214,
+      "totalMoves": 214,
+      "unhappy": 190,
+      "isolationText": "60.6%",
+      "satisfactionText": "90.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13608,
+      "step": 215,
+      "totalMoves": 215,
+      "unhappy": 189,
+      "isolationText": "60.7%",
+      "satisfactionText": "90.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13664,
+      "step": 216,
+      "totalMoves": 216,
+      "unhappy": 188,
+      "isolationText": "60.8%",
+      "satisfactionText": "90.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13718,
+      "step": 217,
+      "totalMoves": 217,
+      "unhappy": 187,
+      "isolationText": "60.8%",
+      "satisfactionText": "90.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13772,
+      "step": 218,
+      "totalMoves": 218,
+      "unhappy": 187,
+      "isolationText": "60.9%",
+      "satisfactionText": "90.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13834,
+      "step": 219,
+      "totalMoves": 219,
+      "unhappy": 185,
+      "isolationText": "60.9%",
+      "satisfactionText": "90.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13896,
+      "step": 220,
+      "totalMoves": 220,
+      "unhappy": 181,
+      "isolationText": "61.0%",
+      "satisfactionText": "90.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 13959,
+      "step": 221,
+      "totalMoves": 221,
+      "unhappy": 180,
+      "isolationText": "61.1%",
+      "satisfactionText": "90.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14005,
+      "step": 222,
+      "totalMoves": 222,
+      "unhappy": 179,
+      "isolationText": "61.2%",
+      "satisfactionText": "90.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14059,
+      "step": 223,
+      "totalMoves": 223,
+      "unhappy": 177,
+      "isolationText": "61.2%",
+      "satisfactionText": "91.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14158,
+      "step": 224,
+      "totalMoves": 224,
+      "unhappy": 176,
+      "isolationText": "61.3%",
+      "satisfactionText": "91.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14215,
+      "step": 225,
+      "totalMoves": 225,
+      "unhappy": 176,
+      "isolationText": "61.4%",
+      "satisfactionText": "91.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14263,
+      "step": 226,
+      "totalMoves": 226,
+      "unhappy": 176,
+      "isolationText": "61.4%",
+      "satisfactionText": "91.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14312,
+      "step": 227,
+      "totalMoves": 227,
+      "unhappy": 175,
+      "isolationText": "61.4%",
+      "satisfactionText": "91.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14412,
+      "step": 228,
+      "totalMoves": 228,
+      "unhappy": 174,
+      "isolationText": "61.5%",
+      "satisfactionText": "91.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14463,
+      "step": 229,
+      "totalMoves": 229,
+      "unhappy": 173,
+      "isolationText": "61.6%",
+      "satisfactionText": "91.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14520,
+      "step": 230,
+      "totalMoves": 230,
+      "unhappy": 171,
+      "isolationText": "61.6%",
+      "satisfactionText": "91.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14567,
+      "step": 231,
+      "totalMoves": 231,
+      "unhappy": 168,
+      "isolationText": "61.6%",
+      "satisfactionText": "91.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14620,
+      "step": 232,
+      "totalMoves": 232,
+      "unhappy": 166,
+      "isolationText": "61.8%",
+      "satisfactionText": "91.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14725,
+      "step": 233,
+      "totalMoves": 233,
+      "unhappy": 165,
+      "isolationText": "61.8%",
+      "satisfactionText": "91.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14774,
+      "step": 234,
+      "totalMoves": 234,
+      "unhappy": 163,
+      "isolationText": "61.9%",
+      "satisfactionText": "91.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14835,
+      "step": 235,
+      "totalMoves": 235,
+      "unhappy": 162,
+      "isolationText": "61.9%",
+      "satisfactionText": "91.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14897,
+      "step": 236,
+      "totalMoves": 236,
+      "unhappy": 161,
+      "isolationText": "62.0%",
+      "satisfactionText": "91.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 14959,
+      "step": 237,
+      "totalMoves": 237,
+      "unhappy": 160,
+      "isolationText": "62.0%",
+      "satisfactionText": "91.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15013,
+      "step": 238,
+      "totalMoves": 238,
+      "unhappy": 159,
+      "isolationText": "62.0%",
+      "satisfactionText": "91.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15061,
+      "step": 239,
+      "totalMoves": 239,
+      "unhappy": 158,
+      "isolationText": "62.1%",
+      "satisfactionText": "92.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15166,
+      "step": 240,
+      "totalMoves": 240,
+      "unhappy": 157,
+      "isolationText": "62.1%",
+      "satisfactionText": "92.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15224,
+      "step": 241,
+      "totalMoves": 241,
+      "unhappy": 155,
+      "isolationText": "62.2%",
+      "satisfactionText": "92.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15286,
+      "step": 242,
+      "totalMoves": 242,
+      "unhappy": 154,
+      "isolationText": "62.3%",
+      "satisfactionText": "92.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15336,
+      "step": 243,
+      "totalMoves": 243,
+      "unhappy": 153,
+      "isolationText": "62.4%",
+      "satisfactionText": "92.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15383,
+      "step": 244,
+      "totalMoves": 244,
+      "unhappy": 152,
+      "isolationText": "62.4%",
+      "satisfactionText": "92.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15441,
+      "step": 245,
+      "totalMoves": 245,
+      "unhappy": 152,
+      "isolationText": "62.4%",
+      "satisfactionText": "92.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15491,
+      "step": 246,
+      "totalMoves": 246,
+      "unhappy": 152,
+      "isolationText": "62.5%",
+      "satisfactionText": "92.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15598,
+      "step": 247,
+      "totalMoves": 247,
+      "unhappy": 153,
+      "isolationText": "62.5%",
+      "satisfactionText": "92.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15650,
+      "step": 248,
+      "totalMoves": 248,
+      "unhappy": 152,
+      "isolationText": "62.6%",
+      "satisfactionText": "92.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15701,
+      "step": 249,
+      "totalMoves": 249,
+      "unhappy": 151,
+      "isolationText": "62.7%",
+      "satisfactionText": "92.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15750,
+      "step": 250,
+      "totalMoves": 250,
+      "unhappy": 150,
+      "isolationText": "62.7%",
+      "satisfactionText": "92.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15861,
+      "step": 251,
+      "totalMoves": 251,
+      "unhappy": 150,
+      "isolationText": "62.8%",
+      "satisfactionText": "92.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15912,
+      "step": 252,
+      "totalMoves": 252,
+      "unhappy": 150,
+      "isolationText": "62.8%",
+      "satisfactionText": "92.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 15966,
+      "step": 253,
+      "totalMoves": 253,
+      "unhappy": 151,
+      "isolationText": "62.8%",
+      "satisfactionText": "92.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16013,
+      "step": 254,
+      "totalMoves": 254,
+      "unhappy": 150,
+      "isolationText": "62.9%",
+      "satisfactionText": "92.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16117,
+      "step": 255,
+      "totalMoves": 255,
+      "unhappy": 149,
+      "isolationText": "62.9%",
+      "satisfactionText": "92.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16177,
+      "step": 256,
+      "totalMoves": 256,
+      "unhappy": 148,
+      "isolationText": "63.0%",
+      "satisfactionText": "92.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16229,
+      "step": 257,
+      "totalMoves": 257,
+      "unhappy": 147,
+      "isolationText": "63.0%",
+      "satisfactionText": "92.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16290,
+      "step": 258,
+      "totalMoves": 258,
+      "unhappy": 146,
+      "isolationText": "63.1%",
+      "satisfactionText": "92.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16352,
+      "step": 259,
+      "totalMoves": 259,
+      "unhappy": 144,
+      "isolationText": "63.1%",
+      "satisfactionText": "92.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16399,
+      "step": 260,
+      "totalMoves": 260,
+      "unhappy": 143,
+      "isolationText": "63.2%",
+      "satisfactionText": "92.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16456,
+      "step": 261,
+      "totalMoves": 261,
+      "unhappy": 142,
+      "isolationText": "63.2%",
+      "satisfactionText": "92.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16508,
+      "step": 262,
+      "totalMoves": 262,
+      "unhappy": 142,
+      "isolationText": "63.3%",
+      "satisfactionText": "92.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16610,
+      "step": 263,
+      "totalMoves": 263,
+      "unhappy": 141,
+      "isolationText": "63.4%",
+      "satisfactionText": "92.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16666,
+      "step": 264,
+      "totalMoves": 264,
+      "unhappy": 140,
+      "isolationText": "63.4%",
+      "satisfactionText": "92.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16714,
+      "step": 265,
+      "totalMoves": 265,
+      "unhappy": 139,
+      "isolationText": "63.4%",
+      "satisfactionText": "92.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16764,
+      "step": 266,
+      "totalMoves": 266,
+      "unhappy": 139,
+      "isolationText": "63.5%",
+      "satisfactionText": "92.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16863,
+      "step": 267,
+      "totalMoves": 267,
+      "unhappy": 137,
+      "isolationText": "63.6%",
+      "satisfactionText": "93.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16918,
+      "step": 268,
+      "totalMoves": 268,
+      "unhappy": 136,
+      "isolationText": "63.7%",
+      "satisfactionText": "93.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 16986,
+      "step": 269,
+      "totalMoves": 269,
+      "unhappy": 135,
+      "isolationText": "63.8%",
+      "satisfactionText": "93.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17041,
+      "step": 270,
+      "totalMoves": 270,
+      "unhappy": 136,
+      "isolationText": "63.8%",
+      "satisfactionText": "93.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17105,
+      "step": 271,
+      "totalMoves": 271,
+      "unhappy": 136,
+      "isolationText": "63.8%",
+      "satisfactionText": "93.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17160,
+      "step": 272,
+      "totalMoves": 272,
+      "unhappy": 136,
+      "isolationText": "63.9%",
+      "satisfactionText": "93.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17223,
+      "step": 273,
+      "totalMoves": 273,
+      "unhappy": 135,
+      "isolationText": "63.9%",
+      "satisfactionText": "93.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17281,
+      "step": 274,
+      "totalMoves": 274,
+      "unhappy": 134,
+      "isolationText": "64.0%",
+      "satisfactionText": "93.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17331,
+      "step": 275,
+      "totalMoves": 275,
+      "unhappy": 133,
+      "isolationText": "64.0%",
+      "satisfactionText": "93.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17387,
+      "step": 276,
+      "totalMoves": 276,
+      "unhappy": 133,
+      "isolationText": "64.1%",
+      "satisfactionText": "93.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17439,
+      "step": 277,
+      "totalMoves": 277,
+      "unhappy": 132,
+      "isolationText": "64.2%",
+      "satisfactionText": "93.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17552,
+      "step": 278,
+      "totalMoves": 278,
+      "unhappy": 131,
+      "isolationText": "64.2%",
+      "satisfactionText": "93.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17605,
+      "step": 279,
+      "totalMoves": 279,
+      "unhappy": 130,
+      "isolationText": "64.3%",
+      "satisfactionText": "93.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17660,
+      "step": 280,
+      "totalMoves": 280,
+      "unhappy": 129,
+      "isolationText": "64.4%",
+      "satisfactionText": "93.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17724,
+      "step": 281,
+      "totalMoves": 281,
+      "unhappy": 129,
+      "isolationText": "64.4%",
+      "satisfactionText": "93.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17780,
+      "step": 282,
+      "totalMoves": 282,
+      "unhappy": 128,
+      "isolationText": "64.5%",
+      "satisfactionText": "93.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17831,
+      "step": 283,
+      "totalMoves": 283,
+      "unhappy": 127,
+      "isolationText": "64.5%",
+      "satisfactionText": "93.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17895,
+      "step": 284,
+      "totalMoves": 284,
+      "unhappy": 126,
+      "isolationText": "64.5%",
+      "satisfactionText": "93.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 17999,
+      "step": 285,
+      "totalMoves": 285,
+      "unhappy": 125,
+      "isolationText": "64.6%",
+      "satisfactionText": "93.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18055,
+      "step": 286,
+      "totalMoves": 286,
+      "unhappy": 123,
+      "isolationText": "64.7%",
+      "satisfactionText": "93.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18103,
+      "step": 287,
+      "totalMoves": 287,
+      "unhappy": 122,
+      "isolationText": "64.7%",
+      "satisfactionText": "93.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18151,
+      "step": 288,
+      "totalMoves": 288,
+      "unhappy": 121,
+      "isolationText": "64.9%",
+      "satisfactionText": "93.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18262,
+      "step": 289,
+      "totalMoves": 289,
+      "unhappy": 120,
+      "isolationText": "64.9%",
+      "satisfactionText": "93.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18313,
+      "step": 290,
+      "totalMoves": 290,
+      "unhappy": 119,
+      "isolationText": "65.0%",
+      "satisfactionText": "94.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18376,
+      "step": 291,
+      "totalMoves": 291,
+      "unhappy": 117,
+      "isolationText": "65.0%",
+      "satisfactionText": "94.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18439,
+      "step": 292,
+      "totalMoves": 292,
+      "unhappy": 115,
+      "isolationText": "65.2%",
+      "satisfactionText": "94.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18504,
+      "step": 293,
+      "totalMoves": 293,
+      "unhappy": 113,
+      "isolationText": "65.2%",
+      "satisfactionText": "94.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18554,
+      "step": 294,
+      "totalMoves": 294,
+      "unhappy": 111,
+      "isolationText": "65.3%",
+      "satisfactionText": "94.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18608,
+      "step": 295,
+      "totalMoves": 295,
+      "unhappy": 110,
+      "isolationText": "65.3%",
+      "satisfactionText": "94.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18661,
+      "step": 296,
+      "totalMoves": 296,
+      "unhappy": 109,
+      "isolationText": "65.3%",
+      "satisfactionText": "94.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18763,
+      "step": 297,
+      "totalMoves": 297,
+      "unhappy": 109,
+      "isolationText": "65.4%",
+      "satisfactionText": "94.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18818,
+      "step": 298,
+      "totalMoves": 298,
+      "unhappy": 108,
+      "isolationText": "65.4%",
+      "satisfactionText": "94.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18881,
+      "step": 299,
+      "totalMoves": 299,
+      "unhappy": 107,
+      "isolationText": "65.5%",
+      "satisfactionText": "94.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18939,
+      "step": 300,
+      "totalMoves": 300,
+      "unhappy": 107,
+      "isolationText": "65.5%",
+      "satisfactionText": "94.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 18994,
+      "step": 301,
+      "totalMoves": 301,
+      "unhappy": 106,
+      "isolationText": "65.6%",
+      "satisfactionText": "94.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19044,
+      "step": 302,
+      "totalMoves": 302,
+      "unhappy": 105,
+      "isolationText": "65.7%",
+      "satisfactionText": "94.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19103,
+      "step": 303,
+      "totalMoves": 303,
+      "unhappy": 104,
+      "isolationText": "65.8%",
+      "satisfactionText": "94.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19205,
+      "step": 304,
+      "totalMoves": 304,
+      "unhappy": 103,
+      "isolationText": "65.9%",
+      "satisfactionText": "94.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19254,
+      "step": 305,
+      "totalMoves": 305,
+      "unhappy": 100,
+      "isolationText": "65.9%",
+      "satisfactionText": "94.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19313,
+      "step": 306,
+      "totalMoves": 306,
+      "unhappy": 100,
+      "isolationText": "66.0%",
+      "satisfactionText": "94.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19376,
+      "step": 307,
+      "totalMoves": 307,
+      "unhappy": 99,
+      "isolationText": "66.1%",
+      "satisfactionText": "95.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19439,
+      "step": 308,
+      "totalMoves": 308,
+      "unhappy": 98,
+      "isolationText": "66.1%",
+      "satisfactionText": "95.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19501,
+      "step": 309,
+      "totalMoves": 309,
+      "unhappy": 98,
+      "isolationText": "66.2%",
+      "satisfactionText": "95.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19563,
+      "step": 310,
+      "totalMoves": 310,
+      "unhappy": 97,
+      "isolationText": "66.3%",
+      "satisfactionText": "95.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19609,
+      "step": 311,
+      "totalMoves": 311,
+      "unhappy": 95,
+      "isolationText": "66.3%",
+      "satisfactionText": "95.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19665,
+      "step": 312,
+      "totalMoves": 312,
+      "unhappy": 95,
+      "isolationText": "66.4%",
+      "satisfactionText": "95.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19767,
+      "step": 313,
+      "totalMoves": 313,
+      "unhappy": 95,
+      "isolationText": "66.4%",
+      "satisfactionText": "95.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19825,
+      "step": 314,
+      "totalMoves": 314,
+      "unhappy": 94,
+      "isolationText": "66.5%",
+      "satisfactionText": "95.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19877,
+      "step": 315,
+      "totalMoves": 315,
+      "unhappy": 93,
+      "isolationText": "66.6%",
+      "satisfactionText": "95.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 19946,
+      "step": 316,
+      "totalMoves": 316,
+      "unhappy": 93,
+      "isolationText": "66.7%",
+      "satisfactionText": "95.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20000,
+      "step": 317,
+      "totalMoves": 317,
+      "unhappy": 93,
+      "isolationText": "66.7%",
+      "satisfactionText": "95.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20059,
+      "step": 318,
+      "totalMoves": 318,
+      "unhappy": 92,
+      "isolationText": "66.8%",
+      "satisfactionText": "95.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20109,
+      "step": 319,
+      "totalMoves": 319,
+      "unhappy": 91,
+      "isolationText": "66.8%",
+      "satisfactionText": "95.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20158,
+      "step": 320,
+      "totalMoves": 320,
+      "unhappy": 89,
+      "isolationText": "66.9%",
+      "satisfactionText": "95.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20261,
+      "step": 321,
+      "totalMoves": 321,
+      "unhappy": 88,
+      "isolationText": "67.0%",
+      "satisfactionText": "95.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20320,
+      "step": 322,
+      "totalMoves": 322,
+      "unhappy": 88,
+      "isolationText": "67.0%",
+      "satisfactionText": "95.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20370,
+      "step": 323,
+      "totalMoves": 323,
+      "unhappy": 88,
+      "isolationText": "67.1%",
+      "satisfactionText": "95.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20430,
+      "step": 324,
+      "totalMoves": 324,
+      "unhappy": 87,
+      "isolationText": "67.1%",
+      "satisfactionText": "95.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20479,
+      "step": 325,
+      "totalMoves": 325,
+      "unhappy": 86,
+      "isolationText": "67.2%",
+      "satisfactionText": "95.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20530,
+      "step": 326,
+      "totalMoves": 326,
+      "unhappy": 85,
+      "isolationText": "67.3%",
+      "satisfactionText": "95.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20643,
+      "step": 327,
+      "totalMoves": 327,
+      "unhappy": 85,
+      "isolationText": "67.3%",
+      "satisfactionText": "95.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20705,
+      "step": 328,
+      "totalMoves": 328,
+      "unhappy": 85,
+      "isolationText": "67.4%",
+      "satisfactionText": "95.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20763,
+      "step": 329,
+      "totalMoves": 329,
+      "unhappy": 84,
+      "isolationText": "67.4%",
+      "satisfactionText": "95.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20823,
+      "step": 330,
+      "totalMoves": 330,
+      "unhappy": 83,
+      "isolationText": "67.5%",
+      "satisfactionText": "95.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20876,
+      "step": 331,
+      "totalMoves": 331,
+      "unhappy": 82,
+      "isolationText": "67.5%",
+      "satisfactionText": "95.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 20940,
+      "step": 332,
+      "totalMoves": 332,
+      "unhappy": 81,
+      "isolationText": "67.6%",
+      "satisfactionText": "95.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21004,
+      "step": 333,
+      "totalMoves": 333,
+      "unhappy": 80,
+      "isolationText": "67.7%",
+      "satisfactionText": "95.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21054,
+      "step": 334,
+      "totalMoves": 334,
+      "unhappy": 79,
+      "isolationText": "67.7%",
+      "satisfactionText": "96.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21103,
+      "step": 335,
+      "totalMoves": 335,
+      "unhappy": 78,
+      "isolationText": "67.8%",
+      "satisfactionText": "96.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21205,
+      "step": 336,
+      "totalMoves": 336,
+      "unhappy": 77,
+      "isolationText": "67.9%",
+      "satisfactionText": "96.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21255,
+      "step": 337,
+      "totalMoves": 337,
+      "unhappy": 76,
+      "isolationText": "67.9%",
+      "satisfactionText": "96.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21313,
+      "step": 338,
+      "totalMoves": 338,
+      "unhappy": 75,
+      "isolationText": "68.0%",
+      "satisfactionText": "96.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21365,
+      "step": 339,
+      "totalMoves": 339,
+      "unhappy": 74,
+      "isolationText": "68.1%",
+      "satisfactionText": "96.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21417,
+      "step": 340,
+      "totalMoves": 340,
+      "unhappy": 73,
+      "isolationText": "68.2%",
+      "satisfactionText": "96.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21516,
+      "step": 341,
+      "totalMoves": 341,
+      "unhappy": 72,
+      "isolationText": "68.3%",
+      "satisfactionText": "96.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21565,
+      "step": 342,
+      "totalMoves": 342,
+      "unhappy": 71,
+      "isolationText": "68.3%",
+      "satisfactionText": "96.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21616,
+      "step": 343,
+      "totalMoves": 343,
+      "unhappy": 70,
+      "isolationText": "68.3%",
+      "satisfactionText": "96.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21664,
+      "step": 344,
+      "totalMoves": 344,
+      "unhappy": 69,
+      "isolationText": "68.4%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21725,
+      "step": 345,
+      "totalMoves": 345,
+      "unhappy": 70,
+      "isolationText": "68.4%",
+      "satisfactionText": "96.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21831,
+      "step": 346,
+      "totalMoves": 346,
+      "unhappy": 70,
+      "isolationText": "68.5%",
+      "satisfactionText": "96.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21892,
+      "step": 347,
+      "totalMoves": 347,
+      "unhappy": 69,
+      "isolationText": "68.5%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 21956,
+      "step": 348,
+      "totalMoves": 348,
+      "unhappy": 68,
+      "isolationText": "68.5%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22017,
+      "step": 349,
+      "totalMoves": 349,
+      "unhappy": 68,
+      "isolationText": "68.6%",
+      "satisfactionText": "96.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22069,
+      "step": 350,
+      "totalMoves": 350,
+      "unhappy": 67,
+      "isolationText": "68.7%",
+      "satisfactionText": "96.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22116,
+      "step": 351,
+      "totalMoves": 351,
+      "unhappy": 66,
+      "isolationText": "68.7%",
+      "satisfactionText": "96.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22165,
+      "step": 352,
+      "totalMoves": 352,
+      "unhappy": 64,
+      "isolationText": "68.7%",
+      "satisfactionText": "96.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22263,
+      "step": 353,
+      "totalMoves": 353,
+      "unhappy": 63,
+      "isolationText": "68.7%",
+      "satisfactionText": "96.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22313,
+      "step": 354,
+      "totalMoves": 354,
+      "unhappy": 62,
+      "isolationText": "68.7%",
+      "satisfactionText": "96.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22364,
+      "step": 355,
+      "totalMoves": 355,
+      "unhappy": 61,
+      "isolationText": "68.8%",
+      "satisfactionText": "96.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22414,
+      "step": 356,
+      "totalMoves": 356,
+      "unhappy": 60,
+      "isolationText": "68.8%",
+      "satisfactionText": "97.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22514,
+      "step": 357,
+      "totalMoves": 357,
+      "unhappy": 59,
+      "isolationText": "68.9%",
+      "satisfactionText": "97.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22576,
+      "step": 358,
+      "totalMoves": 358,
+      "unhappy": 58,
+      "isolationText": "69.0%",
+      "satisfactionText": "97.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22638,
+      "step": 359,
+      "totalMoves": 359,
+      "unhappy": 56,
+      "isolationText": "69.0%",
+      "satisfactionText": "97.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22686,
+      "step": 360,
+      "totalMoves": 360,
+      "unhappy": 55,
+      "isolationText": "69.0%",
+      "satisfactionText": "97.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22738,
+      "step": 361,
+      "totalMoves": 361,
+      "unhappy": 54,
+      "isolationText": "69.0%",
+      "satisfactionText": "97.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22847,
+      "step": 362,
+      "totalMoves": 362,
+      "unhappy": 54,
+      "isolationText": "69.1%",
+      "satisfactionText": "97.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22898,
+      "step": 363,
+      "totalMoves": 363,
+      "unhappy": 54,
+      "isolationText": "69.1%",
+      "satisfactionText": "97.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 22952,
+      "step": 364,
+      "totalMoves": 364,
+      "unhappy": 54,
+      "isolationText": "69.2%",
+      "satisfactionText": "97.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23015,
+      "step": 365,
+      "totalMoves": 365,
+      "unhappy": 54,
+      "isolationText": "69.2%",
+      "satisfactionText": "97.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23069,
+      "step": 366,
+      "totalMoves": 366,
+      "unhappy": 53,
+      "isolationText": "69.3%",
+      "satisfactionText": "97.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23125,
+      "step": 367,
+      "totalMoves": 367,
+      "unhappy": 52,
+      "isolationText": "69.3%",
+      "satisfactionText": "97.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23176,
+      "step": 368,
+      "totalMoves": 368,
+      "unhappy": 51,
+      "isolationText": "69.4%",
+      "satisfactionText": "97.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23278,
+      "step": 369,
+      "totalMoves": 369,
+      "unhappy": 50,
+      "isolationText": "69.4%",
+      "satisfactionText": "97.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23329,
+      "step": 370,
+      "totalMoves": 370,
+      "unhappy": 48,
+      "isolationText": "69.5%",
+      "satisfactionText": "97.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23390,
+      "step": 371,
+      "totalMoves": 371,
+      "unhappy": 47,
+      "isolationText": "69.5%",
+      "satisfactionText": "97.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23453,
+      "step": 372,
+      "totalMoves": 372,
+      "unhappy": 48,
+      "isolationText": "69.6%",
+      "satisfactionText": "97.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23517,
+      "step": 373,
+      "totalMoves": 373,
+      "unhappy": 47,
+      "isolationText": "69.6%",
+      "satisfactionText": "97.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23567,
+      "step": 374,
+      "totalMoves": 374,
+      "unhappy": 46,
+      "isolationText": "69.7%",
+      "satisfactionText": "97.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23617,
+      "step": 375,
+      "totalMoves": 375,
+      "unhappy": 45,
+      "isolationText": "69.7%",
+      "satisfactionText": "97.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23718,
+      "step": 376,
+      "totalMoves": 376,
+      "unhappy": 44,
+      "isolationText": "69.8%",
+      "satisfactionText": "97.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23771,
+      "step": 377,
+      "totalMoves": 377,
+      "unhappy": 43,
+      "isolationText": "69.9%",
+      "satisfactionText": "97.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23820,
+      "step": 378,
+      "totalMoves": 378,
+      "unhappy": 41,
+      "isolationText": "69.9%",
+      "satisfactionText": "97.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23871,
+      "step": 379,
+      "totalMoves": 379,
+      "unhappy": 40,
+      "isolationText": "70.0%",
+      "satisfactionText": "98.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 23930,
+      "step": 380,
+      "totalMoves": 380,
+      "unhappy": 39,
+      "isolationText": "70.0%",
+      "satisfactionText": "98.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24037,
+      "step": 381,
+      "totalMoves": 381,
+      "unhappy": 38,
+      "isolationText": "70.1%",
+      "satisfactionText": "98.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24090,
+      "step": 382,
+      "totalMoves": 382,
+      "unhappy": 39,
+      "isolationText": "70.1%",
+      "satisfactionText": "98.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24138,
+      "step": 383,
+      "totalMoves": 383,
+      "unhappy": 38,
+      "isolationText": "70.2%",
+      "satisfactionText": "98.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24190,
+      "step": 384,
+      "totalMoves": 384,
+      "unhappy": 37,
+      "isolationText": "70.3%",
+      "satisfactionText": "98.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24298,
+      "step": 385,
+      "totalMoves": 385,
+      "unhappy": 36,
+      "isolationText": "70.3%",
+      "satisfactionText": "98.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24357,
+      "step": 386,
+      "totalMoves": 386,
+      "unhappy": 35,
+      "isolationText": "70.4%",
+      "satisfactionText": "98.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24422,
+      "step": 387,
+      "totalMoves": 387,
+      "unhappy": 33,
+      "isolationText": "70.5%",
+      "satisfactionText": "98.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24479,
+      "step": 388,
+      "totalMoves": 388,
+      "unhappy": 32,
+      "isolationText": "70.5%",
+      "satisfactionText": "98.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24536,
+      "step": 389,
+      "totalMoves": 389,
+      "unhappy": 31,
+      "isolationText": "70.6%",
+      "satisfactionText": "98.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24597,
+      "step": 390,
+      "totalMoves": 390,
+      "unhappy": 30,
+      "isolationText": "70.7%",
+      "satisfactionText": "98.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24655,
+      "step": 391,
+      "totalMoves": 391,
+      "unhappy": 29,
+      "isolationText": "70.8%",
+      "satisfactionText": "98.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24716,
+      "step": 392,
+      "totalMoves": 392,
+      "unhappy": 28,
+      "isolationText": "70.8%",
+      "satisfactionText": "98.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24782,
+      "step": 393,
+      "totalMoves": 393,
+      "unhappy": 27,
+      "isolationText": "70.8%",
+      "satisfactionText": "98.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24829,
+      "step": 394,
+      "totalMoves": 394,
+      "unhappy": 26,
+      "isolationText": "70.8%",
+      "satisfactionText": "98.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24878,
+      "step": 395,
+      "totalMoves": 395,
+      "unhappy": 25,
+      "isolationText": "70.9%",
+      "satisfactionText": "98.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 24990,
+      "step": 396,
+      "totalMoves": 396,
+      "unhappy": 24,
+      "isolationText": "71.0%",
+      "satisfactionText": "98.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25043,
+      "step": 397,
+      "totalMoves": 397,
+      "unhappy": 23,
+      "isolationText": "71.1%",
+      "satisfactionText": "98.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25094,
+      "step": 398,
+      "totalMoves": 398,
+      "unhappy": 22,
+      "isolationText": "71.1%",
+      "satisfactionText": "98.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25154,
+      "step": 399,
+      "totalMoves": 399,
+      "unhappy": 21,
+      "isolationText": "71.2%",
+      "satisfactionText": "98.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25207,
+      "step": 400,
+      "totalMoves": 400,
+      "unhappy": 20,
+      "isolationText": "71.3%",
+      "satisfactionText": "99.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25255,
+      "step": 401,
+      "totalMoves": 401,
+      "unhappy": 20,
+      "isolationText": "71.3%",
+      "satisfactionText": "99.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25361,
+      "step": 402,
+      "totalMoves": 402,
+      "unhappy": 20,
+      "isolationText": "71.4%",
+      "satisfactionText": "99.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25412,
+      "step": 403,
+      "totalMoves": 403,
+      "unhappy": 20,
+      "isolationText": "71.4%",
+      "satisfactionText": "99.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25473,
+      "step": 404,
+      "totalMoves": 404,
+      "unhappy": 21,
+      "isolationText": "71.5%",
+      "satisfactionText": "98.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25529,
+      "step": 405,
+      "totalMoves": 405,
+      "unhappy": 21,
+      "isolationText": "71.5%",
+      "satisfactionText": "98.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25589,
+      "step": 406,
+      "totalMoves": 406,
+      "unhappy": 21,
+      "isolationText": "71.6%",
+      "satisfactionText": "98.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25639,
+      "step": 407,
+      "totalMoves": 407,
+      "unhappy": 20,
+      "isolationText": "71.6%",
+      "satisfactionText": "99.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25751,
+      "step": 408,
+      "totalMoves": 408,
+      "unhappy": 19,
+      "isolationText": "71.7%",
+      "satisfactionText": "99.0%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25807,
+      "step": 409,
+      "totalMoves": 409,
+      "unhappy": 18,
+      "isolationText": "71.8%",
+      "satisfactionText": "99.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25856,
+      "step": 410,
+      "totalMoves": 410,
+      "unhappy": 17,
+      "isolationText": "71.8%",
+      "satisfactionText": "99.1%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25911,
+      "step": 411,
+      "totalMoves": 411,
+      "unhappy": 16,
+      "isolationText": "71.9%",
+      "satisfactionText": "99.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 25965,
+      "step": 412,
+      "totalMoves": 412,
+      "unhappy": 15,
+      "isolationText": "71.9%",
+      "satisfactionText": "99.2%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26015,
+      "step": 413,
+      "totalMoves": 413,
+      "unhappy": 14,
+      "isolationText": "72.0%",
+      "satisfactionText": "99.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26120,
+      "step": 414,
+      "totalMoves": 414,
+      "unhappy": 13,
+      "isolationText": "72.1%",
+      "satisfactionText": "99.3%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26176,
+      "step": 415,
+      "totalMoves": 415,
+      "unhappy": 12,
+      "isolationText": "72.1%",
+      "satisfactionText": "99.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26231,
+      "step": 416,
+      "totalMoves": 416,
+      "unhappy": 11,
+      "isolationText": "72.2%",
+      "satisfactionText": "99.4%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26283,
+      "step": 417,
+      "totalMoves": 417,
+      "unhappy": 10,
+      "isolationText": "72.3%",
+      "satisfactionText": "99.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26332,
+      "step": 418,
+      "totalMoves": 418,
+      "unhappy": 10,
+      "isolationText": "72.3%",
+      "satisfactionText": "99.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26441,
+      "step": 419,
+      "totalMoves": 419,
+      "unhappy": 9,
+      "isolationText": "72.5%",
+      "satisfactionText": "99.5%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26495,
+      "step": 420,
+      "totalMoves": 420,
+      "unhappy": 8,
+      "isolationText": "72.5%",
+      "satisfactionText": "99.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26549,
+      "step": 421,
+      "totalMoves": 421,
+      "unhappy": 7,
+      "isolationText": "72.6%",
+      "satisfactionText": "99.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26613,
+      "step": 422,
+      "totalMoves": 422,
+      "unhappy": 8,
+      "isolationText": "72.7%",
+      "satisfactionText": "99.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26662,
+      "step": 423,
+      "totalMoves": 423,
+      "unhappy": 8,
+      "isolationText": "72.8%",
+      "satisfactionText": "99.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26713,
+      "step": 424,
+      "totalMoves": 424,
+      "unhappy": 7,
+      "isolationText": "72.8%",
+      "satisfactionText": "99.6%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26772,
+      "step": 425,
+      "totalMoves": 425,
+      "unhappy": 6,
+      "isolationText": "72.8%",
+      "satisfactionText": "99.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26883,
+      "step": 426,
+      "totalMoves": 426,
+      "unhappy": 6,
+      "isolationText": "72.9%",
+      "satisfactionText": "99.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26940,
+      "step": 427,
+      "totalMoves": 427,
+      "unhappy": 6,
+      "isolationText": "72.9%",
+      "satisfactionText": "99.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 26994,
+      "step": 428,
+      "totalMoves": 428,
+      "unhappy": 5,
+      "isolationText": "73.0%",
+      "satisfactionText": "99.7%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27057,
+      "step": 429,
+      "totalMoves": 429,
+      "unhappy": 4,
+      "isolationText": "73.0%",
+      "satisfactionText": "99.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27119,
+      "step": 430,
+      "totalMoves": 430,
+      "unhappy": 3,
+      "isolationText": "73.1%",
+      "satisfactionText": "99.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27177,
+      "step": 431,
+      "totalMoves": 431,
+      "unhappy": 3,
+      "isolationText": "73.2%",
+      "satisfactionText": "99.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27239,
+      "step": 432,
+      "totalMoves": 432,
+      "unhappy": 3,
+      "isolationText": "73.3%",
+      "satisfactionText": "99.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27299,
+      "step": 433,
+      "totalMoves": 433,
+      "unhappy": 3,
+      "isolationText": "73.3%",
+      "satisfactionText": "99.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27360,
+      "step": 434,
+      "totalMoves": 434,
+      "unhappy": 3,
+      "isolationText": "73.3%",
+      "satisfactionText": "99.8%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27420,
+      "step": 435,
+      "totalMoves": 435,
+      "unhappy": 2,
+      "isolationText": "73.4%",
+      "satisfactionText": "99.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27481,
+      "step": 436,
+      "totalMoves": 436,
+      "unhappy": 1,
+      "isolationText": "73.5%",
+      "satisfactionText": "99.9%",
+      "status": "运行中"
+    },
+    {
+      "observedAtMs": 27592,
+      "step": 437,
+      "totalMoves": 437,
+      "unhappy": 0,
+      "isolationText": "73.6%",
+      "satisfactionText": "100.0%",
+      "status": "已收敛"
+    }
+  ],
+  "final": {
+    "snapshot": {
+      "status": "已收敛",
+      "stats": {
+        "步数": "437",
+        "总迁移次数": "437",
+        "隔离指数": "73.6%",
+        "满意比例": "100.0%",
+        "不满意数量": "0",
+        "总个体数": "1971"
+      },
+      "hint": "",
+      "convergedMsg": "已收敛：没有个体还想搬家。",
+      "stalledMsg": "",
+      "controls": {
+        "sizePressed": "50×50",
+        "gridValue": [
+          "50 × 50",
+          "1 人",
+          "0.30",
+          "80%",
+          "整数",
+          "1 步/帧",
+          "60 ms"
+        ],
+        "moveMode": "1 人（细步）",
+        "tolerance": "0.3",
+        "density": "0.8",
+        "seed": "42",
+        "stepsPerFrame": "1",
+        "delay": "60"
+      },
+      "buttons": [
+        {
+          "text": "重置分布",
+          "disabled": false
+        },
+        {
+          "text": "已收敛",
+          "disabled": true
+        }
+      ],
+      "canvas": {
+        "rows": 50,
+        "cols": 50,
+        "width": 1200,
+        "height": 1200
+      }
+    },
+    "numeric": {
+      "step": 437,
+      "totalMoves": 437,
+      "isolationText": "73.6%",
+      "isolation": 73.6,
+      "satisfactionText": "100.0%",
+      "satisfaction": 100,
+      "unhappy": 0,
+      "occupied": 1971
+    },
+    "observedDurationMs": 28104
+  },
+  "finalGridRows": [
+    "BAAAAAAABBA..AA.AA.AABBA.AABB.BBAA...ABB.BBBBB..BB",
+    "BAA.A.B.AAAAB.ABA.AAAABAAAA.AA.BA.A.AA.AA.BBBBBA.B",
+    "AA.ABBBAA.BBBAAB.BAAAAB.BBAAABBBAAAAA.AABBBB.B.ABB",
+    ".AAABB.AA..BBB.BBBBBB.BB.BB.BB.B.BBBBAA..BBAABAAAA",
+    ".BBAA.BAABAAAAABBBA.ABBA..BB.BB.BBAABBABB.B.BBAAA.",
+    "..BBBBBB.BAABBB.BBAAAAAAA.BBBBB.B....BA.B.BBB.AAAA",
+    "BB.BB...AB.BB.BBBBBB.AAAAAAA.ABBBAAA..B.BB..BB.ABB",
+    "BBBBBBBAAABBBBBBBA.AAAAAAAAAAAB..ABB.BBBBBBBBB.BB.",
+    "ABB.BBBBAA.B.B.BBAAA..ABBBAAAABAA.B.ABB..BB.BBBBBB",
+    "AB.BBBB.AABBBBBBA.A.AABBB..BAAB.BAAAAAA..AAAAAABB.",
+    "BBAB.BAAA.BB..BBAA.AA.B....B.ABBBB.BBBBAABBAA.AB..",
+    ".BAAABAAAAABBBAA.BAA.ABB..BB...BB.AA..BAB.BBABAB..",
+    ".AA.ABBBAAA.B.AABB.AAABB...AB.BAA.AAA..ABAABABAA.A",
+    "AAAAAAAB.AAAB.B.AAAAAAAA.A.ABBBAAAB.A.AA.AA.A.AA.A",
+    "A..AA.ABBAABB.BAAAAAA.AA.AAA..BBBABBAA..AAAAABBAA.",
+    "AA.A.A.BBBBB.B.AA.AA..AAAA.AA.BBBAABAA.A.AAAAB.AAA",
+    "BAAA.AABBBBBABAAAAAAABBABBBBAA.BBAABA.AAA.A.ABBB.A",
+    "BB.A..BBAAAAA.AAA.A.BBB.BAA.ABBB..BBAA.BBBBAAAB.BB",
+    "AAA.AAA.A.AA.AAAABBB.AABBAAAABAA..AA..ABB.BA.AA.AA",
+    "BBBBB.AA..A....AABBB.BABB.AAAB.AA..BBAABBAAABAAAAB",
+    "AAAAAA.AAAAAAA..BBBBBB.BAA.AAB.ABB..BAABAAA.BAAAAB",
+    ".AAAAB...AAAA.BBAABBAAA.AAAAA.BBB.BBBBB.A..AAA.A.B",
+    ".BBBBBBAAAAABB.BAAAAABBAAAA.AABAAA.BBAABBBAAABBA.B",
+    "BBBB.B.AA.AABBBBB..BBBBBB.A..A.A.ABBBAAB...ABB.BBB",
+    "B..B.BBA.AAABBBA.BAA.A.AAAAA.AAABBBB.BBBBABBB...B.",
+    "BB.BBBBBBBA.AABAAB.AAAAA..AAAA.A.BBA..BBAABBA.BB.B",
+    "AABBB.BBBBBBAABAAAAAAAAAA...AAB.BBBAABBAA.BAA.BB.B",
+    "..ABB..B.BAAAAB.BBA.BAAAAAAA.ABB...AAB..AAB.B.BA..",
+    "AAABB.B.AAAAAA.BB.AABBBBBBAAAABBA.B.AAA.ABBBBB.ABB",
+    "A.AA.ABBBA.AAABBBBBBBBBBBBBBAABAABBAAA.ABBA.BBBBBA",
+    ".AAA.AA.BABBBABBB.BB.B.BAAA.AABAABBBBAAABBAAABBAAA",
+    "A.AAAABBBAABBABBBBBBBAABAAAAAABB.ABB.BBBBBAB.AA.BB",
+    "AA.AABB.BBAA.ABBA.BBB.A.BBA.AA.AAAAABBBBB.ABAA.AAA",
+    "AAB.BBBB.BB.A.BBABBBBAAAB.AAAAAAAAAAB.B.BBABBBAAAA",
+    "BABAAB.B..BAAAAAABBBBAA.BAAAA.B.BBA.BB..BBABB..AA.",
+    "B.BBAABBBBBBAAAAA.BBB.AAABBBBBBBB.AAAAB.BAA..BB.AA",
+    "BB.BBABBB.BBBAAAAB..B.B.A.BBBB.B.AAA.ABBBAAA..BAAA",
+    "B.B.B...A...BAABBBB.BBBBBBBBB..BBB.AABBBAAAAA.BA.A",
+    ".ABB...AABBAA.ABB.B....BBB.B.B..AAAAB.B.AAABB.BB..",
+    "AABBBB.AAB.BBBB.BA.AABBB.BAB.BBBAAABB.BB..A.BB.BAB",
+    "AAAB.BBBBB.B.AAABAAAAABAABA..BB.AA.BB.AAAA.BBBA.AB",
+    "AAAABBAABB.BBAA.BBAA.ABAB.B.BBBBAAAABAAA.AABBAAABB",
+    "AAAAAAAABBB.AA.AABAABA.ABBBB.B..AA.A.A.BBAABBA.A.A",
+    "AABBBBAABB.BBBBAA.A.BAAAB.BAABBAAAAA.AAB.AABB..AAA",
+    "BBB.BBB.BAABBBBAAAAAA.AAAA.AABBAAAAAAAABB.BBBA.ABB",
+    "BBBA.BBBBAABB.AAA.A.ABBAA..ABBB.AAAAAA.BBBBA.AAABB",
+    ".A.ABBBBBA.AAB..A.A.ABBBBAA.B.BBBBAAAA.BBBBAA.BA.B",
+    ".AAABBBB.A..ABBAAAABB..BBAAA.BBBB..BAA.AAAB.AABAA.",
+    "AAAA.AABBA..BBBAAABBAABBBBA.A.BBAAABB.A.BA...BBAAA",
+    "A.A.AAAA.BBAAABBBBB.AAAB...AA.AA.ABBAAABBBBBAAAA.."
+  ],
+  "midShotAtStep": 200,
+  "initialGridRows": [
+    "A.AABA.ABBA.BAABA.BAABBABAABB.BBAAB.B.BB.BBBBBA.B.",
+    "BAABA.BBAAAB.BA.AB..BABAAA.BAAABA.ABAABAAABAB..A.B",
+    ".ABABB.AABB.B.ABA.A.AAB..BAAABBBAAAAABAABBBBABA.BB",
+    ".AAABBAA.A..B..B.ABBB.AB.BBABBABABBB.AA.ABBAAB.AAA",
+    ".B.AAABAAB.AAA.BBBABABBA.ABBABA.BBAABBABBA.ABBB.AB",
+    "AABABBBB.BAABBBABB.AAAAB..A.BBB.B.....A.A.BBBAAAAA",
+    "BBABB.A.AB.BBABBBBBB.AA.AABA.ABBBAAABA..BB..A.BABB",
+    "BBBBBABAAABB.BBBBABAAAAAABAA.AB..ABBABABBB.BB.A.BA",
+    "AB..BBBBAAABABABBA.A.BABBBAAAABAAB...BBA...ABBBBBB",
+    "AB.ABBB.AABBBBBBABABAABBB..BAAB.B.A.AAA.BAAAAAAABA",
+    "BB.BABAAABB...BBAABAA.B..BABBABBBB.B.BBA.B.AAB.BA.",
+    "A.AAB.AAAAABB.AA.BAABABB.A.BABABB.B.BABA..BBAB.B..",
+    "..BBABBBAA..A.AABB.BAA.B.B.AB.BAAB.AAB.ABAABA.BABA",
+    "AAAAAAA..AA.B.BBAAAAAABA.ABA.BBA.AB..BAA.AABA..ABA",
+    "AB.A.BAB.AABB.BAAAAAABAA.AAABABABABBAABB.ABABBBAAB",
+    "AABABAB.BB.BAB.BABAA..AAAA.AA.BBBAABBABA..A.AB.AAA",
+    ".AAA.AA.BBABABAAA.AAABBABBBB.AA..A..A.AAA..BABBB.A",
+    "..BA..BBAAAAABBA.BABBBBABA..ABBBA..BAA.BBBBA.AB.BB",
+    "AAA.AAABABBABAAA.BBA..A.BAA.A.AAB.AABBABB.BABAABAA",
+    "B.BBBBAA..ABB.B.AABBAB.BBBAAABBA..B..AABBAAABAAAAB",
+    ".AA.AABAABAAA.A.BBBB...BAA.AABA..BAABAABAAAB.AAAAB",
+    "BAAAAB.BB.BAA..BAABBAAA.AAA.B.BBBABB.BBAAB.AA..A.B",
+    "ABBBBBBAAB..BBABA.AA.BB.AAABAABAAAA.BAA.B.AA.AB..B",
+    "BBB.A.AAABAA.BBBBA.BBA..BBA.B.BABA.BB..BAB.ABBABAB",
+    ".AAB...ABA.ABABA.BAABA.AAAAA..AA.BBB.BBBBABBBAB.BA",
+    "BBABBABABBA.AA.AABBAAAAABBAAA.BA.BB.BABA..B.AB.BAB",
+    ".ABBAABBBBBBAABAA.ABAAAAA.B..ABABBBAABA.AB.AA.ABA.",
+    "B.AB..ABABAABAB.BBA.BAABA.AA.ABB.A.AAB.BAA.ABABA.A",
+    "A...AB.AAAAA.A.BB.AABA.B.BAAABA.BAB.AAABA.BBABA.BB",
+    "AB...ABBBABAAABABBB.BABBB.BBABBA.BBAAA.AB.A.BB.B.A",
+    "BAAABAA.BABBBABBA.BA.BABA..BAAB.AB.BBA.ABBAA.BBAAA",
+    "A.AAA.BBAAAB.AB.BBBBBAABAABAAAB.B..B..BB.BAB..A.B.",
+    "AABAABBABBA..ABBAABBBBA.B.ABAABAAAAA.B.BAAA.AABAA.",
+    "AA..BB.B.BB.ABBBABBABAAAB.A.AAAAAAB.BA.ABBABBBAA.A",
+    "BABAAB.BAAB.ABA.ABB.BA.BBAABA.BABBA.BBAABB.BBA.AAB",
+    "BABBAABBBBAB.ABAAABBBBAAABBABB.B.A.AAABABAB..BB.AA",
+    "BB..BABBBABBABAA.BAABAB.AABBBBABABAABA.BB..ABABAAA",
+    "..BAB.ABABA.BAABAB...BBBB.BB.A.BBABAABBBAAAAA.BABA",
+    "BABBAA.AABBA..ABBABABAABBBABAB..AB..B.BAABABBABB..",
+    "AABBBB..A.ABB...BA.BABBBABABABB.AAABBAB..BA.BBA..B",
+    "AAABABBB.B.BAABABABAAA.AAB...ABAABBBBBAAAAB..B.BA.",
+    "AAA..BAABB..BBABBBAABABAB.BABABB.AAABAAABA.BB.AAB.",
+    "AAA.AAAABB.AAABAABAABABABABBABABAAB..ABABAA.AAB..A",
+    "AABABBAAB.ABBBB.ABABBAAAB.BAABBAAA.ABAABAAABB.A.AA",
+    "BBB.A.B.BA.BBBBAAA..ABAAAA..A.BABAABA..BBABBB.BABB",
+    "BABA.BBBBAAB.AAAA.A.ABBA...AB.B.A.AAAA.BBBBABAABBB",
+    "AB.A.ABBBA.AAB.BABA.ABBB.BA..ABAB.AABBAB.BBAABBA..",
+    ".AAAB.B.AA..ABBAAAA.B..BBAAABABBB..BAA.AAABBAABAAB",
+    "BAAABAABBA...BBA.ABBAA.ABBA.A.BBAAABB.B.B..ABB.AAA",
+    ".BA.A.A..BB.A.BBBB..AAAB...AABAAB...AAA.BA.BA.AAB."
+  ]
+}

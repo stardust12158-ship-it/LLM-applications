@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "experiment": "E4 工作台对照（导入满棋盘格）",
+    "tool": "dsh-schelling-ui 可视化工作台（教师预制插件，隔离运行实例）",
+    "recordedAt": "2026-12-23T18:18:32.616Z",
+    "parameters": {
+      "gridRows": 6,
+      "gridCols": 6,
+      "tolerance": 0.8,
+      "seed": 42,
+      "moveMode": "全体一轮",
+      "density": "不适用（导入固定网格）",
+      "stepsPerFrame": "1",
+      "delayMs": "60"
+    },
+    "note": "原样导入讲义 6×6 棋盘格；未点击开始（导入后按钮已为禁用的「未收敛」）。"
+  },
+  "importedGrid": [
+    [
+      "A",
+      "B",
+      "A",
+      "B",
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A",
+      "B",
+      "A",
+      "B",
+      "A"
+    ],
+    [
+      "A",
+      "B",
+      "A",
+      "B",
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A",
+      "B",
+      "A",
+      "B",
+      "A"
+    ],
+    [
+      "A",
+      "B",
+      "A",
+      "B",
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A",
+      "B",
+      "A",
+      "B",
+      "A"
+    ]
+  ],
+  "importedGridRows": [
+    "ABABAB",
+    "BABABA",
+    "ABABAB",
+    "BABABA",
+    "ABABAB",
+    "BABABA"
+  ],
+  "gridReadBackMatchesImported": true,
+  "status": "未收敛（无处可搬）",
+  "stats": {
+    "步数": "0",
+    "总迁移次数": "0",
+    "隔离指数": "0.0%",
+    "满意比例": "0.0%",
+    "不满意数量": "36",
+    "总个体数": "36"
+  },
+  "numeric": {
+    "step": 0,
+    "totalMoves": 0,
+    "isolationText": "0.0%",
+    "isolation": 0,
+    "satisfactionText": "0.0%",
+    "satisfaction": 0,
+    "unhappy": 36,
+    "occupied": 36
+  },
+  "buttons": [
+    {
+      "text": "重置分布",
+      "disabled": false
+    },
+    {
+      "text": "未收敛",
+      "disabled": true
+    }
+  ],
+  "stalledMsg": "未收敛：仍有人不满意，但已没有可搬的候选空格（例如密度过高或满格）。请降低密度、调整阈值/种子后重置分布。",
+  "convergedMsg": "",
+  "hint": "当前为导入网格（6 × 6）；点击「重置分布」会按当前参数重新生成并替换它。",
+  "controls": {
+    "sizePressed": "50×50",
+    "gridValue": [
+      "6 × 6（已导入）",
+      "全体一轮",
+      "0.80",
+      "80%",
+      "整数",
+      "1 步/帧",
+      "60 ms"
+    ],
+    "moveMode": "全体一轮",
+    "tolerance": "0.8",
+    "density": "0.8",
+    "seed": "42",
+    "stepsPerFrame": "1",
+    "delay": "60"
+  },
+  "canvas": {
+    "rows": 6,
+    "cols": 6,
+    "width": 1200,
+    "height": 1200
+  }
+}

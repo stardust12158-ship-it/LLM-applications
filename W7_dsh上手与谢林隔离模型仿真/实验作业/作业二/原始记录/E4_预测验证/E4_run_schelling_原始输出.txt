@@ -1,0 +1,27 @@
+工具：run_schelling（host 插件 dsh-segregation）
+调用参数：tolerance=0.8，seed=42，maxSteps 未显式传入（按插件默认 100）
+grid：
+[["A","B","A","B","A","B"],["B","A","B","A","B","A"],["A","B","A","B","A","B"],["B","A","B","A","B","A"],["A","B","A","B","A","B"],["B","A","B","A","B","A"]]
+
+—— 工具返回原文 ——
+容忍阈值 0.8，随机种子 42：演化 100 步，达到 maxSteps 仍未收敛
+
+初始网格：
+ABABAB
+BABABA
+ABABAB
+BABABA
+ABABAB
+BABABA
+
+终局网格：
+ABABAB
+BABABA
+ABABAB
+BABABA
+ABABAB
+BABABA
+
+终局：平均同类邻居比例 0.0%；满意 0，不满意 36（孤立 0）
+轨迹（步数:不满意数）：0:36 → 1:36 → 2:36 → 3:36 → 4:36 → 5:36 → 6:36 → 7:36 → … → 98:36 → 99:36 → 100:36
+解读：maxSteps 内没找到"全员满意"的布局——可加大 maxSteps 或调低 tolerance 再试。
