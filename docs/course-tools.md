@@ -41,8 +41,8 @@ display _b[mpg]
 
 检查输出是否将因果判断收窄为相关关系。日常论文写作中，全文生成和润色由 Gemini 4 Neon 完成，econ-write 用于检查结构和措辞。示例不代表对未经复核的生成文本作学术背书。
 
-## 公开档案说明
+## 数据与使用许可
 
-- 七周目录保留课堂记录的结构。个人标识、部分路径与服务请求编号已匿名化，模型内部推理字段已隐去。保留实验提示、最终回答、次数、统计结果和脚本。历史哈希针对当时原件，公开文件以[本版清单](originals.sha256)为准。部分历史路径、Zotero 本地跳转和会话编号仅作过程记录。运行时优先采用 tools 下的独立说明。
+- [文件校验清单](originals.sha256)可用于核对下载内容。实验记录中的本机路径和 Zotero 跳转链接仅适用于原实验环境。
 - W3 数据库仅包含五条讲义示例及两套向量，个人 Zotero 数据库和全文索引不在包内。W4 附件 Chen 与 Zhang（2026），*Research on the Impact of the "Dual Pilot" Policy on Corporate Green Technological Innovation: A Quasi-Natural Experiment Based on Low-Carbon City Pilots and Intellectual Property Demonstration Initiatives*，© 2026 Frontiers in Humanities and Social Sciences。[出版页](https://fhssjournal.org/index.php/ojs/article/view/528) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。PDF 原文未改，仅用于非商业课程学习。其他课堂材料和软件按各自原有条款使用。
-- 本清单与示例整理使用 Codex 辅助。这里展示工具和验证记录，超星提交的实名 PDF 另行准备。
+- 本清单和示例使用 Codex 辅助整理。

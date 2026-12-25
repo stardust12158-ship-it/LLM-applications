@@ -1,0 +1,28 @@
+# Local credentials, generated reports, and private libraries
+.env
+.env.*
+opencode.jsonc
+.venv*/
+__pycache__/
+*.pyc
+*.sqlite*
+*.npz
+*.jsonl*
+*.pdf
+*.zstd
+rag_chroma_db/
+tools/statspai-iv/mcp/
+tools/statspai-iv/data/
+tools/statspai-iv/outputs/
+tools/dsh-experiments/原始记录/
+tools/dsh-experiments/步骤B_结果.json
+tools/my-paper-search/scripts/*.csv
+tools/my-paper-search/scripts/*.xml
+tools/my-paper-search/scripts/*.json
+
+# Versioned, sanitized coursework only
+!W*/**/*.pdf
+!W*/**/*.jsonl
+!W3_*/opencode.jsonc
+!W3_*/**/rag_chroma_db/
+!W3_*/**/rag_chroma_db/chroma.sqlite3

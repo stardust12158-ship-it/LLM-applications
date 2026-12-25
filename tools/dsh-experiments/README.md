@@ -16,7 +16,7 @@ py -3.12 tools/dsh-experiments/dictator_sampler.py --summary
 node tools/dsh-experiments/trajectory_auditor.js "session.v4.jsonl" --turn 17
 ~~~
 
-公开版保留单轮读取与可选的 --write-json，移除了针对本地报告的等待和回填功能。模型时间、工具时间可能重叠，缓存读取也不等于现金开销。
+脚本支持单轮读取，可用 `--write-json` 保存结果。模型时间、工具时间可能重叠，缓存读取也不等于现金开销。
 
 ## 两次容易误判的比较
 
