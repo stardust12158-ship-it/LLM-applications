@@ -1,0 +1,522 @@
+[
+  {
+    "gap": "07",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "renewable energy policy mix policy intensity actual implementation administrative project approval provincial China",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:52+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "energy policy mix instrument design implementation expenditure project China policy text measurement validation",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:52+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "energy policy mix instrument design implementation expenditure project China policy text measurement validation",
+    "total": 1642763,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:53+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "能源政策组合 文本 强度 实际项目实施 资金拨付 指标 效度",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:53+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "能源政策组合 文本 强度 实际项目实施 资金拨付 指标 效度",
+    "total": 35833,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:53+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "renewable energy policy mix policy intensity actual implementation administrative project approval provincial China",
+    "total": 1519167,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:53+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "policy mix feedback fiscal administrative socio political sustainability transitions China renewable energy",
+    "total": 473238,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:54+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "policy mix feedback fiscal administrative socio political sustainability transitions China renewable energy",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:54+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "China solar photovoltaics policy feedback local central fiscal administrative energy transition policy change",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:54+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "China solar photovoltaics policy feedback local central fiscal administrative energy transition policy change",
+    "total": 1631277,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:55+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "中国 可再生能源 政策反馈 财政 行政 太阳能 政策调整",
+    "total": 50862,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:55+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "中国 可再生能源 政策反馈 财政 行政 太阳能 政策调整",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:56+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "China ETS domestic carbon leakage plant emissions relocation destination allowance rate based electricity dispatch overlapping policies",
+    "total": 17390,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:56+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "measured carbon leakage China carbon trading pilot plant level emissions relocation output based allocation energy efficiency policy",
+    "total": 275248,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:57+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "China ETS domestic carbon leakage plant emissions relocation destination allowance rate based electricity dispatch overlapping policies",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:57+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "measured carbon leakage China carbon trading pilot plant level emissions relocation output based allocation energy efficiency policy",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:57+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "碳交易 试点 碳泄漏 厂址 排放 跨区域 配额 政策重叠",
+    "total": 1748,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:57+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "碳交易 试点 碳泄漏 厂址 排放 跨区域 配额 政策重叠",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:57+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "China photovoltaic poverty alleviation project funding land approval local implementation multilevel governance project completion",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:58+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "China low carbon city projects policy integration funds delay implementation local financing land renewable energy",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:59+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "China photovoltaic poverty alleviation project funding land approval local implementation multilevel governance project completion",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:59+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "中国 光伏扶贫 项目 资金 拨付 审批 开工 执行 试点",
+    "total": 15860,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:12:59+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "中国 光伏扶贫 项目 资金 拨付 审批 开工 执行 试点",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:12:59+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "知识产权示范 低碳城市 双试点 实施顺序 政策时长 绿色创新",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:00+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "China low carbon city projects policy integration funds delay implementation local financing land renewable energy",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:00+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "China intellectual property demonstration low carbon city dual pilot green innovation policy implementation sequence timing staggered DID",
+    "total": 35439,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:13:00+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "Crossref",
+    "stage": "query",
+    "query": "China low carbon city intellectual property demonstration policy sequencing green patents first treatment duration overlapping pilots",
+    "total": 24561,
+    "returned": 8,
+    "error": null,
+    "date": "2026-12-04T11:13:00+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "China intellectual property demonstration low carbon city dual pilot green innovation policy implementation sequence timing staggered DID",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:01+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "知识产权示范 低碳城市 双试点 实施顺序 政策时长 绿色创新",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:01+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "OpenAlex",
+    "stage": "query",
+    "query": "China low carbon city intellectual property demonstration policy sequencing green patents first treatment duration overlapping pilots",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:01+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.eneco.2023.107104",
+    "total": 39,
+    "returned": 12,
+    "error": null,
+    "date": "2026-12-04T11:13:04+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.respol.2026.105515",
+    "total": 3,
+    "returned": 3,
+    "error": null,
+    "date": "2026-12-04T11:13:04+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.respol.2018.03.010",
+    "total": 603,
+    "returned": 12,
+    "error": null,
+    "date": "2026-12-04T11:13:04+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.eneco.2024.107334",
+    "total": 46,
+    "returned": 12,
+    "error": null,
+    "date": "2026-12-04T11:13:05+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.respol.2019.02.009",
+    "total": 56,
+    "returned": 12,
+    "error": null,
+    "date": "2026-12-04T11:13:05+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.eneco.2023.107104",
+    "total": 111,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:05+00:00"
+  },
+  {
+    "gap": "07",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.respol.2026.105515",
+    "total": 125,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:05+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.respol.2018.03.010",
+    "total": 102,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:05+00:00"
+  },
+  {
+    "gap": "06",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.respol.2019.02.009",
+    "total": 52,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:06+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.eneco.2024.107334",
+    "total": 106,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:07+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1257/aer.20211455",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:08+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.3386/w33197",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:08+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.cities.2021.103469",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:08+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.gloenvcha.2019.101993",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:09+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1257/aer.20211455",
+    "total": 50,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:09+00:00"
+  },
+  {
+    "gap": "04",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.3386/w33197",
+    "total": 24,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:09+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.cities.2021.103469",
+    "total": 100,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:09+00:00"
+  },
+  {
+    "gap": "01",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.gloenvcha.2019.101993",
+    "total": 62,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:10+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.19571/j.cnki.1000-2995.2026.09.018",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 404",
+    "date": "2026-12-04T11:13:11+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "Crossref",
+    "stage": "backward",
+    "query": "10.19571/j.cnki.1000-2995.2026.09.018",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 404",
+    "date": "2026-12-04T11:13:11+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "OpenAlex",
+    "stage": "forward",
+    "query": "10.1016/j.eneco.2025.109094",
+    "total": null,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:11+00:00"
+  },
+  {
+    "gap": "02",
+    "source": "OpenAlex",
+    "stage": "backward",
+    "query": "10.1016/j.eneco.2025.109094",
+    "total": 40,
+    "returned": 0,
+    "error": "HTTP 429",
+    "date": "2026-12-04T11:13:12+00:00"
+  }
+]

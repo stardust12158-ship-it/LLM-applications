@@ -1,0 +1,14 @@
+roles ['audit-scribe', 'gap-extractor', 'gap-prober', 'gap-scout', 'gap-verifier', 'hypothesis-generator', 'hypothesis-reviewer', 'orchestrator']
+orchestrator bash Get-ChildItem deny
+orchestrator task gap-hypothesis/gap-extractor allow
+orchestrator task general deny
+gap-extractor bash Get-ChildItem deny
+gap-extractor read review/06/final.md allow
+hypothesis-generator websearch example deny
+hypothesis-generator zotero_search * deny
+hypothesis-reviewer edit gap/draft.md deny
+hypothesis-reviewer websearch example allow
+audit-scribe edit gap/PROGRESS.md allow
+audit-scribe edit review/06-archive/final.md deny
+audit-scribe edit gap-hypothesis/unrelated.md deny
+PASS 8 roles; 12 effective permissions

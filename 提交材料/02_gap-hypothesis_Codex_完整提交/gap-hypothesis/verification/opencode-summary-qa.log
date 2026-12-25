@@ -1,0 +1,9 @@
+
+> build · deepseek-v4.1-flash-economy
+
+$ python gap/verification/_qa_summaries.py
+PASS amended OpenCode notes: 18 papers
+
+```
+PASS amended OpenCode notes: 18 papers
+```

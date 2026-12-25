@@ -1,0 +1,707 @@
+
+> build · deepseek-v4.1-flash-economy
+
+我先执行打包脚本，然后读取三个数据文件。
+$ python gap/verification/_pack_papers.py
+PASS local packets 9 reference-list extracts 8
+
+→ Read gap/verification/_publisher_packet.md
+→ Read gap/verification/_local_packet.md
+→ Read gap/verification/_anchor_backrefs.md
+→ Read gap/verification/_local_packet.md [offset=2001]
+
+$ powershell -NoProfile -Command "(Get-Content -LiteralPath 'gap/verification/_anchor_backrefs.md' | Measure-Object -Line).Lines"
+3504
+
+$ powershell -NoProfile -Command "Select-String -LiteralPath 'gap/verification/_anchor_backrefs.md' -Pattern '^## ' | ForEach-Object { $_.LineNumber.ToString() + ': ' + $_.Line }"
+����λ�� ��:1 �ַ�: 123
++ ... .md' -Pattern '^## ' | ForEach-Object { .LineNumber.ToString() + ': ' ...
++                                                                  ~
+��(������ӦΪ����ʽ��
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+✱ Grep "^## " in gap/verification/_anchor_backrefs.md · 33 matches
+→ Read gap/verification/_anchor_backrefs.md [offset=897, limit=80]
+
+$ powershell -NoProfile -Command "$c=Get-Content -LiteralPath 'gap/verification/_anchor_backrefs.md'; for($i=0;$i -lt $c.Count;$i++){ if($c[$i] -match 'G-02'){ Write-Output ($i+1).ToString() + '|' + $c[$i] } }"
+����λ�� ��:1 �ַ�: 88
++ ... 'gap/verification/_anchor_backrefs.md'; for(=0; -lt .Count;++){ if([] ...
++                                                                  ~
+һԪ�������++������ȱ�ٱ���ʽ��
+����λ�� ��:1 �ַ�: 95
++ ... rification/_anchor_backrefs.md'; for(=0; -lt .Count;++){ if([] -match ...
++                                                                  ~
+"[" ����ȱ���������ơ�
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingExpressionAfterOperator
+
+$ findstr /N /C:"## G-02" gap\verification\_anchor_backrefs.md
+897:## G-02 Li et al. 2026 dual pilot VMRPBDAS starts p9
+
+$ Get-Content -LiteralPath 'gap/verification/_anchor_backrefs.md' | Select-Object -Skip 894 -First 70
+of the SWH Industry]. Available at: (in Chinese). http://www.sd-solar.com.cn/
+
+policy/economy/7340.htm.
+
+Edmondson, D.L., Kern, F., Rogge, K.S., 2019. The co-evolution of policy mixes and socio-
+
+technical systems: Towards a conceptual framework of policy mix feedback in sus-
+
+tainability transitions. this issue. Res. Policy.
+
+Essletzbichler, J., 2012. Renewable energy technology and path creation: a multi-scalar
+
+approach to energy transition in the UK. Eur. Plan. Stud. 20 (5), 791�?16.
+
+Feldman, M., 2003. The locational dynamics of the US biotech industry: knowledge ex-
+
+ternalities and the anchor hypothesis. Ind. Innov. 10 (3), 311�?29.
+
+Flanagan, K., Uyarra, E., Laranja, M., 2010. The ‘Policy Mix’for Innovation: Rethinking
+
+Innovation Policy in A Multi-Level, Multi-Actor Context. Manchester Business School
+
+Working Paper. Number 599. Available at:. http://www.mbs.ac.uk/research/
+
+workingpapers/.
+
+Flanagan, K., Uyarra, E., Laranja, M., 2011. Reconceptualising the “policy mix�?for in-
+
+novation. Res. Policy 40, 702�?13.
+
+Gibbs, D., O’neill, K., 2014. The green economy, sustainability transitions and transition
+
+regions: a case study of Boston. Geogr. Ann. Ser. B 96 (3), 201�?16.
+
+Goess, S., De Jong, M., Ravesteijn, W., 2015. What makes renewable energy successful in
+
+China? The case of the Shandong province solar water heater innovation system.
+
+Energy Policy 86, 684�?96.
+
+Guo, Y.M., 2014. 太阳能热水器行业须坚守与创新 [The solar water heater industry need
+
+to keep innovating]. Solar Vision 53, 20�?1 in Chinese.
+
+Hekkert, M.P., Suurs, R.A.A., Negro, S.O., Kuhlmann, S., Smits, R.E.H.M., 2007. Functions
+
+of innovation systems: a new approach for analysing technological change. Technol.
+
+Forecast. Soc. Change 74, 413�?32.
+
+Hoppmann, J., Huenteler, J., Girod, B., 2014. Compulsive policy-making—the evolution
+
+of the German feed-in tariff system for solar photovoltaic power. Res. Policy 43 (8),
+
+1422�?441.
+
+Howlett, M., Vince, J., Del Rio, P., 2017. Policy integration and multi-level governance:
+
+dealing with the vertical dimension of policy mix designs. Politics Gov. 5 (2), 69�?8.
+
+Hu, R.Q., Sun, P.J., Wang, Z.Y., 2012. An overview of the development of solar water
+
+heater industry in China. Energy Policy 51, 46�?1.
+
+Huang, P., Negro, S.O., Hekkert, M.P., Bi, K., 2016. How China became a leader in solar
+
+PV: an innovation system analysis. Renew. Sustain. Energy Rev. 64, 777�?89.
+
+Huang, P., Broto, V.C., Liu, Y., 2018a. From “transitions in cities�?to “transitions of cities�?
+
+$ Get-Content -LiteralPath 'gap/verification/_anchor_backrefs.md' | Select-Object -Skip 3100 -First 420
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?�?
+�?
+�?�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+，２
+
+�?
+�?
+�?
+，３
+
+０（６）
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?徐佳�?
+崔静波．
+
+低碳城市和企业绿色技术创新［
+
+�?
+�?
+�?
+中国�?
+业经济，
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｕＪ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｎｃ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｄｆ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｎｔ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｌｉ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｎ［
+
+�?
+�?
+．Ｃ
+
+�?
+�?
+�?
+�?�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｌＥ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+，２
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?余东华，
+
+崔岩�?
+双重环境规制�?
+技术创新与制造业转型升级
+
+�?
+�?
+�?
+�?
+财贸研究�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｕＤ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｎａ
+
+�?
+ｄｍ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｎａ
+
+�?
+ｄｕ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+ｄＴ
+
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?王珍愚，
+
+曹瑜�?
+林善浪．
+
+环境规制对企业绿色技术创新的�?
+响特征与异质性：
+
+基于中国上市公司绿色专利数据�?
+�?
+�?
+�?
+�?
+学学研究�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+�?
+Ｗａ
+
+�?
+ｇＺ
+
+$ findstr /N /C:"低碳城市和企业绿色技术创新" gap\verification\_anchor_backrefs.md; findstr /N /C:"环境规制对企业绿色技术创新的影响特征" gap\verification\_anchor_backrefs.md
+(no output)
+
+✱ Grep "低碳城市|绿色技术创新|知识产权" in gap/verification/_anchor_backrefs.md · 53 matches
+
+$ Get-ChildItem -LiteralPath 'gap\verification' | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize
+Name                   Length LastWriteTime     
+----                   ------ -------------     
+deduplicated.json       83844 2026/12/4 19:13:12
+opencode-batch.log       1233 2026/12/4 19:13:18
+opencode-summaries.log   8197 2026/12/4 19:17:04
+query-log.json          14334 2026/12/4 19:13:12
+raw-hits.json           73315 2026/12/4 19:13:12
+_anchor_backrefs.md     75540 2026/12/4 19:15:46
+_local_packet.md        51405 2026/12/4 19:15:46
+_pack_papers.py          1812 2026/12/4 19:15:34
+_publisher_packet.md    13596 2026/12/4 19:15:04
+_search_batch.py         8728 2026/12/4 19:12:39
+
+← Write gap/verification/paper-summaries.md
+Wrote file successfully.
+
+$ python -c "import re;s=open('gap/verification/paper-summaries.md',encoding='utf-8').read();print('汉字',len(re.findall(r'[\u4e00-\u9fff]',s)));print('总字符',len(s))"
+汉字 1557
+总字符 4781
+
+$ python -c "
+import re
+p='gap/verification/paper-summaries.md'
+s=open(p,encoding='utf-8').read()
+for i,b in enumerate(s.split('\n\n')):
+    n=len(re.findall(r'[\u4e00-\u9fff]',b))
+    if n>90: print(n, b[:40].replace('\n',' '))
+"
+92 **Liu 等 2026**《Characterizing the policy
+102 **Yu 等 2025**（题名待核，链接疑误）(https://static1
+100 **Huang 2019**《The verticality of policy
+98 **瑞典生物燃料 2022**《Policy mixes and policy 
+96 **Yang 与 Zheng 2026**《Reshaping the sola
+91 **临安 2025**《Local Adaptive Solar Energy 
+116 **李小胜等 2026**《知识产权保护、环境规制协同对企业绿色创新的影响研究》
+114 **知识产权与科技金融 2026**《跨政策工具组合协同推进绿色低碳发展吗？》(
+
+← Edit gap/verification/paper-summaries.md
+Index: USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+===================================================================
+--- USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
++++ USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+@@ -7,9 +7,9 @@
+ **Liu 等 2026**《Characterizing the policy mix…》(https://www.sciencedirect.com/science/article/pii/S004873332600106X)
+ 样本：1980–2023 年中国 16725 条能源政策。法：爬虫加词典量化目标、工具与强度，测新颖性与互补性。果：以文本注意力刻画政策组合。缺：未测采购与补贴真实规模。层：出版商片段及本地第 7–8 页。位：组合测度基线。推断：文本强度不能当项目排序效度。
+ 
+ **Yu 等 2025**（题名待核，链接疑误）(https://static1.squarespace.com/static/58b0f1b1ebbd1abb37f8fe6e/t/5e47e88bb9127d456a9c7f7a/1581770925441/Li%2Band%2BTaeihagh%2B2020%2BAn%2Bin-depth%2Banalysis%2Bof%2Bthe%2Bevolution%2Bof%2Bthe%2Bpolicy%2Bmix%2Bfor%2Bthe%2Bsustainable%2Benergy%2Btransition%2Bin%2BChina%2Bfrom%2B1981%2Bto%2B2020.pdf)
+-样本：2005–2022 年中国政策文本。法：LDA 主题加三维协同指标与固定效应。果：央地协同经地方绿色重视（部分中介）、可再生能源补贴规模（完全中介）。缺：补贴规模未接项目排序。层：摘要及引言。位：协同机制。推断：中介变量是统计规模，不证明排序效度。
++样本：2005–2022 年中国政策文本。法：LDA 主题加三维协同指标与固定效应。果：央地协同经地方绿色重视（部分中介）、可再生能源补贴规模（完全中介）。缺：补贴规模未接项目排序。层：摘要及引言。位：协同机制。推断：统计规模不等于排序效度。
+ 
+ **Hu 等 2023**《Which combinations of renewable energy policies work better?》(https://doi.org/10.1016/j.eneco.2023.107104)
+ 样本：2005–2020 年省级 7920 条政策。法：文本量化加关联规则与协同检验。果：目标规划与运营、产业正交互；产业与财政支持或重复激励、资源错配。缺：未测采购与补贴实量。层：本地第 1 页。位：组合协同。推断：协同显著不等于排序效度。
+ 
+
+
+← Edit gap/verification/paper-summaries.md
+Index: USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+===================================================================
+--- USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
++++ USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+@@ -48,9 +48,9 @@
+ 
+ ## G-02
+ 
+ **李小胜等 2026**《知识产权保护、环境规制协同对企业绿色创新的影响研究》(https://www.kygl.net.cn/CN/10.19571/j.cnki.1000-2995.2026.09.018)
+-样本：2007–2022 年 A 股上市企业。法：渐进 DID，单双试点对比与顺序分组。果：双试点优于单试点；先低碳后知识产权协同最大。缺：表 7 分组系数未报组间差异检验。层：期刊页及本地表 6–7。位：顺序证据。推断：分别估计顺序组不等于正式组间比较。
++样本：2007–2022 年 A 股上市企业。法：渐进 DID，单双试点对比与顺序分组。果：双试点优于单试点，先低碳后知识产权协同最大。缺：表 7 未报组间差异检验。层：期刊页及表 6–7。位：顺序证据。推断：分别估计不等于正式组间比较。
+ 
+ **知识产权与科技金融 2026**《跨政策工具组合协同推进绿色低碳发展吗？》(https://xbbjb.nau.edu.cn/sjxyxb/article/abstract/20260101009)
+ 样本：双试点城市与企业。法：多期 DID 加双重机器学习。果：经人才集聚与绿色技术创新间接推进；先知识产权后科技金融更佳。缺：摘要未示顺序组间正式检验。层：摘要。位：不同政策搭配。推断：分组更佳不必然等于差异显著。
+ 
+
+
+← Edit gap/verification/paper-summaries.md
+Index: USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+===================================================================
+--- USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
++++ USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+@@ -51,9 +51,9 @@
+ **李小胜等 2026**《知识产权保护、环境规制协同对企业绿色创新的影响研究》(https://www.kygl.net.cn/CN/10.19571/j.cnki.1000-2995.2026.09.018)
+ 样本：2007–2022 年 A 股上市企业。法：渐进 DID，单双试点对比与顺序分组。果：双试点优于单试点，先低碳后知识产权协同最大。缺：表 7 未报组间差异检验。层：期刊页及表 6–7。位：顺序证据。推断：分别估计不等于正式组间比较。
+ 
+ **知识产权与科技金融 2026**《跨政策工具组合协同推进绿色低碳发展吗？》(https://xbbjb.nau.edu.cn/sjxyxb/article/abstract/20260101009)
+-样本：双试点城市与企业。法：多期 DID 加双重机器学习。果：经人才集聚与绿色技术创新间接推进；先知识产权后科技金融更佳。缺：摘要未示顺序组间正式检验。层：摘要。位：不同政策搭配。推断：分组更佳不必然等于差异显著。
++样本：双试点城市与企业。法：多期 DID 加双重机器学习。果：经人才集聚与绿色技术创新间接推进，先知识产权后科技金融更佳。缺：摘要未示顺序组间检验。层：摘要。位：政策搭配。推断：更佳不必然显著。
+ 
+ **Yang 与 Tol 2026**《Interactions Between Multiple Environmental Markets: Addressing Contamination Bias in Overlapping Policies》(https://arxiv.org/abs/2509.26403)
+ 样本：中国排污权、碳、用能权与绿电市场。法：处理重叠政策污染偏差。果：需纠正重叠政策导致的估计污染。缺：片段未给顺序效应估计。层：arXiv 预印本，另核正式版题录。位：重叠政策计量。推断：分别估计受污染，支持正式组间比较。
+ 
+
+
+$ python -c "
+import re
+p='gap/verification/paper-summaries.md'
+s=open(p,encoding='utf-8').read()
+print('total',len(re.findall(r'[\u4e00-\u9fff]',s)))
+for b in s.split('\n\n'):
+    n=len(re.findall(r'[\u4e00-\u9fff]',b))
+    if n>100 or ('样本' in b and n<50): print(n, b[:36].replace('\n',' '))
+"
+total 1533
+107 **李小胜等 2026**《知识产权保护、环境规制协同对企业绿色创新的影
+104 **知识产权与科技金融 2026**《跨政策工具组合协同推进绿色低碳发展
+
+← Edit gap/verification/paper-summaries.md
+Index: USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+===================================================================
+--- USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
++++ USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+@@ -48,9 +48,9 @@
+ 
+ ## G-02
+ 
+ **李小胜等 2026**《知识产权保护、环境规制协同对企业绿色创新的影响研究》(https://www.kygl.net.cn/CN/10.19571/j.cnki.1000-2995.2026.09.018)
+-样本：2007–2022 年 A 股上市企业。法：渐进 DID，单双试点对比与顺序分组。果：双试点优于单试点，先低碳后知识产权协同最大。缺：表 7 未报组间差异检验。层：期刊页及表 6–7。位：顺序证据。推断：分别估计不等于正式组间比较。
++样本：2007–2022 A 股上市企业。法：渐进 DID，单双对比与顺序分组。果：双试点优于单试点，先低碳后知产协同最大。缺：表 7 未报组间差异检验。层：期刊页与表 6–7。位：顺序证据。推断：分别估计不等于组间比较。
+ 
+ **知识产权与科技金融 2026**《跨政策工具组合协同推进绿色低碳发展吗？》(https://xbbjb.nau.edu.cn/sjxyxb/article/abstract/20260101009)
+ 样本：双试点城市与企业。法：多期 DID 加双重机器学习。果：经人才集聚与绿色技术创新间接推进，先知识产权后科技金融更佳。缺：摘要未示顺序组间检验。层：摘要。位：政策搭配。推断：更佳不必然显著。
+ 
+
+
+← Edit gap/verification/paper-summaries.md
+Index: USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+===================================================================
+--- USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
++++ USER_HOME\Documents\ChatGPT\政策文本\gap\verification\paper-summaries.md
+@@ -51,9 +51,9 @@
+ **李小胜等 2026**《知识产权保护、环境规制协同对企业绿色创新的影响研究》(https://www.kygl.net.cn/CN/10.19571/j.cnki.1000-2995.2026.09.018)
+ 样本：2007–2022 A 股上市企业。法：渐进 DID，单双对比与顺序分组。果：双试点优于单试点，先低碳后知产协同最大。缺：表 7 未报组间差异检验。层：期刊页与表 6–7。位：顺序证据。推断：分别估计不等于组间比较。
+ 
+ **知识产权与科技金融 2026**《跨政策工具组合协同推进绿色低碳发展吗？》(https://xbbjb.nau.edu.cn/sjxyxb/article/abstract/20260101009)
+-样本：双试点城市与企业。法：多期 DID 加双重机器学习。果：经人才集聚与绿色技术创新间接推进，先知识产权后科技金融更佳。缺：摘要未示顺序组间检验。层：摘要。位：政策搭配。推断：更佳不必然显著。
++样本：双试点城市企业。法：多期 DID 与双重机器学习。果：经人才集聚与绿色创新间接推进，先知识产权后科技金融更佳。缺：摘要未示组间顺序检验。层：摘要。位：政策搭配。推断：更佳未必显著。
+ 
+ **Yang 与 Tol 2026**《Interactions Between Multiple Environmental Markets: Addressing Contamination Bias in Overlapping Policies》(https://arxiv.org/abs/2509.26403)
+ 样本：中国排污权、碳、用能权与绿电市场。法：处理重叠政策污染偏差。果：需纠正重叠政策导致的估计污染。缺：片段未给顺序效应估计。层：arXiv 预印本，另核正式版题录。位：重叠政策计量。推断：分别估计受污染，支持正式组间比较。
+ 
+
+
+$ python -c "
+import re
+p='gap/verification/paper-summaries.md'
+s=open(p,encoding='utf-8').read()
+print('total',len(re.findall(r'[\u4e00-\u9fff]',s)))
+for b in s.split('\n\n'):
+    n=len(re.findall(r'[\u4e00-\u9fff]',b))
+    if ('样本' in b): print(n, b[:30].replace('\n',' '))
+"
+total 1522
+92 **Liu 等 2026**《Characterizing 
+97 **Yu 等 2025**（题名待核，链接疑误）(https
+86 **Hu 等 2023**《Which combinatio
+100 **Huang 2019**《The verticality
+98 **瑞典生物燃料 2022**《Policy mixes a
+96 **Yang 与 Zheng 2026**《Reshapin
+85 **集团泄漏研究 2023**《Does China's r
+82 **Cui 等（工作稿）**《Carbon Leakage 
+81 **Zhang 与 Almond 2026**《Too li
+88 **Zhou 等 2026**《Can photovolta
+91 **临安 2025**《Local Adaptive Sol
+78 **安徽 2024**《Policy evaluation 
+100 **李小胜等 2026**《知识产权保护、环境规制协同对企业
+100 **知识产权与科技金融 2026**《跨政策工具组合协同推进
+89 **Yang 与 Tol 2026**《Interactio
+
+`gap/verification/paper-summaries.md`，共 15 篇。

@@ -1,0 +1,23 @@
+
+> build · deepseek-v4.1-flash-economy
+
+$ python gap/verification/_search_batch.py
+PASS 52 query/trace rows; 151 returned rows including local; 149 deduplicated DOI/title rows
+07 [('Crossref', 'OK'), ('OpenAlex', 'HTTP 429'), ('OpenAlex', 'OK')]
+06 [('Crossref', 'OK'), ('OpenAlex', 'HTTP 429'), ('OpenAlex', 'OK')]
+04 [('Crossref', 'OK'), ('OpenAlex', 'HTTP 429'), ('OpenAlex', 'OK')]
+01 [('Crossref', 'HTTP 429'), ('Crossref', 'OK'), ('OpenAlex', 'HTTP 429')]
+02 [('Crossref', 'HTTP 404'), ('Crossref', 'HTTP 429'), ('Crossref', 'OK'), ('OpenAlex', 'HTTP 404'), ('OpenAlex', 'HTTP 429')]
+
+实际输出：
+
+```
+PASS 52 query/trace rows; 151 returned rows including local; 149 deduplicated DOI/title rows
+07 [('Crossref', 'OK'), ('OpenAlex', 'HTTP 429'), ('OpenAlex', 'OK')]
+06 [('Crossref', 'OK'), ('OpenAlex', 'HTTP 429'), ('OpenAlex', 'OK')]
+04 [('Crossref', 'OK'), ('OpenAlex', 'HTTP 429'), ('OpenAlex', 'OK')]
+01 [('Crossref', 'HTTP 429'), ('Crossref', 'OK'), ('OpenAlex', 'HTTP 429')]
+02 [('Crossref', 'HTTP 404'), ('Crossref', 'HTTP 429'), ('Crossref', 'OK'), ('OpenAlex', 'HTTP 404'), ('OpenAlex', 'HTTP 429')]
+```
+
+注意：查询 01、02 的 Crossref/OpenAlex 出现 429/404，并非全部成功。
