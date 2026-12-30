@@ -1,0 +1,1583 @@
+{
+  "config": {
+    "topic": "研究生在课程论文写作中应该尽可能多地使用AI工具辅助",
+    "n_agents": 20,
+    "n_rounds": 8,
+    "topology": "small_world",
+    "bridges": 1,
+    "init_center": 0.55,
+    "echo_strength": 0.14,
+    "cross_pull": 0.22,
+    "intervention_enabled": false,
+    "intervention_round": 3,
+    "intervention_bridges": 6,
+    "intervention_damping": 0.18,
+    "seed": 42
+  },
+  "cost": {
+    "backend": "mock",
+    "llm_calls": 0,
+    "estimated_cny": 0.0
+  },
+  "edges_final": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      19
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      19
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      17
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      18
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      8,
+      15
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      14,
+      18
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      19
+    ]
+  ],
+  "metrics_by_round": [
+    {
+      "polarization_std": 0.5298,
+      "n_clusters": 2,
+      "extreme_ratio": 0.2,
+      "mean_opinion": -0.0267,
+      "cross_cutting_ratio": 0.5,
+      "round": 0,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.3096,
+      "n_clusters": 2,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0321,
+      "cross_cutting_ratio": 0.5,
+      "round": 1,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.1841,
+      "n_clusters": 1,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0233,
+      "cross_cutting_ratio": 0.5,
+      "round": 2,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.1088,
+      "n_clusters": 1,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0223,
+      "cross_cutting_ratio": 0.5,
+      "round": 3,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.0664,
+      "n_clusters": 1,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0193,
+      "cross_cutting_ratio": 0.5,
+      "round": 4,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.0426,
+      "n_clusters": 1,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0187,
+      "cross_cutting_ratio": 0.5,
+      "round": 5,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.0297,
+      "n_clusters": 1,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0184,
+      "cross_cutting_ratio": 0.5,
+      "round": 6,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.0228,
+      "n_clusters": 1,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0187,
+      "cross_cutting_ratio": 0.5,
+      "round": 7,
+      "intervention_active": false
+    },
+    {
+      "polarization_std": 0.0193,
+      "n_clusters": 1,
+      "extreme_ratio": 0.0,
+      "mean_opinion": -0.0191,
+      "cross_cutting_ratio": 0.5,
+      "round": 8,
+      "intervention_active": false
+    }
+  ],
+  "trajectory": [
+    {
+      "round": 0,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.5165,
+          "reason": "初始立场"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": 0.436,
+          "reason": "初始立场"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.604,
+          "reason": "初始立场"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.4836,
+          "reason": "初始立场"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.4932,
+          "reason": "初始立场"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.5924,
+          "reason": "初始立场"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.4559,
+          "reason": "初始立场"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": 0.4509,
+          "reason": "初始立场"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.5687,
+          "reason": "初始立场"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": 0.4372,
+          "reason": "初始立场"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.6175,
+          "reason": "初始立场"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": 0.5513,
+          "reason": "初始立场"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.6636,
+          "reason": "初始立场"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": 0.4777,
+          "reason": "初始立场"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.514,
+          "reason": "初始立场"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": 0.5608,
+          "reason": "初始立场"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.6171,
+          "reason": "初始立场"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.5714,
+          "reason": "初始立场"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.4757,
+          "reason": "初始立场"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": 0.4316,
+          "reason": "初始立场"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.3452,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": 0.2151,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.3892,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.2982,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.2881,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.3508,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.2522,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": 0.2457,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.3749,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": 0.215,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.3915,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": 0.3291,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.3843,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": 0.2405,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.291,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": 0.2846,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.3898,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.3259,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.2681,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": 0.2281,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.2244,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": 0.1035,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.2249,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.1953,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.1672,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.2073,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.1346,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": 0.1412,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.2373,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": 0.1131,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.2582,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": 0.1809,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.2484,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": 0.1266,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.1604,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": 0.1677,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.2284,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.2,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.1453,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": 0.1276,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.1496,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": 0.0402,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.1286,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.1254,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.0969,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.1282,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.0712,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": 0.0693,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.1647,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": 0.0371,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.1814,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": 0.101,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.1501,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": 0.0458,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.0828,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": 0.071,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.1425,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.12,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.0837,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": 0.0683,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.1033,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": 0.0087,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.0824,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.0837,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.0605,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.0808,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.0401,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": 0.0331,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.1131,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": 0.0044,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.1258,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": 0.0556,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.0909,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": 0.0088,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.0421,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": 0.0317,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.086,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.0697,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.0474,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": 0.0296,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.0751,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": -0.0137,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.0496,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.0558,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.0388,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.0558,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.0162,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": 0.0121,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.0839,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": -0.0212,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.0946,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": 0.0233,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.0589,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": -0.0182,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.0218,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": -0.0007,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.0568,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.0437,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.0198,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": 0.0055,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.0577,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": -0.0232,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.0291,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.0371,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.0272,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.038,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.0078,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": -0.0014,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.065,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": -0.0334,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.0745,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": 0.0036,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.0406,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": -0.0319,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.0095,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": -0.0142,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.0391,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.0247,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.0089,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": -0.0087,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.0465,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": -0.027,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.0209,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.0236,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.0223,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.0264,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.0027,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": -0.0099,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.0519,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": -0.0383,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.0611,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": -0.0089,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.0339,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": -0.0361,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.0069,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": -0.0226,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.029,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.0124,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": -0.0023,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": -0.0164,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "intervention_active": false,
+      "agents": [
+        {
+          "id": 0,
+          "camp": 0,
+          "persona": "经管类硕士生 #00",
+          "opinion": -0.0395,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 1,
+          "camp": 1,
+          "persona": "社会学博士生 #01",
+          "opinion": -0.0297,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 2,
+          "camp": 0,
+          "persona": "公共政策硕士生 #02",
+          "opinion": -0.0148,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 3,
+          "camp": 1,
+          "persona": "金融学硕士生 #03",
+          "opinion": 0.0144,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 4,
+          "camp": 0,
+          "persona": "法学研究生 #04",
+          "opinion": -0.0199,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 5,
+          "camp": 1,
+          "persona": "经管类硕士生 #05",
+          "opinion": 0.0187,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 6,
+          "camp": 0,
+          "persona": "社会学博士生 #06",
+          "opinion": -0.0011,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 7,
+          "camp": 1,
+          "persona": "公共政策硕士生 #07",
+          "opinion": -0.016,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 8,
+          "camp": 0,
+          "persona": "金融学硕士生 #08",
+          "opinion": -0.0442,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 9,
+          "camp": 1,
+          "persona": "法学研究生 #09",
+          "opinion": -0.0405,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 10,
+          "camp": 0,
+          "persona": "经管类硕士生 #10",
+          "opinion": -0.0526,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 11,
+          "camp": 1,
+          "persona": "社会学博士生 #11",
+          "opinion": -0.0165,
+          "reason": "接触 3 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 12,
+          "camp": 0,
+          "persona": "公共政策硕士生 #12",
+          "opinion": -0.0305,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 13,
+          "camp": 1,
+          "persona": "金融学硕士生 #13",
+          "opinion": -0.0393,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 14,
+          "camp": 0,
+          "persona": "法学研究生 #14",
+          "opinion": -0.0052,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 15,
+          "camp": 1,
+          "persona": "经管类硕士生 #15",
+          "opinion": -0.0277,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 16,
+          "camp": 0,
+          "persona": "社会学博士生 #16",
+          "opinion": -0.0224,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 17,
+          "camp": 1,
+          "persona": "公共政策硕士生 #17",
+          "opinion": 0.0053,
+          "reason": "接触 4 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 18,
+          "camp": 0,
+          "persona": "金融学硕士生 #18",
+          "opinion": 0.0008,
+          "reason": "接触 2 位跨阵营邻居，立场向理性折中拉回"
+        },
+        {
+          "id": 19,
+          "camp": 1,
+          "persona": "法学研究生 #19",
+          "opinion": -0.0209,
+          "reason": "接触 1 位跨阵营邻居，立场向理性折中拉回"
+        }
+      ]
+    }
+  ]
+}

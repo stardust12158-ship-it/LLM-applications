@@ -1,0 +1,7 @@
+.env
+.venv/
+.venv-zotero-mcp/
+.venv-statspai/
+__pycache__/
+*.pyc
+.DS_Store

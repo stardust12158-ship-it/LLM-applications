@@ -13,7 +13,8 @@
 | W5 · proposal-gen | 问题与目标卡、假设排序和修改记录、研究概述，研究问题正文由本人完成 | 角色文件历史上保存在 W4 项目。W5 有 20、30 号证据与核验材料，以及 40、50、60 号开题材料。选定 C-08，关注新颖性、互补性、连贯性与高耗能企业能源创新。 |
 | W6 · statspai | MCP 注册、Card 复核、审计链路、个人数据识别与方法建议 | 已留存对话、审计和回归表。个人入口测试用 180 家模拟企业、12 年数据。模拟结果不支撑真实企业的因果结论。 |
 | W7 · dsh-intro、谢林实验 | 版本和轨迹摘要、独裁者游戏 A/B、E1–E5 及对照解释 | 保留两份本地报告及采样、审计脚本。标准 A 只得到 1 个值，追加 A′ 与 B 必须分列。E5 对齐调度后才可比较两种实现。 |
+| W8 · LangGraph、MCP、Subagents、社会仿真 | StateGraph 循环与心智图、只读 Zotero MCP 接入与兜底、Subagents 委派时间线与预算对比、GitHub 工具栈规范、Mesa 3.x + Streamlit 社会仿真设计与 A/B 对比 | 保留全部 5 份作业源码、实验记录、反思题与原始运行日志。Zotero MCP 命中个人清洁能源/绿色信贷文献库（Ma et al., 2023），Subagents 完成 11 步多轮委派至 PASS，社会仿真通过同 seed 复现断言与 A/B 极化对照。 |
 
 ## 如何选取个人工具清单
 
-建议从实际使用过的工具中选取。可重点介绍 [my-paper-search](../tools/my-paper-search/)、[research-reference](../tools/research-reference/) 和 [review-gen-codex](../tools/review-gen-codex/)。每项均有独立说明。引用课堂改编版时说明保留和修改的部分。个人使用体验需要本人复核和补充。这里没有把未见本地成果的 W8 智能体列为已完成。
+建议从实际使用过的工具中选取。可重点介绍 [my-paper-search](../tools/my-paper-search/)、[research-reference](../tools/research-reference/)、[review-gen-codex](../tools/review-gen-codex/) 以及 W8 的 LangGraph 智能体与社会仿真实验。每项均有独立说明。引用课堂改编版时说明保留和修改的部分。个人使用体验需要本人复核和补充。

@@ -1,0 +1,4 @@
+﻿scenario,seed,init_std,final_std,init_clusters,final_clusters,final_extreme_ratio,init_cross_cutting_ratio,final_cross_cutting_ratio
+"基线(community, bridges=1, 无干预)",42,0.546,0.8197,2,3,0.9,0.0244,0.0244
+"干预(community, bridges=1, 第3轮起跨群干预)",42,0.546,0.2891,2,3,0.0,0.0244,0.1489
+"拓扑对照(small_world, 无干预)",42,0.5298,0.0193,2,1,0.0,0.5,0.5
